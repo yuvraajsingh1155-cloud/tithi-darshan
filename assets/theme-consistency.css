@@ -1,0 +1,333 @@
+/* Tithi Darshan • Theme Consistency / contrast repair • 2026-11-30
+   Loaded last so semantic surfaces override legacy hard-coded colors.
+   Never change white-on-maroon feature panels into pale surfaces.
+   Contrast targets: WCAG AA (normal body text >=4.5:1).
+*/
+:root{
+  --td-readable-bg:#faf8f2;
+  --td-readable-card:#fffdf9;
+  --td-readable-soft:#f1ebe0;
+  --td-readable-input:#fffdf9;
+  --td-readable-ink:#302a28;
+  --td-readable-muted:#554d48;
+  --td-readable-link:#79394a;
+  --td-readable-line:#d7cabc;
+  --td-readable-hover:#efe5d8;
+  --td-readable-callout:#f8eddf;
+  --td-readable-callout-ink:#613b31;
+  --td-readable-success-bg:#e8f3e8;
+  --td-readable-success-ink:#27573d;
+  --td-readable-danger-bg:#fff1e5;
+  --td-readable-danger-ink:#783322;
+  --td-readable-highlight:#542e37;
+  --td-readable-highlight-ink:#fff8ee;
+  --td-readable-button:#61313a;
+  --td-readable-button-ink:#fffaf5;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --td-readable-bg:#171518;
+  --td-readable-card:#242125;
+  --td-readable-soft:#312b30;
+  --td-readable-input:#2d282d;
+  --td-readable-ink:#f5eee6;
+  --td-readable-muted:#d6c7b8;
+  --td-readable-link:#f0c9a6;
+  --td-readable-line:#655965;
+  --td-readable-hover:#433740;
+  --td-readable-callout:#3c3133;
+  --td-readable-callout-ink:#f1dbce;
+  --td-readable-success-bg:#2a4237;
+  --td-readable-success-ink:#d9f4dd;
+  --td-readable-danger-bg:#463228;
+  --td-readable-danger-ink:#ffe0b1;
+  --td-readable-highlight:#542e37;
+  --td-readable-highlight-ink:#fff8ee;
+  --td-readable-button:#714652;
+  --td-readable-button-ink:#fff9f5;
+}
+
+/* Common surfaces: legacy page templates must share same tokens. */
+html :is(.state-city-finder,.all-city-card,.home-location-form,
+  .home-city-results,.astro-panel,.panel,.factcard,.advice-card,
+  .faq-grid details,.article-card,.topic-card,.deity-card,
+  .ekadashi-card,.calendar-toolbar,.month-calendar,.calendar-day,
+  .global-search-form,.search-result-card,.search-popular a,
+  .settings-section,.settings-sidebar,.td-dashboard-metric,
+  .td-dashboard-welcome,.td-dashboard-sidebar,.td-auth-form-shell){
+  border-color:var(--td-readable-line);
+}
+html[data-theme="dark"] :is(.state-city-finder,.all-city-card,
+  .home-location-form,.home-city-results,.searchbox,.discovery-search,
+  .discovery-input,.discovery-input input,.astro-panel,.panel,
+  .factcard,.advice-card,.faq-grid details,.article-card,.topic-card,
+  .deity-card,.ekadashi-card,.calendar-toolbar,.month-calendar,
+  .calendar-day,.global-search-form,.search-result-card,
+  .search-popular a,.settings-section,.settings-sidebar,
+  .td-dashboard-metric,.td-dashboard-welcome,.td-dashboard-sidebar,
+  .td-auth-form-shell,.saved-report-item,.account-data-tools,
+  .dashboard-quicklink,.koota-result-table,.auth-switch,.astro-rashi){
+  background:var(--td-readable-card);
+  color:var(--td-readable-ink);
+  border-color:var(--td-readable-line);
+}
+
+/* Content and meta text that retained static light-mode dark browns. */
+html[data-theme="dark"] :is(.prose p,.prose li,.prose-wrap p,
+  .highlight p,.highlight p.quiet,.advice-card p,.advice-no,
+  .factcard span,.factcard small,.faq-grid details p,
+  .faq-grid details summary,.timeline-row small,
+  .muhurat-item small,.muhurat-warning,.astro-small,.quiet,
+  .all-city-card small,.all-city-card .arrow,
+  .form-field label,.setting-field label,.setting-field small,
+  .home-location-status,.home-location-explainer,
+  .home-city-option small,.home-city-empty,
+  .notice .marquee,.notice .scroll-line,
+  .notice .notice-label,.notice>a,
+  .footer-inner p,.footline,.td-footer-bottom,
+  .search-popular a small,.calendar-paksha,
+  .city-pills a span,.muted-tag,.nextbar .nextbar-label){
+  color:var(--td-readable-muted);
+}
+html[data-theme="dark"] :is(.factcard strong,.factcard h3,
+  .faq-grid details summary,.all-city-card strong,
+  .advice-card h3,.city-pills a,.prose h2,.prose h3,
+  .timeline-row strong,.muhurat-item strong,
+  .search-result-card strong,.form-field select,
+  .form-field input,.setting-field select,.setting-field input,
+  .home-city-option strong,.article-card h3,
+  .deity-card h3,.topic-card h3,.premium-festival-card strong){
+  color:var(--td-readable-ink);
+}
+html[data-theme="dark"] :is(.prose a,.home-location-explainer a,
+  .home-city-results a,.highlight a,.notice>a,.all-city-card .pin,
+  .footer-nav a:hover,.aside>a:hover){
+  color:var(--td-readable-link);
+}
+
+/* Interactive inputs: text, dropdown options and focus must be legible. */
+html[data-theme="dark"] :is(.state-city-finder select,
+  .state-city-finder input,.home-location-form select,
+  .home-location-form input,.searchbox select,.searchbox input,
+  .setting-field select,.setting-field input,
+  .global-search-row input,.auth-fields input,.auth-fields select,
+  .discovery-input input,.ekadashi-select select){
+  background:var(--td-readable-input);
+  color:var(--td-readable-ink);
+  border-color:var(--td-readable-line);
+  color-scheme:dark;
+}
+html[data-theme="dark"] :is(select,option,textarea,input){color-scheme:dark}
+html[data-theme="dark"] :is(input,textarea)::placeholder{color:#c4b4aa;opacity:1}
+html[data-theme="dark"] :is(.state-city-finder,.home-location-form) .form-field label{
+  color:var(--td-readable-muted);
+}
+html[data-theme="dark"] :is(.state-city-finder select,.state-city-finder input){
+  border:1px solid var(--td-readable-line);
+}
+html[data-theme="dark"] :is(.home-city-results,.home-city-option){
+  color:var(--td-readable-ink);
+}
+html[data-theme="dark"] .home-city-option:hover,
+html[data-theme="dark"] .home-city-option[aria-selected="true"]{
+  background:var(--td-readable-hover);
+  color:var(--td-readable-ink);
+}
+html[data-theme="dark"] .home-city-option small{
+  color:var(--td-readable-muted);
+}
+html[data-theme="dark"] .home-city-results{
+  box-shadow:0 18px 38px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] :is(.all-city-card:hover,.search-result-card:hover){
+  background:var(--td-readable-hover);
+}
+html[data-theme="dark"] :is(.home-location-form select,.home-location-form input):focus-visible{
+  outline-color:#f0c9a6;
+}
+
+/* Explicit dark panels must keep light foreground in BOTH themes. */
+html .nextbar,
+html[data-theme="dark"] .nextbar{
+  background:var(--td-readable-highlight);
+  border-color:#74545c;
+  color:var(--td-readable-highlight-ink);
+}
+html .nextbar :is(h2,h3,p,.kicker,.nextbar-label,.date-arrows a),
+html[data-theme="dark"] .nextbar :is(h2,h3,p,.kicker,.nextbar-label,.date-arrows a){
+  color:var(--td-readable-highlight-ink);
+}
+html .nextbar .date-arrows a{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+}
+html .nextbar .date-arrows .next-link{
+  background:#fff7ed;
+  color:#542e37;
+  border-color:#fff7ed;
+}
+html[data-theme="dark"] .nextbar .date-arrows .next-link{
+  background:#fff7ed;
+  color:#542e37;
+}
+html[data-theme="dark"] .hero .featured{
+  background:#4c2b38;
+  border-color:#78606d;
+  color:#fff8ee;
+}
+html[data-theme="dark"] .hero .featured :is(.featured-name,.featured-time,.featured-top,.featured-paksha,.featured-label){
+  color:#fff8ee;
+}
+html[data-theme="dark"] .td-auth-art,
+html[data-theme="dark"] .td-auth-art :is(h1,h2,h3,p,.td-art-caption){
+  color:#fff6e9;
+}
+
+/* Notices and card accents: never leave pale amber backgrounds in Dark Mode. */
+html[data-theme="dark"] .notice-wrap{
+  background:var(--td-readable-card);
+  border-color:var(--td-readable-line);
+}
+html[data-theme="dark"] .notice-label,
+html[data-theme="dark"] .muted-tag,
+html[data-theme="dark"] .eyebrow{
+  background:var(--td-readable-callout);
+  color:var(--td-readable-callout-ink);
+  border-color:var(--td-readable-line);
+}
+html[data-theme="dark"] .factcard.first,
+html[data-theme="dark"] :is(.highlight,.muhurat-warning,.prose-tip,
+  .astro-state,.settings-toggle,.auth-switch){
+  background:var(--td-readable-soft);
+  color:var(--td-readable-ink);
+  border-color:var(--td-readable-line);
+}
+html[data-theme="dark"] .highlight :is(p,h3),
+html[data-theme="dark"] .muhurat-warning{
+  color:var(--td-readable-ink);
+}
+html[data-theme="dark"] .fact-icon,
+html[data-theme="dark"] .round-icon,
+html[data-theme="dark"] .highlight-emblem,
+html[data-theme="dark"] .ekadashi-number,
+html[data-theme="dark"] .advice-no{
+  background:var(--td-readable-soft);
+  color:var(--td-readable-link);
+}
+html[data-theme="dark"] .hero .verified,
+html[data-theme="dark"] .verified{
+  color:#9fe2b7;
+}
+html[data-theme="dark"] :is(.choghadiya-slot,.city-pills a,.home-shortcuts-grid a,
+  .premium-zodiac-grid a,.premium-festival-card){
+  background:var(--td-readable-card);
+  border-color:var(--td-readable-line);
+  color:var(--td-readable-ink);
+}
+html[data-theme="dark"] :is(.city-pills a.active,.premium-zodiac-grid a:hover,
+  .home-shortcuts-grid a:hover,.settings-sidebar a:hover){
+  background:var(--td-readable-hover);
+  color:var(--td-readable-ink);
+}
+html[data-theme="dark"] .choghadiya-slot :is(b,strong,small){
+  color:var(--td-readable-ink);
+}
+html[data-theme="dark"] :is(.freshness-banner,.muhurat-item.negative){
+  border-color:#cc9b75;
+}
+html[data-theme="dark"] .freshness-banner{
+  background:var(--td-readable-danger-bg);
+  color:var(--td-readable-danger-ink);
+}
+html[data-theme="dark"] .muhurat-item.negative b{color:#efb098}
+html[data-theme="dark"] .muhurat-item.positive b{color:#a4e2bc}
+html[data-theme="dark"] .prose-tip{color:var(--td-readable-ink)}
+
+/* Calendar selected day, compact cells and important annotations. */
+html[data-theme="dark"] .calendar-day.today{
+  background:#3f3037;
+  border-color:#c7a98b;
+}
+html[data-theme="dark"] .calendar-date{
+  background:#533c3e;
+  color:#fff1e6;
+}
+html[data-theme="dark"] .calendar-festival{
+  background:#503c31;
+  color:#ffebc9;
+}
+html[data-theme="dark"] :is(.calendar-tithi,.calendar-day strong){
+  color:var(--td-readable-ink);
+}
+html[data-theme="dark"] :is(.calendar-paksha,.calendar-dayname,.calendar-explainer){
+  color:var(--td-readable-muted);
+}
+
+/* Source and account panels often contain fixed pastel backgrounds. */
+html[data-theme="dark"] :is(.td-auth-provider-note,.td-dashboard-empty,
+  .user-profile-avatar,.dashboard-quicklink,.td-theme-choices button,
+  .pwa-update-notice){
+  background:var(--td-readable-card);
+  color:var(--td-readable-ink);
+  border-color:var(--td-readable-line);
+}
+html[data-theme="dark"] :is(.dashboard-quicklink small,.td-theme-choices button small,
+  .td-dashboard-empty,.td-auth-provider-note p){
+  color:var(--td-readable-muted);
+}
+html[data-theme="dark"] :is(.auth-fields label,.td-dashboard-profile label,
+  .td-dashboard-section-heading h3){
+  color:var(--td-readable-ink);
+}
+
+/* Light Mode legibility: avoid muted-on-pale and text on maroon. */
+html[data-theme="light"] :is(.state-city-finder,.home-location-form,
+  .all-city-card,.home-city-results){
+  background:var(--td-readable-card);
+  color:var(--td-readable-ink);
+  border-color:var(--td-readable-line);
+}
+html[data-theme="light"] .home-city-option:hover,
+html[data-theme="light"] .home-city-option[aria-selected="true"]{
+  background:var(--td-readable-hover);
+}
+html[data-theme="light"] :is(.home-location-status,.home-location-explainer,
+  .home-city-option small,.all-city-card small,.prose p,.prose li){
+  color:var(--td-readable-muted);
+}
+html[data-theme="light"] .home-location-explainer a,
+html[data-theme="light"] .prose a{color:var(--td-readable-link)}
+html[data-theme="light"] .hero .verified{color:#27573d}
+
+/* Accessibility: settings high contrast enhances both themes. */
+html[data-theme="dark"][data-contrast="high"]{
+  --td-readable-ink:#fffdf9;
+  --td-readable-muted:#f0e6dc;
+  --td-readable-link:#ffe2b7;
+  --td-readable-line:#bbadb6;
+}
+html[data-theme="light"][data-contrast="high"]{
+  --td-readable-ink:#1e1512;
+  --td-readable-muted:#342723;
+  --td-readable-link:#65263a;
+  --td-readable-line:#73635b;
+}
+html[data-theme="dark"] :is(button,a,input,select,textarea,summary):focus-visible{
+  outline-color:#ffd28e;
+}
+html[data-theme="light"] :is(button,a,input,select,textarea,summary):focus-visible{
+  outline-color:#79394a;
+}
+
+/* Print must always be ink on paper, independent of selected device theme. */
+@media print{
+  html[data-theme="dark"] body{background:#fff!important;color:#111!important}
+  html[data-theme="dark"] :is(.astro-panel,.panel,.factcard,.article-card,
+    .faq-grid details,.calendar-day,.nextbar){
+    background:#fff!important;color:#111!important;border-color:#777!important;
+    box-shadow:none!important;
+  }
+  html[data-theme="dark"] .nextbar :is(h2,h3,p,.kicker,.nextbar-label){
+    color:#111!important;
+  }
+}
