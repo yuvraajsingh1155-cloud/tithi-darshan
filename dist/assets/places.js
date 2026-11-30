@@ -197,6 +197,10 @@
         const textTotal = Number(index.total).toLocaleString('en-IN');
         directory.setAttribute('data-place-total',String(index.total));
         setStatus('भारत में '+textTotal+' स्थानों की सूची दर्ज है।');
+        put('india-total-count',textTotal+' स्थान दर्ज · 36 राज्य और केंद्रशासित प्रदेश');
+        const params=new URLSearchParams(location.search);
+        const initialSearch=params.get('q');
+        if(initialSearch && searchInput)searchInput.value=initialSearch.slice(0,90);
         stateSelect?.addEventListener('change',() => {
           if (searchInput) searchInput.value = '';
           void changeState();
