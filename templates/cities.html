@@ -1,2 +1,16 @@
 {% extends 'base.html' %}
-{% block content %}<div class="subhero"><div class="shell"><span class="kicker">स्थान आधारित पंचांग</span><h1>अपना शहर चुनें</h1><p>सूर्योदय, सूर्यास्त और दैनिक मुहूर्त स्थानीय निर्देशांकों पर आधारित होते हैं। आज का पंचांग देखने के लिए अपना शहर चुनें।</p></div></div><section class="shell content-section"><div class="all-city-grid">{% for city in cities %}<a class="all-city-card" href="/shehar/{{ city.slug }}/"><span class="pin">⌖</span><span><strong>{{ city.name }}</strong><small>{{ city.english }} · भारत</small></span><span class="arrow">↗</span></a>{% endfor %}</div></section>{% endblock %}
+{% block content %}
+<div class="subhero"><div class="shell"><span class="kicker">भारत का स्थान आधारित पंचांग</span><h1>पहले राज्य चुनें, फिर शहर</h1><p>भारत के सभी 28 राज्य और 8 केंद्रशासित प्रदेश सूचीबद्ध हैं। अभी {{ cities|length }} शहरों के अपने निर्देशांक पर गणना किए गए पंचांग उपलब्ध हैं। नए स्थान चरणबद्ध जोड़े जा रहे हैं।</p></div></div>
+<section class="shell content-section" aria-label="राज्य और शहर चुनें">
+ <div class="state-city-finder">
+  <div class="form-field"><label for="region-picker">राज्य / केंद्रशासित प्रदेश</label><select id="region-picker">{% for region in states %}<option value="{{region.code}}">{{region.name}}{% if region.type == 'ut' %} (केंद्रशासित प्रदेश){% endif %}</option>{% endfor %}</select></div>
+  <div class="form-field"><label for="city-filter-input">शहर का नाम खोजें</label><input type="search" id="city-filter-input" placeholder="जैसे लखनऊ, जयपुर, चेन्नई" autocomplete="off"></div>
+  <p class="astro-small" id="city-result-count" role="status" aria-live="polite"></p>
+ </div>
+ <div class="all-city-grid" id="nationwide-city-grid">{% for city in cities %}
+ <a class="all-city-card" data-region="{{city.state}}" data-search="{{city.name}} {{city.english|lower}}" href="/shehar/{{city.slug}}/"><span class="pin">⌖</span><span><strong>{{city.name}}</strong><small>{{city.english}} · {% for region in states %}{% if region.code==city.state %}{{region.name}}{% endif %}{% endfor %}</small></span><span class="arrow">↗</span></a>{% endfor %}
+ </div>
+ <p id="city-no-results" hidden>इस राज्य के लिए चुने गए नाम का शहर अभी उपलब्ध नहीं है। गलत स्थानीय समय दिखाने के बजाय हम केवल जाँचे गए शहरों के गणना-पेज प्रकाशित करते हैं।</p>
+</section>
+<script src="/assets/state-city.js?v=1" defer></script>
+{% endblock %}
