@@ -1,0 +1,98 @@
+name: Publish India Places Directory
+on:
+  push:
+    paths:
+      - '.github/workflows/india-locations.yml'
+      - 'scripts/build_locations.py'
+      - 'templates/cities.html'
+      - 'templates/place.html'
+      - 'assets/places.js'
+      - 'assets/state-city.js'
+      - 'assets/state-city.css'
+      - 'data/states.json'
+      - 'data/cities.json'
+  workflow_dispatch:
+  schedule:
+    # Weekly upstream gazetteer refresh on Sundays (UTC).
+    - cron: '28 3 * * 0'
+permissions:
+  contents: write
+concurrency:
+  group: india-locations
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install free astronomy dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Validate location parsing and JavaScript syntax
+        run: |
+          python -m unittest discover -s tests -p 'test_india_places.py' -v
+          node --check assets/places.js
+          node --check assets/state-city.js
+      - name: Download GeoNames India and generate state, town and village directories
+        run: python scripts/build_locations.py
+      - name: Confirm coverage and safe asset sizes
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          root=pathlib.Path("dist/india-locations")
+          info=json.loads((root/"index.json").read_text(encoding="utf-8"))
+          assert len(info["counts"]) == 36, info["counts"]
+          assert info["total"] >= 20000, info["total"]
+          assert sum(info["counts"].values()) == info["total"]
+          assert all((root/(state+".json")).exists() for state in info["counts"])
+          for state in info["counts"]:
+              asset=root/(state+".json")
+              assert asset.stat().st_size < 24*1024*1024, (state,asset.stat().st_size)
+          assert pathlib.Path("dist/sthan/index.html").exists()
+          assert pathlib.Path("dist/shehar/index.html").exists()
+          assert pathlib.Path("dist/tithi-global.json").exists()
+          print("Ready for public distribution:", info["total"], "places across 36 regions")
+          PY
+      - name: Commit only the generated directory and supporting pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/india-locations dist/shehar/index.html dist/sthan/index.html \
+                  dist/assets/places.js dist/assets/state-city.js dist/assets/state-city.css \
+                  dist/tithi-global.json
+          if git diff --cached --quiet; then
+            echo "No directory changes to commit"
+            exit 0
+          fi
+          git commit -m "chore: publish nationwide Indian city, town and village catalog"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "India place directory published successfully"
+              exit 0
+            fi
+            echo "Concurrent commit detected; attempting safe rebase"
+            git fetch origin main
+            git -c rebase.autoStash=true rebase origin/main || {
+              git rebase --abort || true
+              echo "Safe rebase failed; no force push attempted" >&2
+              exit 1
+            }
+          done
+          echo "Could not safely push location data" >&2
+          exit 1
+      - name: Request Cloudflare Pages rebuild when deploy hook exists
+        if: success()
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$CLOUDFLARE_DEPLOY_HOOK" ]; then
+            curl --fail --silent --show-error --retry 3 -X POST "$CLOUDFLARE_DEPLOY_HOOK"
+          else
+            echo "Using configured Cloudflare Git integration; production deploy must be verified"
+          fi
