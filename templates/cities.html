@@ -12,5 +12,16 @@
  </div>
  <p id="city-no-results" hidden>इस राज्य के लिए चुने गए नाम का शहर अभी उपलब्ध नहीं है। गलत स्थानीय समय दिखाने के बजाय हम केवल जाँचे गए शहरों के गणना-पेज प्रकाशित करते हैं।</p>
 </section>
+<section class="shell content-section" id="india-place-directory">
+ <div class="section-heading"><div><span class="kicker">अतिरिक्त स्थानों की विस्तृत सूची</span><h2>भारत के हजारों अन्य शहर-कस्बे खोजें</h2><p>खुले GeoNames populated-place डेटाबेस से राज्य चुनें और शहर का नाम टाइप करें। इनके लिए स्थानीय सौर समय अनुमानित और खगोलीय तिथि पूर्व-गणना आधारित है; ऊपर उपलब्ध शहरों में पूरा पंचांग देखें।</p></div></div>
+ <div class="state-city-finder">
+  <div class="form-field"><label for="india-region-picker">राज्य / केंद्रशासित प्रदेश</label><select id="india-region-picker">{% for region in states %}<option value="{{region.code}}">{{region.name}}</option>{% endfor %}</select></div>
+  <div class="form-field"><label for="india-place-query">शहर, कस्बा या जिले का नाम</label><input id="india-place-query" type="search" placeholder="स्थान का नाम लिखें" autocomplete="off"></div>
+  <p id="india-place-count" role="status" aria-live="polite">विस्तृत स्थान-सूची लोड हो रही है…</p>
+ </div>
+ <div id="india-place-results" class="all-city-grid"></div>
+ <p class="astro-small">स्थान स्रोत: <a href="https://github.com/lmfmaier/cities-json" rel="nofollow noopener" target="_blank">GeoNames-derived cities500.json (CC BY 4.0)</a>। इनमें गाँव जैसे छोटे आबादी वाले स्थान भी हो सकते हैं। यह Census Towns की आधिकारिक सूची नहीं है और सभी बस्तियों को शामिल करने का दावा नहीं है।</p>
+</section>
 <script src="/assets/state-city.js?v=1" defer></script>
+<script src="/assets/places.js?v=1" defer></script>
 {% endblock %}
