@@ -330,9 +330,8 @@ def main():
     # on the optional nationwide place lookup page. This is NOT a full city Panchang.
     global_tithis={d.isoformat():civil_tithi_segments(d) for d in dates_between(start,end)}
     (DIST/'tithi-global.json').write_text(json.dumps(global_tithis,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-    # Build optional populated-place directory without preventing core Panchang publishing.
-    from build_locations import main as build_india_locations
-    build_india_locations()
+    # Nationwide place catalog is published separately by india-locations.yml,
+    # so its large download does not delay the daily Panchang generator.
     # Real per-city monthly calendars reuse the sunrise-based daily computation.
     # Only calendar cells in the published daily window link to a date page.
     months=[date(today.year,today.month,1)]
