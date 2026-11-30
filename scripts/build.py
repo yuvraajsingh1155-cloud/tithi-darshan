@@ -22,7 +22,7 @@ import xml.sax.saxutils as xmlutils
 from datetime import date, timedelta, datetime
 from zoneinfo import ZoneInfo
 from jinja2 import Environment, FileSystemLoader, select_autoescape
-from panchang import panchang_for, event_jd, dt_from_jd, IST
+from panchang import panchang_for, event_jd, dt_from_jd, IST, civil_tithi_segments
 from choghadiya import daytime_choghadiya, nighttime_choghadiya
 from generate_icons import write_app_icons
 
@@ -326,6 +326,13 @@ def main():
                         previous_date=(d-timedelta(days=1)).isoformat() if d>start else None,next_date=(d+timedelta(days=1)).isoformat() if d<end else None,
                         min_date=start.isoformat(),max_date=end.isoformat(),recent_articles=articles[:4],deities=deities,topics=TOPICS,zodiac_links=zodiac_links,upcoming_festivals=upcoming_festivals)
                     write('/',home)
+    # Date-specific exact global lunar Tithi transitions; city sunrise is selected locally
+    # on the optional nationwide place lookup page. This is NOT a full city Panchang.
+    global_tithis={d.isoformat():civil_tithi_segments(d) for d in dates_between(start,end)}
+    (DIST/'tithi-global.json').write_text(json.dumps(global_tithis,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    # Build optional populated-place directory without preventing core Panchang publishing.
+    from build_locations import main as build_india_locations
+    build_india_locations()
     # Real per-city monthly calendars reuse the sunrise-based daily computation.
     # Only calendar cells in the published daily window link to a date page.
     months=[date(today.year,today.month,1)]
