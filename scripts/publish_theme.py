@@ -1,56 +1,71 @@
 #!/usr/bin/env python3
-"""Safely apply shared WCAG contrast stylesheet to all static Tithi Darshan pages.
+"""Publish accessibility and mobile responsive CSS on every pre-generated page.
 
-Runs after code update, without recomputing expensive Swiss Ephemeris Panchang.
-Idempotent: stylesheet link appears once per page. Does not touch page data.
+Runs without recalculating thousands of Swiss Ephemeris pages.
+Adds any missing stylesheet links exactly once (idempotent).
+Copies source CSS, then checks that generated assets match.
 """
 from __future__ import annotations
+
 import argparse
 from pathlib import Path
 import re
 import shutil
 
-ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
-SOURCE = ROOT / "assets" / "theme-consistency.css"
-PUBLIC_ASSET = DIST / "assets" / SOURCE.name
-STYLESHEET = "/assets/theme-consistency.css?v=20261130"
-MARKUP = '  <link rel="stylesheet" href="' + STYLESHEET + '">\n'
-HTML_TAG = re.compile(r"</head\s*>", re.IGNORECASE)
+ROOT=Path(__file__).resolve().parent.parent
+DIST=ROOT/"dist"
+STYLESHEETS=(
+    ("theme-consistency.css","20261130"),
+    ("mobile-responsive.css","20261130"),
+)
+HEAD_END=re.compile(r"</head\s*>", re.IGNORECASE)
+VIEWPORT=re.compile(r'<meta\s+name="viewport"\s+content="[^"]*"\s*/?>',re.IGNORECASE)
+VIEWPORT_FIXED='<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
 
-def apply(*, check:bool=False) -> tuple[int,int,int]:
-    if not SOURCE.exists():
-        raise FileNotFoundError(SOURCE)
+def apply(*, check: bool=False) -> tuple[int,int,int]:
     if not DIST.is_dir():
         raise FileNotFoundError(DIST)
-    if not check:
-        PUBLIC_ASSET.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(SOURCE, PUBLIC_ASSET)
-    if not PUBLIC_ASSET.exists() or SOURCE.read_bytes()!=PUBLIC_ASSET.read_bytes():
-        raise AssertionError("Published stylesheet is missing or out of sync")
-    scanned=0
-    updated=0
-    missing=0
+    for filename,_ in STYLESHEETS:
+        original=ROOT/"assets"/filename
+        target=DIST/"assets"/filename
+        if not original.exists():
+            raise FileNotFoundError(original)
+        if not check:
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(original,target)
+        if not target.exists() or original.read_bytes()!=target.read_bytes():
+            raise AssertionError("Published stylesheet is out of sync: "+filename)
+    scanned=updated=missing=0
     for page in sorted(DIST.rglob("*.html")):
-        data=page.read_text(encoding="utf-8")
-        if not HTML_TAG.search(data):
+        text=page.read_text(encoding="utf-8")
+        if not HEAD_END.search(text):
             continue
         scanned+=1
-        if STYLESHEET in data:
+        expected=[]
+        for filename,version in STYLESHEETS:
+            href=f"/assets/{filename}?v={version}"
+            if href not in text:
+                expected.append('  <link rel="stylesheet" href="'+href+'">\n')
+        if "name=\"viewport\"" in text and "viewport-fit=cover" not in text:
+            if VIEWPORT.search(text):
+                text=VIEWPORT.sub(VIEWPORT_FIXED,text,count=1)
+                expected.append("viewport")
+        if not expected:
             continue
         missing+=1
         if check:
             continue
-        patched=HTML_TAG.sub(lambda match: MARKUP+match.group(0), data, count=1)
-        if patched==data or patched.count(STYLESHEET)!=1:
-            raise ValueError("Could not safely add stylesheet to "+str(page))
-        page.write_text(patched,encoding="utf-8")
+        if expected and expected[-1]=="viewport":
+            expected.pop()
+        if expected:
+            text=HEAD_END.sub(lambda match:"".join(expected)+match.group(0),text,count=1)
+        page.write_text(text,encoding="utf-8")
         updated+=1
-    if scanned < 100:
-        raise AssertionError("Generated HTML directory unexpectedly small")
+    if scanned<100:
+        raise AssertionError(f"Only {scanned} generated HTML pages; expected >=100")
     if check and missing:
-        raise AssertionError(f"{missing} of {scanned} pages still lack shared theme CSS")
-    print(f"Scanned {scanned} HTML pages; updated {updated}; missing {missing}; check={check}")
+        raise AssertionError(f"{missing}/{scanned} HTML pages missing required responsive/theme styles or viewport")
+    print(f"Scanned={scanned}, updated={updated}, noncompliant={missing}, check={check}")
     return scanned,updated,missing
 
 if __name__=="__main__":
