@@ -1,0 +1,331 @@
+/* TITHI DARSHAN — device-responsive layout safety layer
+ * Mobile-first recovery for 280–480px phones, tablets and landscape.
+ * Loaded AFTER existing theme and home CSS; does not disable user zoom.
+ * Keep in sync with tests/test_mobile_layout.cjs.
+ */
+
+/* Every grid/flex child may shrink rather than force the page wider. */
+html{
+  width:100%;
+  max-width:100%;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+}
+body,main,#main-content,header,footer{
+  min-width:0;
+}
+#main-content{width:100%;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+:where(.shell,.hero-grid,.hero-main,.featured,.section-flex,.panel,
+  .content-section,.heritage-section,.settings-layout,.settings-main,
+  .settings-form,.settings-section,.astro-layout,.astro-panel,
+  .td-auth-stage,.td-auth-form-shell,.td-dashboard-shell,
+  .td-dashboard-main,.td-dashboard-welcome,.td-dashboard-metric,
+  .td-dashboard-tools,.td-footer-grid,.td-footer-brand,
+  .prose-wrap,.prose,.aside,.article-card,.topic-card,
+  .deity-card,.five-grid,.advice-grid,.faq-grid,.calendar-wrap,
+  .calendar-toolbar,.choghadiya-grid,.choghadiya-slot,
+  .home-shortcuts-grid,.premium-zodiac-grid,.premium-festival-grid,
+  .all-city-grid,.state-city-finder,.home-location-form,
+  .home-location-form .form-field,.home-city-field,.discovery-band,
+  .discovery-search,.discovery-input,.global-search-row,
+  .search-results-grid,.search-result-card,.td-auth-form-shell,
+  .astro-koota-form,.astro-koota-form fieldset,.dashboard-quicklinks,
+  .td-theme-choices,.td-dashboard-profile,.td-search-dialog,
+  .td-command-head,.td-command-results,.nextbar,.date-arrows){
+  min-width:0;
+  max-width:100%;
+}
+:where(img,picture,video,canvas,iframe,embed,object){
+  max-width:100%;
+}
+:where(img,video){height:auto}
+:where(.shell,.prose,.article-content,.astro-panel,.panel,
+  .faq-grid,.all-city-card,.calendar-day,.td-footer,
+  .settings-section,.home-location-form){
+  overflow-wrap:anywhere;
+}
+:where(pre,code,.prose pre,.article-content pre){
+  overflow-wrap:anywhere;
+}
+:where(pre,.prose pre,.article-content pre){
+  max-width:100%;
+  overflow-x:auto;
+  white-space:pre;
+  -webkit-overflow-scrolling:touch;
+}
+/* Keep wide comparative tables in a local horizontal scroll rather than
+ * shrinking the WHOLE document/viewport to fit their columns. */
+:where(.koota-result-table,.prose table,.article-content table,
+  .astro-panel table,.account-data-tools table){
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+:where(.koota-result-table) {
+  display:block;
+  width:100%;
+}
+:where(.prose table,.article-content table,.astro-panel table,.account-data-tools table){
+  display:block;
+  width:max-content;
+  min-width:0;
+}
+:where(.td-search-dialog,.td-profile-dropdown,.td-toast,.pwa-update-notice){
+  max-width:calc(100vw - 24px);
+}
+:where(.form-field,.setting-field,.auth-fields,.td-search-field,
+  .global-search-row,.discovery-input) :is(input,select,textarea){
+  max-width:100%;
+  min-width:0;
+}
+:where(.hero-main,.hero-sub,.section-heading,.section-heading p,.featured,
+  .astro-panel,.panel,.all-city-card,.calendar-day,.td-command-result,
+  .td-dashboard-metric) :is(h1,h2,h3,p,strong,small,span){
+  overflow-wrap:anywhere;
+}
+
+/* Core navigation: brand flex may shrink instead of pushing action buttons
+ * outside a 320px phone. Do not compromise mobile menu touch targets. */
+.td-app-header .nav{min-width:0;max-width:100%}
+.td-app-header .td-brand{min-width:0;max-width:100%;flex-shrink:1}
+.td-app-header .td-brand>span{min-width:0}
+.td-app-header .td-brand b{overflow-wrap:normal}
+.td-app-header .header-actions{min-width:0;flex:0 0 auto}
+.td-app-header .td-primary-nav{max-width:100%}
+.td-app-header .td-primary-nav[aria-hidden="true"]{visibility:hidden}
+.td-app-header .td-nav-panel{max-width:100%}
+
+/* Finger-friendly form fields in all modes; iOS should not auto-zoom to an
+ * 16px input — Safari zoom on focus looks like a page scaling bug. */
+@media (pointer:coarse){
+  :where(input,select,textarea){font-size:max(16px,1rem)}
+}
+:where(.state-city-finder,.home-location-form,.searchbox) input[type="search"],
+:where(.state-city-finder,.home-location-form,.searchbox) select{
+  min-width:0;
+  max-width:100%;
+}
+
+/* Tablet mode: use columns as space permits, with no hard min-content track. */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero .featured{max-width:100%;min-width:0}
+  .prose-wrap{grid-template-columns:minmax(0,1fr)}
+  .prose-wrap .aside{position:static;max-width:100%}
+  .section-flex{grid-template-columns:minmax(0,1fr)}
+  .td-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .td-footer-brand{grid-column:1/-1}
+  .td-dashboard-shell{grid-template-columns:minmax(0,1fr)}
+  .td-dashboard-sidebar{position:static}
+  .td-auth-stage{grid-template-columns:minmax(0,1fr)}
+  .settings-layout{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Small landscape phones and 7–8" tablets. */
+@media (max-width:760px){
+  .shell{width:100%;max-width:100%;padding-inline:clamp(12px,4vw,22px)}
+  .hero-grid{gap:15px;padding-block:clamp(16px,4vw,28px)}
+  .five-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .all-city-grid,.faq-grid,.advice-grid,.ekadashi-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .topic-grid,.deity-grid,.deity-grid:not(.deity-grid-large),
+  .home-shortcuts-grid,.premium-zodiac-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .premium-festival-grid,.search-results-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .settings-layout,.astro-layout,.td-dashboard-profile,
+  .deity-detail-grid,.deity-detail-text{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .td-dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .td-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .td-footer-brand{grid-column:1/-1}
+  .section-heading{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px}
+  .section-heading>:is(a,button){max-width:100%}
+  .nextbar{display:flex;flex-wrap:wrap;gap:12px;max-width:100%}
+  .date-arrows{flex-wrap:wrap;max-width:100%}
+  .date-arrows a{white-space:normal}
+  .muted-tag{white-space:normal}
+  .settings-sidebar,.td-dashboard-sidebar{max-width:100%;overflow-x:auto}
+  .global-search-row{flex-wrap:wrap}
+  .global-search-row input{flex:1 1 100%}
+  .global-search-row button{flex:1 1 auto;min-height:44px}
+  .calendar-toolbar,.calendar-toolbar form,#month-calendar-form{
+    max-width:100%;
+    min-width:0;
+  }
+  #month-calendar-form .setting-field{flex:1 1 100%;min-width:0}
+  #month-calendar-form select{width:100%;max-width:100%}
+  .home-location-form .form-field{min-width:0}
+}
+
+/* A monthly calendar has seven columns. On a 320px screen, keep text
+ * legible by scrolling the calendar locally, not the entire website. */
+@media (max-width:540px){
+  .month-calendar{
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+    -webkit-overflow-scrolling:touch;
+    grid-template-columns:repeat(7,minmax(64px,1fr));
+    gap:4px;
+    padding:8px 4px 11px;
+    scrollbar-width:thin;
+  }
+  .calendar-day{min-width:0;width:auto;min-height:110px;padding:8px 5px}
+  .calendar-dayname{font-size:12px;min-width:0}
+  .calendar-tithi{font-size:12px;line-height:1.4}
+  .calendar-paksha{font-size:11px}
+  .calendar-festival{font-size:10px}
+  .calendar-date{font-size:13px;min-width:24px;min-height:24px}
+  .calendar-wrap .calendar-toolbar{padding:12px}
+}
+
+/* Most narrow-screen regression was in the home city finder: a legacy
+ * mobile rule imposed TWO grid columns, each with a 180px min-width.
+ * Force ONE vertical stack at phone widths. */
+@media (max-width:600px){
+  .hero .searchbox,.hero .home-location-form{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:100%;
+    gap:8px;
+    overflow:visible;
+    padding:9px;
+  }
+  .hero .searchbox .form-field,
+  .hero .home-location-form .form-field{
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    flex:0 1 auto;
+    padding:7px 9px;
+  }
+  .hero .searchbox .form-field :is(input,select),
+  .hero .home-location-form .form-field :is(input,select){
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-height:38px;
+    font-size:16px;
+  }
+  .hero .searchbox .form-rule{display:none}
+  .hero .searchbox .go-button,
+  .hero .home-location-form .go-button{
+    display:flex;
+    flex:0 0 auto;
+    grid-column:auto;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    min-height:48px;
+    white-space:normal;
+    margin:0;
+    text-align:center;
+  }
+  .hero .home-location-form .home-city-field{min-width:0}
+  .home-city-results{width:100%;max-width:100%}
+  .state-city-finder{display:flex;flex-direction:column;gap:12px;padding:14px}
+  .state-city-finder .form-field{width:100%;min-width:0;flex:0 0 auto}
+  .state-city-finder :is(input,select){min-height:44px;font-size:16px}
+  .home-location-status,.home-location-explainer{overflow-wrap:anywhere}
+  .discovery-band,.shell.discovery-band{
+    display:flex;
+    flex-direction:column;
+    width:calc(100% - 24px);
+    max-width:calc(100% - 24px);
+    margin-inline:12px;
+    min-width:0;
+  }
+  .discovery-search,.discovery-input{width:100%;min-width:0;max-width:100%}
+  .discovery-input{display:flex;flex-wrap:wrap;gap:8px}
+  .discovery-input input{flex:1 1 100%;max-width:100%;min-width:0;font-size:16px}
+  .discovery-input button{flex:1 1 auto;min-height:44px}
+  .premium-festival-card{min-width:0}
+}
+
+/* Small phones: no unreadable 3-column navigation, no clipped action labels. */
+@media (max-width:420px){
+  .td-app-header .nav{gap:6px}
+  .td-app-header .td-brand{gap:6px}
+  .td-app-header .td-brandmark{width:34px;height:34px;flex:0 0 34px}
+  .td-app-header .td-brand b{font-size:clamp(15px,4.3vw,18px)}
+  .td-app-header .td-brand small{display:none}
+  .td-app-header .header-actions{gap:4px}
+  .td-app-header .header-icon-button{width:38px;min-width:38px;min-height:40px}
+  .td-app-header #theme-toggle{display:none}
+  .hero-main h1{font-size:clamp(24px,7vw,31px);line-height:1.35}
+  .hero-sub{font-size:14px}
+  .featured-name{font-size:clamp(28px,8vw,38px)}
+  .five-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .factcard{padding:clamp(9px,3vw,15px);min-width:0}
+  .factcard strong{font-size:clamp(17px,5vw,23px);overflow-wrap:anywhere}
+  .muhurat-item{display:flex;flex-direction:column;align-items:flex-start}
+  .muhurat-item strong{min-width:0;width:100%;text-align:left;white-space:normal}
+  .timeline-row{gap:9px}
+  .timeline-row b{font-size:13px;white-space:normal;overflow-wrap:anywhere}
+  .home-shortcuts-grid,.premium-zodiac-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .home-shortcuts-grid a{padding:10px 7px;min-height:85px}
+  .td-theme-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .td-theme-choices button{min-width:0;padding:6px}
+  .td-theme-choices button strong{font-size:11px}
+  .td-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .td-footer-grid>div{min-width:0;overflow-wrap:anywhere}
+  .td-footer-bottom{overflow-wrap:anywhere}
+  .td-command-footer{display:flex;flex-wrap:wrap;gap:10px}
+  .td-auth-art{min-width:0}
+  .settings-toggle{flex-wrap:wrap}
+  .nextbar{padding:16px;margin-inline:0;border-radius:12px}
+  .nextbar h2{font-size:clamp(20px,5vw,28px)}
+}
+
+/* Ultra-compact widths & landscape-safe positioning. */
+@media (max-width:340px){
+  .shell{padding-inline:11px}
+  .td-app-header .td-brandmark{width:30px;height:30px;flex-basis:30px}
+  .td-app-header .td-brand b{font-size:15px}
+  .td-app-header .header-icon-button{width:36px;min-width:36px}
+  .factcard strong{font-size:16px}
+  .td-footer-grid{gap:12px}
+  .td-footer-grid>div:not(:first-child) a{font-size:12px}
+  .mobile-bottom-nav a small{font-size:9px}
+}
+
+/* Landscape mobile: keep fixed toolbars out of the reading area. */
+@media (max-height:450px) and (orientation:landscape){
+  .td-app-header .td-primary-nav{overflow-y:auto}
+  .td-search-dialog{max-height:95dvh;overflow-y:auto}
+  .home-city-results{max-height:35dvh}
+}
+
+/* Respect notch, round corners and gesture bar without inventing padding
+ * that makes the desktop narrower. */
+@supports (padding: max(0px)){
+  @media (max-width:760px){
+    .mobile-bottom-nav{
+      padding-left:max(6px,env(safe-area-inset-left,0px));
+      padding-right:max(6px,env(safe-area-inset-right,0px));
+      padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));
+    }
+  }
+}
+
+/* Last-resort compositor overflow guard. It never replaces the layout fixes
+ * above: intrinsic and grid widths are constrained independently. */
+@supports (overflow:clip){
+  html,body{overflow-x:clip}
+}
