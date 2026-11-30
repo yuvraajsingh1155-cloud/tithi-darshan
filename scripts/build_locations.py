@@ -169,8 +169,9 @@ def refresh_templates() -> None:
     env=Environment(loader=FileSystemLoader(str(ROOT/"templates")),autoescape=select_autoescape(["html"]))
     states=STATES
     cities=json.loads((ROOT/"data/cities.json").read_text(encoding="utf-8"))
+    detailed_city_slugs={city["slug"] for city in cities if (DIST/"shehar"/city["slug"]/"index.html").exists()}
     now=datetime.now(timezone.utc)
-    shared={"states":states,"title":"भारत के सभी राज्यों के शहर, कस्बे और गाँव | तिथि दर्शन",
+    shared={"states":states,"detailed_city_slugs":detailed_city_slugs,"title":"भारत के सभी राज्यों के शहर, कस्बे और गाँव | तिथि दर्शन",
         "description":"राज्य और जिला चुनकर भारत के हजारों स्थान खोजें, स्थान-आधारित पंचांग के संदर्भ समय देखें।",
         "canonical":"https://hindu-tithi-darshan.pages.dev/shehar/","page_type":"cities",
         "robots_policy":"index,follow,max-image-preview:large",
