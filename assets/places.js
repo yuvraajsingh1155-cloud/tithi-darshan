@@ -3,8 +3,8 @@
   const directory=document.getElementById('india-place-directory');
   const placePage=document.getElementById('place-summary');
   if(!directory&&!placePage)return;
-  const states=directory?.querySelector('#region-picker');
-  const input=directory?.querySelector('#city-filter-input');
+  const states=directory?.querySelector('#india-region-picker');
+  const input=directory?.querySelector('#india-place-query');
   const grid=directory?.querySelector('#india-place-results');
   const status=directory?.querySelector('#india-place-count');
   const err=document.getElementById('place-error');
@@ -46,9 +46,6 @@
   }).then(async data=>{
     if(!Array.isArray(data.places))throw Error('स्थान-सूची का प्रारूप गलत है।');
     if(directory){
-      const recorded=document.querySelectorAll('#nationwide-city-grid [data-region]');
-      const officialSlugs=new Set([...recorded].map(a=>a.getAttribute('data-search')?.toLocaleLowerCase('hi-IN')));
-      let ticket=0;
       const render=()=>{
         if(!states||!grid||!input)return;
         const q=input.value.trim().toLocaleLowerCase('hi-IN');
