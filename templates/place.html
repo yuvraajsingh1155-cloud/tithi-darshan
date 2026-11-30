@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="subhero"><div class="shell"><span class="kicker">भारत का स्थान-आधारित पंचांग</span><h1>अपने कस्बे या शहर का समय देखें</h1><p>GeoNames से दर्ज स्थान के निर्देशांक पर अनुमानित सूर्योदय, सूर्यास्त और राहुकाल; तिथि का समय Swiss Ephemeris की पूर्व-गणना से लिया जाता है। पूर्ण पंचांग उपलब्ध 85 शहरों के पृष्ठों पर देखें।</p></div></div>
+<section class="shell content-section">
+ <div class="astro-panel" id="place-summary" aria-live="polite"><h2 id="place-name">स्थान की जानकारी खुल रही है…</h2><p id="place-meta"></p><p id="place-error" role="status"></p>
+ <div id="place-results" hidden>
+  <div class="five-grid">
+    <article class="factcard"><span>सूर्योदय (अनुमानित)</span><strong id="place-sunrise"></strong></article>
+    <article class="factcard"><span>सूर्यास्त (अनुमानित)</span><strong id="place-sunset"></strong></article>
+    <article class="factcard"><span>सूर्योदय की तिथि</span><strong id="place-tithi"></strong></article>
+    <article class="factcard"><span>राहुकाल (अनुमानित)</span><strong id="place-rahu"></strong></article>
+    <article class="factcard"><span>पंचांग की तारीख</span><strong id="place-date"></strong></article>
+  </div>
+ </div>
+ <p class="astro-small">महत्वपूर्ण: यह लोकेशन आधारित <strong>प्रारंभिक संदर्भ</strong> है; सूर्योदय/सूर्यास्त की गणना सामान्य क्षितिज और अनुमानित वातावरण पर आधारित है। ऊँचाई, पर्वत, द्वीप, क्षितिज और मौसम से वास्तविक दृश्य समय बदल सकता है। विशेष व्रत, शादी, पारण या अनुष्ठान के लिए स्थानीय प्रामाणिक पंचांग की पुष्टि करें।</p>
+ <p><a class="outline-button" href="/shehar/">दूसरा राज्य या शहर चुनें ↗</a> <a class="outline-button" href="/vidhi/">गणना विधि पढ़ें ↗</a></p>
+ <p class="astro-small">स्थान स्रोत: <a href="https://github.com/lmfmaier/cities-json" rel="nofollow noopener" target="_blank">GeoNames-derived cities-json (CC BY 4.0)</a>। यह सरकारी Census Towns की संपूर्ण और आधिकारिक सूची नहीं है।</p>
+ </div>
+</section>
+<script src="/assets/places.js?v=1" defer></script>
+{% endblock %}
