@@ -1,14 +1,767 @@
 [
-  {"slug":"delhi","name":"दिल्ली","english":"Delhi","lat":28.6139,"lon":77.2090,"alt":216},
-  {"slug":"lucknow","name":"लखनऊ","english":"Lucknow","lat":26.8467,"lon":80.9462,"alt":123},
-  {"slug":"varanasi","name":"वाराणसी","english":"Varanasi","lat":25.3176,"lon":82.9739,"alt":80},
-  {"slug":"mumbai","name":"मुंबई","english":"Mumbai","lat":19.0760,"lon":72.8777,"alt":14},
-  {"slug":"kolkata","name":"कोलकाता","english":"Kolkata","lat":22.5726,"lon":88.3639,"alt":9},
-  {"slug":"jaipur","name":"जयपुर","english":"Jaipur","lat":26.9124,"lon":75.7873,"alt":431},
-  {"slug":"bengaluru","name":"बेंगलुरु","english":"Bengaluru","lat":12.9716,"lon":77.5946,"alt":920},
-  {"slug":"patna","name":"पटना","english":"Patna","lat":25.5941,"lon":85.1376,"alt":53},
-  {"slug":"hardoi","name":"हरदोई","english":"Hardoi","lat":27.3947,"lon":80.1317,"alt":134},
-  {"slug":"prayagraj","name":"प्रयागराज","english":"Prayagraj","lat":25.4358,"lon":81.8463,"alt":98},
-  {"slug":"kanpur","name":"कानपुर","english":"Kanpur","lat":26.4499,"lon":80.3319,"alt":126},
-  {"slug":"bhopal","name":"भोपाल","english":"Bhopal","lat":23.2599,"lon":77.4126,"alt":527}
+  {
+    "slug": "delhi",
+    "name": "दिल्ली",
+    "english": "Delhi",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "alt": 216,
+    "state": "DL"
+  },
+  {
+    "slug": "lucknow",
+    "name": "लखनऊ",
+    "english": "Lucknow",
+    "lat": 26.8467,
+    "lon": 80.9462,
+    "alt": 123,
+    "state": "UP"
+  },
+  {
+    "slug": "varanasi",
+    "name": "वाराणसी",
+    "english": "Varanasi",
+    "lat": 25.3176,
+    "lon": 82.9739,
+    "alt": 80,
+    "state": "UP"
+  },
+  {
+    "slug": "mumbai",
+    "name": "मुंबई",
+    "english": "Mumbai",
+    "lat": 19.076,
+    "lon": 72.8777,
+    "alt": 14,
+    "state": "MH"
+  },
+  {
+    "slug": "kolkata",
+    "name": "कोलकाता",
+    "english": "Kolkata",
+    "lat": 22.5726,
+    "lon": 88.3639,
+    "alt": 9,
+    "state": "WB"
+  },
+  {
+    "slug": "jaipur",
+    "name": "जयपुर",
+    "english": "Jaipur",
+    "lat": 26.9124,
+    "lon": 75.7873,
+    "alt": 431,
+    "state": "RJ"
+  },
+  {
+    "slug": "bengaluru",
+    "name": "बेंगलुरु",
+    "english": "Bengaluru",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "alt": 920,
+    "state": "KA"
+  },
+  {
+    "slug": "patna",
+    "name": "पटना",
+    "english": "Patna",
+    "lat": 25.5941,
+    "lon": 85.1376,
+    "alt": 53,
+    "state": "BR"
+  },
+  {
+    "slug": "hardoi",
+    "name": "हरदोई",
+    "english": "Hardoi",
+    "lat": 27.3947,
+    "lon": 80.1317,
+    "alt": 134,
+    "state": "UP"
+  },
+  {
+    "slug": "prayagraj",
+    "name": "प्रयागराज",
+    "english": "Prayagraj",
+    "lat": 25.4358,
+    "lon": 81.8463,
+    "alt": 98,
+    "state": "UP"
+  },
+  {
+    "slug": "kanpur",
+    "name": "कानपुर",
+    "english": "Kanpur",
+    "lat": 26.4499,
+    "lon": 80.3319,
+    "alt": 126,
+    "state": "UP"
+  },
+  {
+    "slug": "bhopal",
+    "name": "भोपाल",
+    "english": "Bhopal",
+    "lat": 23.2599,
+    "lon": 77.4126,
+    "alt": 527,
+    "state": "MP"
+  },
+  {
+    "slug": "amaravati",
+    "name": "अमरावती",
+    "english": "Amaravati",
+    "state": "AP",
+    "lat": 16.5131,
+    "lon": 80.5165,
+    "alt": 0
+  },
+  {
+    "slug": "visakhapatnam",
+    "name": "विशाखापत्तनम",
+    "english": "Visakhapatnam",
+    "state": "AP",
+    "lat": 17.6868,
+    "lon": 83.2185,
+    "alt": 0
+  },
+  {
+    "slug": "vijayawada",
+    "name": "विजयवाड़ा",
+    "english": "Vijayawada",
+    "state": "AP",
+    "lat": 16.5062,
+    "lon": 80.648,
+    "alt": 0
+  },
+  {
+    "slug": "itanagar",
+    "name": "ईटानगर",
+    "english": "Itanagar",
+    "state": "AR",
+    "lat": 27.0844,
+    "lon": 93.6053,
+    "alt": 0
+  },
+  {
+    "slug": "naharlagun",
+    "name": "नाहरलागुन",
+    "english": "Naharlagun",
+    "state": "AR",
+    "lat": 27.1047,
+    "lon": 93.6951,
+    "alt": 0
+  },
+  {
+    "slug": "guwahati",
+    "name": "गुवाहाटी",
+    "english": "Guwahati",
+    "state": "AS",
+    "lat": 26.1445,
+    "lon": 91.7362,
+    "alt": 0
+  },
+  {
+    "slug": "dispur",
+    "name": "दिसपुर",
+    "english": "Dispur",
+    "state": "AS",
+    "lat": 26.1433,
+    "lon": 91.7898,
+    "alt": 0
+  },
+  {
+    "slug": "silchar",
+    "name": "सिलचर",
+    "english": "Silchar",
+    "state": "AS",
+    "lat": 24.8273,
+    "lon": 92.7979,
+    "alt": 0
+  },
+  {
+    "slug": "gaya",
+    "name": "गया",
+    "english": "Gaya",
+    "state": "BR",
+    "lat": 24.7955,
+    "lon": 85.0002,
+    "alt": 0
+  },
+  {
+    "slug": "muzaffarpur",
+    "name": "मुजफ्फरपुर",
+    "english": "Muzaffarpur",
+    "state": "BR",
+    "lat": 26.1209,
+    "lon": 85.3647,
+    "alt": 0
+  },
+  {
+    "slug": "raipur",
+    "name": "रायपुर",
+    "english": "Raipur",
+    "state": "CG",
+    "lat": 21.2514,
+    "lon": 81.6296,
+    "alt": 0
+  },
+  {
+    "slug": "bilaspur",
+    "name": "बिलासपुर",
+    "english": "Bilaspur",
+    "state": "CG",
+    "lat": 22.0797,
+    "lon": 82.1409,
+    "alt": 0
+  },
+  {
+    "slug": "panaji",
+    "name": "पणजी",
+    "english": "Panaji",
+    "state": "GA",
+    "lat": 15.4909,
+    "lon": 73.8278,
+    "alt": 0
+  },
+  {
+    "slug": "margao",
+    "name": "मडगांव",
+    "english": "Margao",
+    "state": "GA",
+    "lat": 15.2832,
+    "lon": 73.9862,
+    "alt": 0
+  },
+  {
+    "slug": "gandhinagar",
+    "name": "गांधीनगर",
+    "english": "Gandhinagar",
+    "state": "GJ",
+    "lat": 23.2156,
+    "lon": 72.6369,
+    "alt": 0
+  },
+  {
+    "slug": "ahmedabad",
+    "name": "अहमदाबाद",
+    "english": "Ahmedabad",
+    "state": "GJ",
+    "lat": 23.0225,
+    "lon": 72.5714,
+    "alt": 0
+  },
+  {
+    "slug": "surat",
+    "name": "सूरत",
+    "english": "Surat",
+    "state": "GJ",
+    "lat": 21.1702,
+    "lon": 72.8311,
+    "alt": 0
+  },
+  {
+    "slug": "gurugram",
+    "name": "गुरुग्राम",
+    "english": "Gurugram",
+    "state": "HR",
+    "lat": 28.4595,
+    "lon": 77.0266,
+    "alt": 0
+  },
+  {
+    "slug": "faridabad",
+    "name": "फरीदाबाद",
+    "english": "Faridabad",
+    "state": "HR",
+    "lat": 28.4089,
+    "lon": 77.3178,
+    "alt": 0
+  },
+  {
+    "slug": "shimla",
+    "name": "शिमला",
+    "english": "Shimla",
+    "state": "HP",
+    "lat": 31.1048,
+    "lon": 77.1734,
+    "alt": 0
+  },
+  {
+    "slug": "dharamshala",
+    "name": "धर्मशाला",
+    "english": "Dharamshala",
+    "state": "HP",
+    "lat": 32.219,
+    "lon": 76.3234,
+    "alt": 0
+  },
+  {
+    "slug": "ranchi",
+    "name": "रांची",
+    "english": "Ranchi",
+    "state": "JH",
+    "lat": 23.3441,
+    "lon": 85.3096,
+    "alt": 0
+  },
+  {
+    "slug": "jamshedpur",
+    "name": "जमशेदपुर",
+    "english": "Jamshedpur",
+    "state": "JH",
+    "lat": 22.8046,
+    "lon": 86.2029,
+    "alt": 0
+  },
+  {
+    "slug": "mysuru",
+    "name": "मैसूरु",
+    "english": "Mysuru",
+    "state": "KA",
+    "lat": 12.2958,
+    "lon": 76.6394,
+    "alt": 0
+  },
+  {
+    "slug": "mangaluru",
+    "name": "मंगलुरु",
+    "english": "Mangaluru",
+    "state": "KA",
+    "lat": 12.9141,
+    "lon": 74.856,
+    "alt": 0
+  },
+  {
+    "slug": "thiruvananthapuram",
+    "name": "तिरुवनंतपुरम",
+    "english": "Thiruvananthapuram",
+    "state": "KL",
+    "lat": 8.5241,
+    "lon": 76.9366,
+    "alt": 0
+  },
+  {
+    "slug": "kochi",
+    "name": "कोच्चि",
+    "english": "Kochi",
+    "state": "KL",
+    "lat": 9.9312,
+    "lon": 76.2673,
+    "alt": 0
+  },
+  {
+    "slug": "kozhikode",
+    "name": "कोझिकोड",
+    "english": "Kozhikode",
+    "state": "KL",
+    "lat": 11.2588,
+    "lon": 75.7804,
+    "alt": 0
+  },
+  {
+    "slug": "indore",
+    "name": "इंदौर",
+    "english": "Indore",
+    "state": "MP",
+    "lat": 22.7196,
+    "lon": 75.8577,
+    "alt": 0
+  },
+  {
+    "slug": "jabalpur",
+    "name": "जबलपुर",
+    "english": "Jabalpur",
+    "state": "MP",
+    "lat": 23.1815,
+    "lon": 79.9864,
+    "alt": 0
+  },
+  {
+    "slug": "pune",
+    "name": "पुणे",
+    "english": "Pune",
+    "state": "MH",
+    "lat": 18.5204,
+    "lon": 73.8567,
+    "alt": 0
+  },
+  {
+    "slug": "nagpur",
+    "name": "नागपुर",
+    "english": "Nagpur",
+    "state": "MH",
+    "lat": 21.1458,
+    "lon": 79.0882,
+    "alt": 0
+  },
+  {
+    "slug": "nashik",
+    "name": "नासिक",
+    "english": "Nashik",
+    "state": "MH",
+    "lat": 19.9975,
+    "lon": 73.7898,
+    "alt": 0
+  },
+  {
+    "slug": "imphal",
+    "name": "इम्फाल",
+    "english": "Imphal",
+    "state": "MN",
+    "lat": 24.817,
+    "lon": 93.9368,
+    "alt": 0
+  },
+  {
+    "slug": "shillong",
+    "name": "शिलांग",
+    "english": "Shillong",
+    "state": "ML",
+    "lat": 25.5788,
+    "lon": 91.8933,
+    "alt": 0
+  },
+  {
+    "slug": "aizawl",
+    "name": "आइजोल",
+    "english": "Aizawl",
+    "state": "MZ",
+    "lat": 23.7271,
+    "lon": 92.7176,
+    "alt": 0
+  },
+  {
+    "slug": "kohima",
+    "name": "कोहिमा",
+    "english": "Kohima",
+    "state": "NL",
+    "lat": 25.6747,
+    "lon": 94.11,
+    "alt": 0
+  },
+  {
+    "slug": "dimapur",
+    "name": "दीमापुर",
+    "english": "Dimapur",
+    "state": "NL",
+    "lat": 25.9091,
+    "lon": 93.7266,
+    "alt": 0
+  },
+  {
+    "slug": "bhubaneswar",
+    "name": "भुवनेश्वर",
+    "english": "Bhubaneswar",
+    "state": "OD",
+    "lat": 20.2961,
+    "lon": 85.8245,
+    "alt": 0
+  },
+  {
+    "slug": "cuttack",
+    "name": "कटक",
+    "english": "Cuttack",
+    "state": "OD",
+    "lat": 20.4625,
+    "lon": 85.883,
+    "alt": 0
+  },
+  {
+    "slug": "chandigarh",
+    "name": "चंडीगढ़",
+    "english": "Chandigarh",
+    "state": "CH",
+    "lat": 30.7333,
+    "lon": 76.7794,
+    "alt": 0
+  },
+  {
+    "slug": "amritsar",
+    "name": "अमृतसर",
+    "english": "Amritsar",
+    "state": "PB",
+    "lat": 31.634,
+    "lon": 74.8723,
+    "alt": 0
+  },
+  {
+    "slug": "ludhiana",
+    "name": "लुधियाना",
+    "english": "Ludhiana",
+    "state": "PB",
+    "lat": 30.901,
+    "lon": 75.8573,
+    "alt": 0
+  },
+  {
+    "slug": "jodhpur",
+    "name": "जोधपुर",
+    "english": "Jodhpur",
+    "state": "RJ",
+    "lat": 26.2389,
+    "lon": 73.0243,
+    "alt": 0
+  },
+  {
+    "slug": "udaipur",
+    "name": "उदयपुर",
+    "english": "Udaipur",
+    "state": "RJ",
+    "lat": 24.5854,
+    "lon": 73.7125,
+    "alt": 0
+  },
+  {
+    "slug": "gangtok",
+    "name": "गंगटोक",
+    "english": "Gangtok",
+    "state": "SK",
+    "lat": 27.3314,
+    "lon": 88.6138,
+    "alt": 0
+  },
+  {
+    "slug": "chennai",
+    "name": "चेन्नई",
+    "english": "Chennai",
+    "state": "TN",
+    "lat": 13.0827,
+    "lon": 80.2707,
+    "alt": 0
+  },
+  {
+    "slug": "coimbatore",
+    "name": "कोयंबटूर",
+    "english": "Coimbatore",
+    "state": "TN",
+    "lat": 11.0168,
+    "lon": 76.9558,
+    "alt": 0
+  },
+  {
+    "slug": "madurai",
+    "name": "मदुरै",
+    "english": "Madurai",
+    "state": "TN",
+    "lat": 9.9252,
+    "lon": 78.1198,
+    "alt": 0
+  },
+  {
+    "slug": "hyderabad",
+    "name": "हैदराबाद",
+    "english": "Hyderabad",
+    "state": "TS",
+    "lat": 17.385,
+    "lon": 78.4867,
+    "alt": 0
+  },
+  {
+    "slug": "warangal",
+    "name": "वारंगल",
+    "english": "Warangal",
+    "state": "TS",
+    "lat": 17.9689,
+    "lon": 79.5941,
+    "alt": 0
+  },
+  {
+    "slug": "agartala",
+    "name": "अगरतला",
+    "english": "Agartala",
+    "state": "TR",
+    "lat": 23.8315,
+    "lon": 91.2868,
+    "alt": 0
+  },
+  {
+    "slug": "agra",
+    "name": "आगरा",
+    "english": "Agra",
+    "state": "UP",
+    "lat": 27.1767,
+    "lon": 78.0081,
+    "alt": 0
+  },
+  {
+    "slug": "ayodhya",
+    "name": "अयोध्या",
+    "english": "Ayodhya",
+    "state": "UP",
+    "lat": 26.799,
+    "lon": 82.204,
+    "alt": 0
+  },
+  {
+    "slug": "meerut",
+    "name": "मेरठ",
+    "english": "Meerut",
+    "state": "UP",
+    "lat": 28.9845,
+    "lon": 77.7064,
+    "alt": 0
+  },
+  {
+    "slug": "ghaziabad",
+    "name": "गाजियाबाद",
+    "english": "Ghaziabad",
+    "state": "UP",
+    "lat": 28.6692,
+    "lon": 77.4538,
+    "alt": 0
+  },
+  {
+    "slug": "gorakhpur",
+    "name": "गोरखपुर",
+    "english": "Gorakhpur",
+    "state": "UP",
+    "lat": 26.7606,
+    "lon": 83.3732,
+    "alt": 0
+  },
+  {
+    "slug": "dehradun",
+    "name": "देहरादून",
+    "english": "Dehradun",
+    "state": "UK",
+    "lat": 30.3165,
+    "lon": 78.0322,
+    "alt": 0
+  },
+  {
+    "slug": "haridwar",
+    "name": "हरिद्वार",
+    "english": "Haridwar",
+    "state": "UK",
+    "lat": 29.9457,
+    "lon": 78.1642,
+    "alt": 0
+  },
+  {
+    "slug": "nainital",
+    "name": "नैनीताल",
+    "english": "Nainital",
+    "state": "UK",
+    "lat": 29.3803,
+    "lon": 79.4636,
+    "alt": 0
+  },
+  {
+    "slug": "siliguri",
+    "name": "सिलीगुड़ी",
+    "english": "Siliguri",
+    "state": "WB",
+    "lat": 26.7271,
+    "lon": 88.3953,
+    "alt": 0
+  },
+  {
+    "slug": "durgapur",
+    "name": "दुर्गापुर",
+    "english": "Durgapur",
+    "state": "WB",
+    "lat": 23.5204,
+    "lon": 87.3119,
+    "alt": 0
+  },
+  {
+    "slug": "sri-vijaya-puram",
+    "name": "श्री विजयपुरम (पोर्ट ब्लेयर)",
+    "english": "Sri Vijaya Puram",
+    "state": "AN",
+    "lat": 11.6234,
+    "lon": 92.7265,
+    "alt": 0
+  },
+  {
+    "slug": "daman",
+    "name": "दमन",
+    "english": "Daman",
+    "state": "DN",
+    "lat": 20.3974,
+    "lon": 72.8328,
+    "alt": 0
+  },
+  {
+    "slug": "silvassa",
+    "name": "सिलवासा",
+    "english": "Silvassa",
+    "state": "DN",
+    "lat": 20.2739,
+    "lon": 72.9967,
+    "alt": 0
+  },
+  {
+    "slug": "diu",
+    "name": "दीव",
+    "english": "Diu",
+    "state": "DN",
+    "lat": 20.7144,
+    "lon": 70.9822,
+    "alt": 0
+  },
+  {
+    "slug": "srinagar",
+    "name": "श्रीनगर",
+    "english": "Srinagar",
+    "state": "JK",
+    "lat": 34.0837,
+    "lon": 74.7973,
+    "alt": 0
+  },
+  {
+    "slug": "jammu",
+    "name": "जम्मू",
+    "english": "Jammu",
+    "state": "JK",
+    "lat": 32.7266,
+    "lon": 74.857,
+    "alt": 0
+  },
+  {
+    "slug": "leh",
+    "name": "लेह",
+    "english": "Leh",
+    "state": "LA",
+    "lat": 34.1526,
+    "lon": 77.5771,
+    "alt": 0
+  },
+  {
+    "slug": "kargil",
+    "name": "कारगिल",
+    "english": "Kargil",
+    "state": "LA",
+    "lat": 34.5539,
+    "lon": 76.1349,
+    "alt": 0
+  },
+  {
+    "slug": "kavaratti",
+    "name": "कवरत्ती",
+    "english": "Kavaratti",
+    "state": "LD",
+    "lat": 10.5667,
+    "lon": 72.6369,
+    "alt": 0
+  },
+  {
+    "slug": "puducherry",
+    "name": "पुडुचेरी",
+    "english": "Puducherry",
+    "state": "PY",
+    "lat": 11.9416,
+    "lon": 79.8083,
+    "alt": 0
+  },
+  {
+    "slug": "karaikal",
+    "name": "कराईकल",
+    "english": "Karaikal",
+    "state": "PY",
+    "lat": 10.9254,
+    "lon": 79.838,
+    "alt": 0
+  }
 ]
