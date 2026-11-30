@@ -1,10 +1,12 @@
-name: Publish Readable Light and Dark Themes
+name: Publish Responsive UI and Accessible Themes
 on:
   push:
     paths:
       - '.github/workflows/theme-contrast.yml'
       - 'scripts/publish_theme.py'
       - 'assets/theme-consistency.css'
+      - 'assets/mobile-responsive.css'
+      - 'tests/test_mobile_layout.cjs'
       - 'templates/base.html'
   workflow_dispatch:
 permissions:
@@ -18,7 +20,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Apply shared contrast repair to every generated public page
+      - name: Apply responsive and contrast stylesheets to every generated page
         run: |
           python scripts/publish_theme.py
           python scripts/publish_theme.py --check
@@ -39,21 +41,36 @@ jobs:
           ):
               assert required in css, required
           assert css.count('{')==css.count('}'), "Unbalanced CSS blocks"
+          mobile=Path("dist/assets/mobile-responsive.css").read_text(encoding="utf-8")
+          for required in ("@media (max-width:600px)", "month-calendar", "overflow-x", "home-location-form", "text-size-adjust", "max-width:100%"):
+              assert required in mobile, required
+          assert mobile.count('{')==mobile.count('}'), "Unbalanced mobile CSS blocks"
+          print("Responsive selectors and mobile breakpoints validated")
           print("Contrast stylesheet contains expected theme mappings")
           PY
+      - name: Smoke-test phone sizes using real headless Chrome
+        run: |
+          node --check tests/test_mobile_layout.cjs
+          npm install --no-save --no-package-lock --ignore-scripts --silent playwright-core@1.56.1
+          python -m http.server 8765 --bind 127.0.0.1 --directory dist >/tmp/tithi-mobile-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 1
+          curl --fail --silent --show-error http://127.0.0.1:8765/ >/dev/null
+          node tests/test_mobile_layout.cjs
       - name: Commit updated static pages without force pushing
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist
           if git diff --cached --quiet; then
-            echo "Theme is already consistent in generated pages"
+            echo "Responsive and contrast CSS are already applied to generated pages"
             exit 0
           fi
-          git commit -m "chore: publish readable light and dark themes across site"
+          git commit -m "chore: publish responsive phone layouts and readable themes across site"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
-              echo "Published contrast stylesheet on generated pages"
+              echo "Published mobile and theme stylesheets across generated pages"
               exit 0
             fi
             git fetch origin main
