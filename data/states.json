@@ -1,0 +1,218 @@
+[
+  {
+    "code": "AP",
+    "name": "आंध्र प्रदेश",
+    "english": "Andhra Pradesh",
+    "type": "state"
+  },
+  {
+    "code": "AR",
+    "name": "अरुणाचल प्रदेश",
+    "english": "Arunachal Pradesh",
+    "type": "state"
+  },
+  {
+    "code": "AS",
+    "name": "असम",
+    "english": "Assam",
+    "type": "state"
+  },
+  {
+    "code": "BR",
+    "name": "बिहार",
+    "english": "Bihar",
+    "type": "state"
+  },
+  {
+    "code": "CG",
+    "name": "छत्तीसगढ़",
+    "english": "Chhattisgarh",
+    "type": "state"
+  },
+  {
+    "code": "GA",
+    "name": "गोवा",
+    "english": "Goa",
+    "type": "state"
+  },
+  {
+    "code": "GJ",
+    "name": "गुजरात",
+    "english": "Gujarat",
+    "type": "state"
+  },
+  {
+    "code": "HR",
+    "name": "हरियाणा",
+    "english": "Haryana",
+    "type": "state"
+  },
+  {
+    "code": "HP",
+    "name": "हिमाचल प्रदेश",
+    "english": "Himachal Pradesh",
+    "type": "state"
+  },
+  {
+    "code": "JH",
+    "name": "झारखंड",
+    "english": "Jharkhand",
+    "type": "state"
+  },
+  {
+    "code": "KA",
+    "name": "कर्नाटक",
+    "english": "Karnataka",
+    "type": "state"
+  },
+  {
+    "code": "KL",
+    "name": "केरल",
+    "english": "Kerala",
+    "type": "state"
+  },
+  {
+    "code": "MP",
+    "name": "मध्य प्रदेश",
+    "english": "Madhya Pradesh",
+    "type": "state"
+  },
+  {
+    "code": "MH",
+    "name": "महाराष्ट्र",
+    "english": "Maharashtra",
+    "type": "state"
+  },
+  {
+    "code": "MN",
+    "name": "मणिपुर",
+    "english": "Manipur",
+    "type": "state"
+  },
+  {
+    "code": "ML",
+    "name": "मेघालय",
+    "english": "Meghalaya",
+    "type": "state"
+  },
+  {
+    "code": "MZ",
+    "name": "मिजोरम",
+    "english": "Mizoram",
+    "type": "state"
+  },
+  {
+    "code": "NL",
+    "name": "नागालैंड",
+    "english": "Nagaland",
+    "type": "state"
+  },
+  {
+    "code": "OD",
+    "name": "ओडिशा",
+    "english": "Odisha",
+    "type": "state"
+  },
+  {
+    "code": "PB",
+    "name": "पंजाब",
+    "english": "Punjab",
+    "type": "state"
+  },
+  {
+    "code": "RJ",
+    "name": "राजस्थान",
+    "english": "Rajasthan",
+    "type": "state"
+  },
+  {
+    "code": "SK",
+    "name": "सिक्किम",
+    "english": "Sikkim",
+    "type": "state"
+  },
+  {
+    "code": "TN",
+    "name": "तमिलनाडु",
+    "english": "Tamil Nadu",
+    "type": "state"
+  },
+  {
+    "code": "TS",
+    "name": "तेलंगाना",
+    "english": "Telangana",
+    "type": "state"
+  },
+  {
+    "code": "TR",
+    "name": "त्रिपुरा",
+    "english": "Tripura",
+    "type": "state"
+  },
+  {
+    "code": "UP",
+    "name": "उत्तर प्रदेश",
+    "english": "Uttar Pradesh",
+    "type": "state"
+  },
+  {
+    "code": "UK",
+    "name": "उत्तराखंड",
+    "english": "Uttarakhand",
+    "type": "state"
+  },
+  {
+    "code": "WB",
+    "name": "पश्चिम बंगाल",
+    "english": "West Bengal",
+    "type": "state"
+  },
+  {
+    "code": "AN",
+    "name": "अंडमान और निकोबार द्वीपसमूह",
+    "english": "Andaman and Nicobar Islands",
+    "type": "ut"
+  },
+  {
+    "code": "CH",
+    "name": "चंडीगढ़",
+    "english": "Chandigarh",
+    "type": "ut"
+  },
+  {
+    "code": "DN",
+    "name": "दादरा और नगर हवेली तथा दमन और दीव",
+    "english": "Dadra and Nagar Haveli and Daman and Diu",
+    "type": "ut"
+  },
+  {
+    "code": "DL",
+    "name": "दिल्ली",
+    "english": "Delhi",
+    "type": "ut"
+  },
+  {
+    "code": "JK",
+    "name": "जम्मू और कश्मीर",
+    "english": "Jammu and Kashmir",
+    "type": "ut"
+  },
+  {
+    "code": "LA",
+    "name": "लद्दाख",
+    "english": "Ladakh",
+    "type": "ut"
+  },
+  {
+    "code": "LD",
+    "name": "लक्षद्वीप",
+    "english": "Lakshadweep",
+    "type": "ut"
+  },
+  {
+    "code": "PY",
+    "name": "पुडुचेरी",
+    "english": "Puducherry",
+    "type": "ut"
+  }
+]
