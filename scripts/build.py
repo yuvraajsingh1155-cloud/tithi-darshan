@@ -324,7 +324,7 @@ def main():
                     home=main_template.render(**shared('आज की तिथि, पंचांग और शुभ मुहूर्त | तिथि दर्शन',desc,'/','home',city['slug'],p['date'],schemas[:1]),
                         p=p,cities=CITIES,is_today=True,festival=FESTIVALS.get(d.isoformat()),
                         previous_date=(d-timedelta(days=1)).isoformat() if d>start else None,next_date=(d+timedelta(days=1)).isoformat() if d<end else None,
-                        min_date=start.isoformat(),max_date=end.isoformat(),recent_articles=articles[:4],deities=deities,topics=TOPICS,zodiac_links=zodiac_links,upcoming_festivals=upcoming_festivals)
+                        min_date=start.isoformat(),max_date=end.isoformat(),recent_articles=articles[:4],deities=deities,topics=TOPICS,zodiac_links=zodiac_links,upcoming_festivals=upcoming_festivals,detailed_cities=CITIES)
                     write('/',home)
     # Date-specific exact global lunar Tithi transitions; city sunrise is selected locally
     # on the optional nationwide place lookup page. This is NOT a full city Panchang.
