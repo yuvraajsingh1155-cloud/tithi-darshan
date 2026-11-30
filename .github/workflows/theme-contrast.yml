@@ -1,0 +1,76 @@
+name: Publish Readable Light and Dark Themes
+on:
+  push:
+    paths:
+      - '.github/workflows/theme-contrast.yml'
+      - 'scripts/publish_theme.py'
+      - 'assets/theme-consistency.css'
+      - 'templates/base.html'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: theme-contrast
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply shared contrast repair to every generated public page
+        run: |
+          python scripts/publish_theme.py
+          python scripts/publish_theme.py --check
+      - name: Check CSS contrast variables and generated selectors
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          css=Path("dist/assets/theme-consistency.css").read_text(encoding="utf-8")
+          for required in (
+              'html[data-theme="dark"]',
+              'html[data-theme="light"]',
+              '.nextbar',
+              '.all-city-card',
+              '.home-city-results',
+              '.faq-grid details',
+              '.calendar-day',
+              '@media print',
+          ):
+              assert required in css, required
+          assert css.count('{')==css.count('}'), "Unbalanced CSS blocks"
+          print("Contrast stylesheet contains expected theme mappings")
+          PY
+      - name: Commit updated static pages without force pushing
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          if git diff --cached --quiet; then
+            echo "Theme is already consistent in generated pages"
+            exit 0
+          fi
+          git commit -m "chore: publish readable light and dark themes across site"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Published contrast stylesheet on generated pages"
+              exit 0
+            fi
+            git fetch origin main
+            git -c rebase.autoStash=true rebase origin/main || {
+              git rebase --abort || true
+              echo "Concurrent edits require a fresh workflow run" >&2
+              exit 1
+            }
+          done
+          exit 1
+      - name: Trigger Cloudflare Pages rebuild when hook exists
+        if: success()
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$CLOUDFLARE_DEPLOY_HOOK" ]; then
+            curl --fail --silent --show-error --retry 3 -X POST "$CLOUDFLARE_DEPLOY_HOOK"
+          else
+            echo "Cloudflare Git integration will deploy committed dist changes"
+          fi
