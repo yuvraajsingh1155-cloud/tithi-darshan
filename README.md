@@ -112,3 +112,16 @@ Only original symbolism is illustrated. No claim is made that all families or sa
 - Every deployment CI job checks JavaScript and matching-engine tests, confirms Google provider state, and probes that **unauthenticated matching and account-deletion requests return HTTP 401**. This is not a substitute for an owner-operated Google end-to-end test or a real-user deletion test.
 - Google Search Console is connected in OpenSEO, with the correct URL-prefix property selected and owner permission. As of 24 Nov the last 28-day GSC report showed zero rows, consistent with a recently launched site (no ranking guarantee). Google Analytics GA4 is **not connected** yet and requires a user-owned GA4 web stream measurement ID before deployment.
 - Avoid unreviewed automatic religious claims and unnecessary collection of private birth details. Keep the site's source/license notices intact.
+
+
+## India-wide locality directory (30 Nov 2026)
+
+The site now has a dedicated nationwide location directory at \`/shehar/\` and a location-specific reference view at \`/sthan/?state=UP&id=GEONAMES_ID\`. The initial successful import contained **549,025 GeoNames populated-place records** across India's 28 states and 8 union territories. This is **not** an official census count or a guarantee that every habitation is present.
+
+- Official source: [GeoNames](https://www.geonames.org/export/), country archive \`IN.zip\`, under Creative Commons Attribution 4.0. Historical/abandoned records are excluded; unmatched or obsolete records are not mislabeled as modern towns.
+- Location files: \`dist/india-locations/index.json\` and 36 state-specific shards \`dist/india-locations/UP.json\`, etc. These are downloaded lazily by the visitor's chosen state. City names can be searched in English and in Hindi where GeoNames supplied the latter.
+- District names come from GeoNames \`admin2Codes.txt\` where known. Unknown districts are left unspecified rather than guessed.
+- Search can be narrowed by state, district, and place name. Duplicate place names are distinguished using GeoNames IDs and regional context.
+- The 12 originally built cities have full city/daily Panchang pages; other location results offer verified precomputed lunar tithi and **approximate** local sunrise/sunset/Rahu Kaal. Do not imply the latter have the same accuracy or full features as the Swiss Ephemeris city pages.
+- Import and publishing: \`scripts/build_locations.py\`, \`.github/workflows/india-locations.yml\` (weekly and on relevant source changes). The location catalog runs independently of the heavy per-city Panchang regeneration. After a bot-generated commit, confirm Cloudflare Pages has redeployed the latest \`dist/\`.
+- Adding more locations: update the GeoNames source or add corrected places with verified coordinates, administrative mapping and a clear data-source note. Some hamlets/localities may remain absent.
