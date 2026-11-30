@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="subhero"><div class="shell"><span class="kicker">भारत का स्थान आधारित पंचांग</span><h1>पहले राज्य चुनें, फिर शहर</h1><p>भारत के सभी 28 राज्य और 8 केंद्रशासित प्रदेश सूचीबद्ध हैं। अभी {{ cities|length }} शहरों के अपने निर्देशांक पर गणना किए गए पंचांग उपलब्ध हैं। नए स्थान चरणबद्ध जोड़े जा रहे हैं।</p></div></div>
+<div class="subhero"><div class="shell"><span class="kicker">भारत का स्थान आधारित पंचांग</span><h1>पहले राज्य चुनें, फिर शहर</h1><p>भारत के सभी 28 राज्य और 8 केंद्रशासित प्रदेश सूचीबद्ध हैं। भारत के 36 राज्य/केंद्रशासित प्रदेश और विस्तृत GeoNames स्थान-सूची नीचे है। तैयार विस्तृत पंचांग के लिए सीधा लिंक तथा अन्य शहरों के लिए राज्यवार खोज उपलब्ध है।</p></div></div>
 <section class="shell content-section" aria-label="राज्य और शहर चुनें">
  <div class="state-city-finder">
   <div class="form-field"><label for="region-picker">राज्य / केंद्रशासित प्रदेश</label><select id="region-picker">{% for region in states %}<option value="{{region.code}}">{{region.name}}{% if region.type == 'ut' %} (केंद्रशासित प्रदेश){% endif %}</option>{% endfor %}</select></div>
@@ -8,7 +8,7 @@
   <p class="astro-small" id="city-result-count" role="status" aria-live="polite"></p>
  </div>
  <div class="all-city-grid" id="nationwide-city-grid">{% for city in cities %}
- <a class="all-city-card" data-region="{{city.state}}" data-search="{{city.name}} {{city.english|lower}}" href="/shehar/{{city.slug}}/"><span class="pin">⌖</span><span><strong>{{city.name}}</strong><small>{{city.english}} · {% for region in states %}{% if region.code==city.state %}{{region.name}}{% endif %}{% endfor %}</small></span><span class="arrow">↗</span></a>{% endfor %}
+ <a class="all-city-card" data-region="{{city.state}}" data-search="{{city.name}} {{city.english|lower}}" href="{% if city.slug in detailed_city_slugs %}/shehar/{{city.slug}}/{% else %}/shehar/?state={{city.state}}&q={{city.english|urlencode}}#india-place-directory{% endif %}"><span class="pin">⌖</span><span><strong>{{city.name}}</strong><small>{{city.english}} · {% for region in states %}{% if region.code==city.state %}{{region.name}}{% endif %}{% endfor %}</small></span><span class="arrow">↗</span></a>{% endfor %}
  </div>
  <p id="city-no-results" hidden>इस राज्य के लिए चुने गए नाम का शहर अभी उपलब्ध नहीं है। गलत स्थानीय समय दिखाने के बजाय हम केवल जाँचे गए शहरों के गणना-पेज प्रकाशित करते हैं।</p>
 </section>
