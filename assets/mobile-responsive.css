@@ -159,6 +159,22 @@ body,main,#main-content,header,footer{
   .date-arrows{flex-wrap:wrap;max-width:100%}
   .date-arrows a{white-space:normal}
   .muted-tag{white-space:normal}
+  /* Section titles and action links may wrap instead of widening screens. */
+  .deity-section-header,.topic-section-header,.deity-section-title{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    max-width:100%;
+  }
+  .deity-section-header>a,.topic-more{
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:left;
+  }
+  .deity-section-header>div,.topic-section-header>div{min-width:0;max-width:100%}
   .settings-sidebar,.td-dashboard-sidebar{max-width:100%;overflow-x:auto}
   .global-search-row{flex-wrap:wrap}
   .global-search-row input{flex:1 1 100%}
