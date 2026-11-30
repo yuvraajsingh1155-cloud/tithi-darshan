@@ -30,6 +30,9 @@ ROOT=Path(__file__).resolve().parent.parent
 DIST=ROOT/'dist'
 env=Environment(loader=FileSystemLoader(str(ROOT/'templates')), autoescape=select_autoescape(['html']))
 CITIES=json.loads((ROOT/'data/cities.json').read_text(encoding='utf-8'))
+STATES=json.loads((ROOT/'data/states.json').read_text(encoding='utf-8'))
+if len(STATES)!=36 or len({s['code'] for s in STATES})!=36 or any(c.get('state') not in {s['code'] for s in STATES} for c in CITIES):
+    raise ValueError('Invalid state/UT or city geography registry')
 FESTIVALS=json.loads((ROOT/'data/festivals.json').read_text(encoding='utf-8'))
 DEITY_DETAILS=json.loads((ROOT/'data/deity_details.json').read_text(encoding='utf-8'))
 EDITORIAL=json.loads((ROOT/'data/articles.json').read_text(encoding='utf-8'))
@@ -234,7 +237,7 @@ def make_writer(site_url:str, today:date, start:date,end:date):
         result=[safe_json({k:v for k,v in org.items() if v is not None})]
         if schemas:
             result.extend(safe_json(o) for o in schemas)
-        return dict(title=title,description=description,canonical=canonical,page_type=page_type,selected_city=selected_city,selected_date=selected_date,build_year=today.year,schemas=result,robots_policy=robots_policy,built_at_utc=generated_at)
+        return dict(states=STATES,title=title,description=description,canonical=canonical,page_type=page_type,selected_city=selected_city,selected_date=selected_date,build_year=today.year,schemas=result,robots_policy=robots_policy,built_at_utc=generated_at)
     return write,shared,sitemap
 
 def main():
@@ -484,7 +487,7 @@ def main():
             'about':{'@type':'Thing','name':deity['name']}}]
         write(route,deity_template.render(**shared(title,desc,route,'deity-detail',
             schemas=schemas),deity=deity,info=details))
-    write('/shehar/',env.get_template('cities.html').render(**shared('भारत के शहरों का आज का पंचांग | तिथि दर्शन','दिल्ली, लखनऊ, हरदोई, वाराणसी और अन्य शहरों के लिए आज की तिथि एवं मुहूर्त देखें।','/shehar/','cities'),cities=CITIES))
+    write('/shehar/',env.get_template('cities.html').render(**shared('भारत के 28 राज्यों और 8 केंद्रशासित प्रदेशों में शहरवार पंचांग | तिथि दर्शन','भारत के सभी राज्यों और केंद्रशासित प्रदेशों में उपलब्ध शहर चुनें। शहर के अनुसार स्थानीय सूर्योदय, तिथि एवं राहुकाल देखें।','/shehar/','cities'),cities=CITIES))
     write('/vidhi/',env.get_template('method.html').render(**shared('पंचांग की गणना पद्धति और स्रोत | तिथि दर्शन','जानें तिथि, नक्षत्र, राहुकाल और अभिजीत मुहूर्त की गणना किस तरह की जाती है।','/vidhi/','method'),guide_links=guide_links))
     # Universal public search: generated only from published editorial/static
     # resources. Never include Supabase accounts, private reports or drafts.
@@ -571,7 +574,7 @@ def main():
     robots='User-agent: *\nAllow: /\n'
     if site_url:robots+=f'Sitemap: {site_url}/sitemap.xml\n'
     (DIST/'robots.txt').write_text(robots,encoding='utf-8')
-    (DIST/'build-info.json').write_text(json.dumps({'indian_date':today.isoformat(),'range':{'start':start.isoformat(),'end':end.isoformat()},'cities':len(CITIES),'date_pages':generated,'sitemap':bool(site_url),'generated_at_utc':generated_at_utc_issued},indent=2),encoding='utf-8')
+    (DIST/'build-info.json').write_text(json.dumps({'indian_date':today.isoformat(),'range':{'start':start.isoformat(),'end':end.isoformat()},'cities':len(CITIES),'states_and_uts':len(STATES),'date_pages':generated,'sitemap':bool(site_url),'generated_at_utc':generated_at_utc_issued},indent=2),encoding='utf-8')
     print(f'Generated {generated} dated Panchang pages for {len(CITIES)} cities from {start} to {end}')
     print(f'Home page: {DIST}/index.html')
     print(f'Canonical/Sitemap configured: {bool(site_url)}')
