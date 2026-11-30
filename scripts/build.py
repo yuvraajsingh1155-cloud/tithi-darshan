@@ -494,6 +494,10 @@ def main():
             'about':{'@type':'Thing','name':deity['name']}}]
         write(route,deity_template.render(**shared(title,desc,route,'deity-detail',
             schemas=schemas),deity=deity,info=details))
+    write('/sthan/',env.get_template('place.html').render(**shared(
+        'भारत के किसी स्थान का सूर्योदय, तिथि और राहुकाल | तिथि दर्शन',
+        'स्थान की भौगोलिक स्थिति के अनुसार अनुमानित सौर समय और पूर्व-गणना आधारित तिथि देखें।',
+        '/sthan/','location',robots_policy='noindex,follow')),indexable=False)
     write('/shehar/',env.get_template('cities.html').render(**shared('भारत के 28 राज्यों और 8 केंद्रशासित प्रदेशों में शहरवार पंचांग | तिथि दर्शन','भारत के सभी राज्यों और केंद्रशासित प्रदेशों में उपलब्ध शहर चुनें। शहर के अनुसार स्थानीय सूर्योदय, तिथि एवं राहुकाल देखें।','/shehar/','cities'),cities=CITIES))
     write('/vidhi/',env.get_template('method.html').render(**shared('पंचांग की गणना पद्धति और स्रोत | तिथि दर्शन','जानें तिथि, नक्षत्र, राहुकाल और अभिजीत मुहूर्त की गणना किस तरह की जाती है।','/vidhi/','method'),guide_links=guide_links))
     # Universal public search: generated only from published editorial/static
