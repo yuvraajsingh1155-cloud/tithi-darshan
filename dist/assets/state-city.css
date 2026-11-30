@@ -1,0 +1,11 @@
+/* Nationwide state-first Panchang selector */
+.searchbox:has(#stateSelect){width:min(850px,100%);flex-wrap:wrap;gap:5px}
+.searchbox:has(#stateSelect) .form-field{flex:1 1 155px}
+.searchbox:has(#stateSelect) .form-rule{display:none}
+.state-city-finder{display:flex;align-items:end;flex-wrap:wrap;gap:18px;margin-bottom:24px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface,#fff)}
+.state-city-finder .form-field{flex:1 1 240px;padding:0}
+.state-city-finder label{display:block;font-size:13px;color:var(--muted,#756a60);margin-bottom:8px}
+.state-city-finder select,.state-city-finder input{width:100%;padding:12px 14px;border:1px solid var(--line,#e0d5c7);border-radius:10px;background:var(--surface,#fff);color:inherit}
+#city-result-count{flex-basis:100%;margin:0}
+#nationwide-city-grid [hidden]{display:none!important}
+@media(max-width:720px){.searchbox:has(#stateSelect) .form-field{width:100%;flex-basis:100%}.searchbox:has(#stateSelect) .go-button{width:100%}.state-city-finder{padding:15px}}
