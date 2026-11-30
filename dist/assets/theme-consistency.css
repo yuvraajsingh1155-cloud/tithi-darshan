@@ -24,6 +24,7 @@
   --td-readable-button:#61313a;
   --td-readable-button-ink:#fffaf5;
 }
+html[data-theme="light"]{color-scheme:light}
 html[data-theme="dark"]{
   color-scheme:dark;
   --td-readable-bg:#171518;
