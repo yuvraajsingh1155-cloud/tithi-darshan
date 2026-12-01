@@ -9,7 +9,39 @@ def test_main_page_and_navigation_exist():
     assert (DIST/'index.html').exists()
     html=BeautifulSoup((DIST/'index.html').read_text(encoding='utf-8'),'html.parser')
     assert html.h1 is not None
-    assert len(html.select('#citySelect option'))==12
+    # The nationwide location picker uses state-scoped JSON and a searchable
+    # combobox, rather than a fixed city <select>.
+    import json
+    form = html.select_one('form#homeLocationForm')
+    assert form is not None
+    state_codes = [option['value'] for option in form.select('#homeStateSelect option')]
+    assert len(state_codes) == len(set(state_codes)) == 36
+    city = form.select_one('input#homeCitySearch[role="combobox"]')
+    assert city is not None and city.has_attr('required')
+    assert city.get('aria-controls') == 'homeCityResults'
+    assert form.select_one('#homeCityResults[role="listbox"]') is not None
+    assert form.select_one('button[type="submit"]') is not None
+    assert any(urlsplit(s.get('src', '')).path == '/assets/home-location.js'
+               for s in html.select('script[src]'))
+    assert (DIST/'assets/home-location.js').is_file()
+    detailed = html.select_one('script#homeDetailedCities[type="application/json"]')
+    assert detailed is not None
+    cities = json.loads(detailed.get_text())
+    assert isinstance(cities, list) and cities
+    for item in cities:
+        assert item['state'] in state_codes
+        assert (DIST/'shehar'/item['slug']/'index.html').is_file(), item['slug']
+    directory = DIST/'india-locations'
+    index = json.loads((directory/'index.json').read_text(encoding='utf-8'))
+    assert index['version'] == 2
+    assert set(state_codes) == set(index['counts'])
+    assert index['total'] == sum(index['counts'].values())
+    for code in state_codes:
+        payload = json.loads((directory/f'{code}.json').read_text(encoding='utf-8'))
+        assert payload['version'] == 2 and payload['state'] == code
+        assert isinstance(payload['places'], list)
+        assert len(payload['places']) == payload['count'] == index['counts'][code] > 0, code
+    assert (DIST/'sthan/index.html').is_file()
     for a in html.select('a[href]'):
         parsed=urlsplit(a['href'])
         if parsed.scheme or parsed.netloc:continue
