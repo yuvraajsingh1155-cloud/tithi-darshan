@@ -9,6 +9,27 @@
   };
   const page = document.body.dataset;
   const form = document.getElementById('findPanchang');
+  const stateSelect=document.getElementById('stateSelect');
+  const citySelect=document.getElementById('citySelect');
+  if(stateSelect&&citySelect){
+    const options=[...citySelect.options];
+    const updateCities=({keepSelection=false}={})=>{
+      const previous=citySelect.value;
+      for(const option of options){
+        option.hidden=option.dataset.state!==stateSelect.value;
+        option.disabled=option.hidden;
+      }
+      const visible=options.filter(option=>!option.disabled);
+      if(!keepSelection||!visible.some(option=>option.value===previous)){
+        citySelect.value=visible[0]?.value||'';
+      }else citySelect.value=previous;
+      citySelect.disabled=!visible.length;
+    };
+    const current=citySelect.selectedOptions[0];
+    if(current?.dataset.state)stateSelect.value=current.dataset.state;
+    updateCities({keepSelection:true});
+    stateSelect.addEventListener('change',()=>updateCities());
+  }
   if (form) {
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();

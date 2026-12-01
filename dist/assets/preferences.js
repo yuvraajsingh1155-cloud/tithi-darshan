@@ -3,7 +3,8 @@
   'use strict';
   const KEY='tithi-darshan:preferences:v1';
   const defaults=Object.freeze({theme:'system',density:'comfortable',font_scale:1,high_contrast:false,reduced_motion:false,preferred_city:'delhi',time_format:'24h',nav_language:'hi'});
-  const cities=new Set(['delhi','lucknow','varanasi','mumbai','kolkata','jaipur','bengaluru','patna','hardoi','prayagraj','kanpur','bhopal']);
+  // City identifiers are checked against generated local links, not a stale 12-city whitelist.
+  const validCity = value => typeof value==='string' && /^[a-z]+(?:-[a-z]+)*$/.test(value) && value.length<=60;
   const allowed={theme:new Set(['light','dark','system']),density:new Set(['comfortable','compact']),time_format:new Set(['12h','24h']),nav_language:new Set(['hi','en'])};
   const storage=()=>{
     try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):{};}catch{return {};}
@@ -12,7 +13,7 @@
     const x={...defaults};
     if(!data||typeof data!=='object'||Array.isArray(data))return x;
     for(const key of Object.keys(allowed))if(allowed[key].has(data[key]))x[key]=data[key];
-    if(cities.has(data.preferred_city))x.preferred_city=data.preferred_city;
+    if(validCity(data.preferred_city))x.preferred_city=data.preferred_city;
     if(typeof data.font_scale==='number'&&Number.isFinite(data.font_scale))x.font_scale=Math.min(1.3,Math.max(.85,Math.round(data.font_scale*100)/100));
     for(const key of ['high_contrast','reduced_motion'])if(typeof data[key]==='boolean')x[key]=data[key];
     return x;
