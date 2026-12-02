@@ -18,6 +18,7 @@
       <article class="vrat-day {% if day.festival %}vrat-day-event{% endif %}">
         <header><time datetime="{{day.iso}}">{{day.label}}</time><span>{{day.weekday}}</span></header>
         <strong class="vrat-day-tithi">{{day.paksha}} · {{day.tithi}}</strong>
+        <p class="vrat-day-practice"><b>{{day.weekdayPractice.title}}:</b> {{day.weekdayPractice.text}}</p>
         {% if day.festival %}
           <h3>{{day.festival.title}}</h3>
           <p>{{day.festival.description}}</p>
