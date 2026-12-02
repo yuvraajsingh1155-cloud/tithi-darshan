@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="/assets/janam-kundli.css?v=1">
+<section class="heritage-head astro-birth-head"><div class="shell">
+  <span class="eyebrow">ॐ भारतीय ज्योतिष • गणना आधारित</span>
+  <h1>जन्म कुंडली बनाएँ और कुंडली मिलान करें</h1>
+  <p>जन्म तारीख, सही जन्म समय और जन्मस्थान चुनें। जन्म कुंडली के लग्न, ग्रह-स्थिति, 12 भाव, नक्षत्र, नवांश और पारंपरिक दशा का विवरण देखें। दो व्यक्तियों का 36 गुण मिलान भी करें।</p>
+  <div class="heritage-cta"><a class="outline-button" href="/kundli-milan/">अष्टकूट मिलान की विधि ↗</a><a class="outline-button" href="/vidhi/">पंचांग गणना पद्धति ↗</a></div>
+</div></section>
+<section class="shell heritage-section astro-birth-container">
+  <div class="astro-birth-switch" role="group" aria-label="कुंडली सुविधा चुनें">
+    <button type="button" class="astro-switch-active" id="astro-single-mode" aria-pressed="true">एक व्यक्ति की जन्म कुंडली</button>
+    <button type="button" id="astro-pair-mode" aria-pressed="false">दो व्यक्तियों का कुंडली मिलान</button>
+  </div>
+  <p class="astro-trust">स्वतंत्र गणना: Swiss Ephemeris (Moshier), लाहिड़ी अयनांश, उत्तर भारतीय ज्योतिष की Whole-sign भाव पद्धति और पारंपरिक अष्टकूट नियम। जन्म के सही मिनट बहुत जरूरी हैं।</p>
+  <form id="astro-birth-form" class="astro-birth-form">
+    <div class="astro-input-people">
+      <fieldset data-person="a">
+        <legend id="astro-person-a-label">व्यक्ति 1 — जन्म विवरण</legend>
+        <label>नाम (वैकल्पिक)<input id="astro-name-a" type="text" autocomplete="off" maxlength="60" placeholder="केवल रिपोर्ट पर दिखाने के लिए"></label>
+        <div class="astro-birth-pair">
+          <label>जन्म तारीख <input id="astro-date-a" type="date" min="1950-01-01" max="{{today_iso}}" required></label>
+          <label>जन्म का सही समय (IST) <input id="astro-time-a" type="time" required></label>
+        </div>
+        <label>जन्मस्थान (भारत) <select id="astro-place-a" required><option value="">शहर / जिला चुनें</option>{% for c in cities %}<option value="{{c.slug}}">{{c.name}} — {{c.english}}</option>{% endfor %}<option value="_custom">मेरा स्थान सूची में नहीं है (निर्देशांक भरें)</option></select></label>
+        <div class="astro-custom-place" id="astro-custom-a" hidden>
+          <label>जन्मस्थान का नाम <input id="astro-city-a" type="text" maxlength="80" placeholder="शहर / कस्बा"></label>
+          <div class="astro-birth-pair">
+            <label>Latitude <input id="astro-lat-a" type="number" step="any" min="-60" max="60" placeholder="जैसे 27.3947"></label>
+            <label>Longitude <input id="astro-lon-a" type="number" step="any" min="-180" max="180" placeholder="जैसे 80.1317"></label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-person="b" id="astro-person-b" hidden disabled>
+        <legend>व्यक्ति 2 — जन्म विवरण</legend>
+        <label>नाम (वैकल्पिक)<input id="astro-name-b" type="text" autocomplete="off" maxlength="60" placeholder="केवल रिपोर्ट पर दिखाने के लिए"></label>
+        <div class="astro-birth-pair">
+          <label>जन्म तारीख <input id="astro-date-b" type="date" min="1950-01-01" max="{{today_iso}}" required></label>
+          <label>जन्म का सही समय (IST) <input id="astro-time-b" type="time" required></label>
+        </div>
+        <label>जन्मस्थान (भारत) <select id="astro-place-b" required><option value="">शहर / जिला चुनें</option>{% for c in cities %}<option value="{{c.slug}}">{{c.name}} — {{c.english}}</option>{% endfor %}<option value="_custom">मेरा स्थान सूची में नहीं है (निर्देशांक भरें)</option></select></label>
+        <div class="astro-custom-place" id="astro-custom-b" hidden>
+          <label>जन्मस्थान का नाम <input id="astro-city-b" type="text" maxlength="80" placeholder="शहर / कस्बा"></label>
+          <div class="astro-birth-pair">
+            <label>Latitude <input id="astro-lat-b" type="number" step="any" min="-60" max="60" placeholder="जैसे 26.8467"></label>
+            <label>Longitude <input id="astro-lon-b" type="number" step="any" min="-180" max="180" placeholder="जैसे 80.9462"></label>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+    <p class="astro-small">अभी वर्ष 1950 से वर्तमान तारीख तक भारत का IST (UTC+05:30) समर्थित है। पुराने ऐतिहासिक टाइमज़ोन, दूसरे देशों, अनिश्चित जन्मसमय और अस्पष्ट स्थानों के लिए सही लग्न नहीं निकाला जा सकता।</p>
+    <button type="submit" id="astro-submit" class="heritage-button">मेरी जन्म कुंडली बनाएँ</button>
+    <div id="astro-status" class="astro-birth-status" role="status" aria-live="polite" hidden></div>
+  </form>
+</section>
+<section class="shell heritage-section astro-output" id="astro-report" hidden aria-live="polite">
+  <div class="section-heading"><div><span class="kicker">आपकी व्यक्तिगत गणना</span><h2>कुंडली रिपोर्ट</h2></div></div>
+  <div id="astro-report-body"></div>
+  <div class="astro-report-actions">
+    <button type="button" id="astro-print" class="outline-button">रिपोर्ट प्रिंट / PDF</button>
+    <button type="button" id="astro-save" class="heritage-button">लॉगिन करके रिपोर्ट सेव करें</button>
+    <p id="astro-save-status" role="status"></p>
+  </div>
+  <p class="astro-small">रिपोर्ट केवल गणना के बाद आपके ब्राउज़र में दिखाई जाती है। बिना Save दबाए जन्म-विवरण डेटाबेस में नहीं रखा जाता। गणना अनुरोध Supabase सर्वर को भेजा जाता है; नाम केवल आपके ब्राउज़र में रहता है। सेव करने पर निजी अकाउंट में रिपोर्ट रखी जाएगी, जहाँ से आप उसे हटा सकते हैं।</p>
+  <p class="astro-small">**ध्यान दें:** ज्योतिषीय अष्टकूट/मांगलिक निष्कर्ष एक धार्मिक-सांस्कृतिक परंपरा हैं, विवाह के सफल होने, स्वास्थ्य या जीवन घटनाओं के वैज्ञानिक पूर्वानुमान नहीं। मांगलिक दोष के अपवाद और व्रत/विवाह मुहूर्त का विशिष्ट निर्णय इस सुविधा में शामिल नहीं है।</p>
+</section>
+<script id="astro-city-json" type="application/json">{{cities|tojson}}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.87.3/dist/umd/supabase.min.js" defer></script>
+<script src="/assets/janam-kundli.js?v=1" defer></script>
+{% endblock %}
