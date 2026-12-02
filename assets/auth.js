@@ -80,8 +80,65 @@
     for(const report of data){
       const item=document.createElement('div');item.className='saved-report-item';
       const txt=document.createElement('span');
-      const score=report.report_data?.total;
-      txt.textContent=report.report_title+' — '+(Number.isFinite(score)?score+' / '+(report.report_data?.maximum||18):'स्कोर उपलब्ध नहीं')+' ('+(report.report_data?.complete_36?'8-कूट मिलान':'आंशिक मिलान')+')';
+      const saved=report.report_data||{};
+      const isBirthChart=Array.isArray(saved.charts)&&saved.charts.length>0;
+      const score=isBirthChart?saved.matching?.total:saved.total;
+      const scoreLabel=Number.isFinite(score)?score+' / '+(isBirthChart?36:(saved.maximum||36))+' गुण':'';
+      const kind=isBirthChart?(saved.charts.length===2?'दो लोगों की जन्म-कुंडली और अष्टकूट':'जन्म-कुंडली')
+        :(saved.complete_36?'8-कूट मिलान':'परंपरागत मिलान');
+      txt.textContent=report.report_title+' — '+kind+(scoreLabel?' · '+scoreLabel:'');
+      if(isBirthChart){
+        const details=document.createElement('details');
+        details.className='saved-kundli-details';
+        const summary=document.createElement('summary');
+        summary.textContent='जन्म कुंडली का विवरण देखें';
+        details.append(summary);
+        const addLine=(parent,value)=>{
+          const p=document.createElement('p');
+          p.textContent=value;
+          parent.append(p);
+        };
+        for(let i=0;i<saved.charts.length;i++){
+          const chart=saved.charts[i];
+          const block=document.createElement('section');
+          const h=document.createElement('h4');
+          h.textContent=(saved.labels?.[i]||('व्यक्ति '+(i+1)))+' — जन्म कुंडली';
+          block.append(h);
+          addLine(block,'लग्न: '+(chart.lagna?.rashi||'अज्ञात')+
+            ' · चंद्र राशि: '+(chart.moon?.rashi||'अज्ञात')+
+            ' · नक्षत्र: '+(chart.moon?.nakshatra||'अज्ञात')+
+            ' · पाद: '+(chart.moon?.pada||'अज्ञात'));
+          addLine(block,'जन्म: '+(chart.input?.date||'')+' '+(chart.input?.time||'')+
+            ' IST · '+(chart.input?.city||''));
+          if(Array.isArray(chart.planets)){
+            const table=document.createElement('table');
+            const head=document.createElement('tr');
+            for(const label of ['ग्रह','राशि','भाव (D1)','नवांश (D9)']){
+              const th=document.createElement('th');th.textContent=label;head.append(th);
+            }
+            table.append(head);
+            for(const planet of chart.planets){
+              const tr=document.createElement('tr');
+              for(const val of [planet.name,planet.rashi,planet.house,planet.navamsa]){
+                const td=document.createElement('td');td.textContent=String(val??'');tr.append(td);
+              }
+              table.append(tr);
+            }
+            const scroll=document.createElement('div');
+            scroll.className='astro-table-scroll';
+            scroll.append(table);block.append(scroll);
+          }
+          details.append(block);
+        }
+        if(saved.matching?.scores){
+          const h=document.createElement('h4');
+          h.textContent='अष्टकूट कुल: '+saved.matching.total+' / 36';
+          details.append(h);
+          addLine(details,Object.entries(saved.matching.scores)
+            .map(([name,value])=>name+': '+value).join(' • '));
+        }
+        item.append(details);
+      }
       const del=document.createElement('button');del.type='button';del.textContent='हटाएँ';del.className='auth-link';
       del.addEventListener('click',async()=>{
         if(!confirm('क्या इस निजी रिपोर्ट को हटाना चाहते हैं?'))return;
