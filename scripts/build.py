@@ -326,6 +326,35 @@ def main():
                         previous_date=(d-timedelta(days=1)).isoformat() if d>start else None,next_date=(d+timedelta(days=1)).isoformat() if d<end else None,
                         min_date=start.isoformat(),max_date=end.isoformat(),recent_articles=articles[:4],deities=deities,topics=TOPICS,zodiac_links=zodiac_links,upcoming_festivals=upcoming_festivals,detailed_cities=CITIES)
                     write('/',home)
+    # Lightweight rolling year guide: daily solar-sunrise tithis for Delhi only.
+    # Only reviewed FESTIVALS entries are labelled as vrats/festivals.
+    vrat_months=[]
+    month_index={}
+    months_hi_year=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर']
+    delhi=next(city for city in CITIES if city['slug']=='delhi')
+    for offset in range(365):
+        d=today+timedelta(days=offset)
+        month_key=d.strftime('%Y-%m')
+        if month_key not in month_index:
+            month_index[month_key]={'key':month_key,
+                'label':months_hi_year[d.month-1]+' '+str(d.year),'days':[]}
+            vrat_months.append(month_index[month_key])
+        p=panchang_cache.get(('delhi',d.isoformat()))
+        if p is None:
+            p=panchang_for(d,delhi)
+        month_index[month_key]['days'].append({
+            'iso':d.isoformat(),'label':p['dateHindi'],'weekday':p['weekday'],
+            'paksha':p['paksha'],'tithi':p['tithi'],'context':p['tithiContext'],
+            'festival':FESTIVALS.get(d.isoformat()),
+            'available':start<=d<=end
+        })
+    vrat_route='/vrat-parv-365/'
+    write(vrat_route,env.get_template('vrat-year.html').render(**shared(
+        'अगले 365 दिन के व्रत, पर्व और तिथि | तिथि दर्शन',
+        'अगले 365 दिनों का हिंदू तिथि कैलेंडर, व्रत और केवल स्रोत-जाँचे पर्वों की जानकारी। दिल्ली के सूर्योदय पर आधारित।',
+        vrat_route,'vrat-year'),months=vrat_months,
+        first_date=today.strftime('%d-%m-%Y'),
+        last_date=(today+timedelta(days=364)).strftime('%d-%m-%Y')))
     # Date-specific exact global lunar Tithi transitions; city sunrise is selected locally
     # on the optional nationwide place lookup page. This is NOT a full city Panchang.
     global_tithis={d.isoformat():civil_tithi_segments(d) for d in dates_between(start,end)}
