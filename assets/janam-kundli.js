@@ -81,6 +81,25 @@
     add(div,'b',label);
     add(div,'span',value);
   }
+  function renderSouthChart(parent,chart,navamsa=false){
+    const signs=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+    const layout=[11,0,1,2,10,null,null,3,9,null,null,4,8,7,6,5];
+    const lagna=navamsa?signs.indexOf(chart.lagna.navamsa):chart.lagna.signIndex;
+    const panel=add(parent,'div','', 'astro-south-chart-panel');
+    add(panel,'h4',navamsa?'D9 नवांश कुंडली — दक्षिण भारतीय शैली':'D1 जन्म कुंडली — दक्षिण भारतीय शैली');
+    const grid=add(panel,'div','', 'astro-south-chart');
+    grid.setAttribute('role','img');
+    grid.setAttribute('aria-label',navamsa?'नवांश ग्रह स्थितियों का दक्षिण भारतीय राशिचक्र':'जन्मकुंडली के ग्रह और राशियों का दक्षिण भारतीय राशिचक्र');
+    layout.forEach((sign,i)=>{
+      const cell=add(grid,'div','',sign===null?'astro-south-center':'astro-south-cell');
+      if(sign===null){if(i===5)add(cell,'span',navamsa?'नवांश D9':'जन्म D1');return;}
+      add(cell,'strong',signs[sign]);
+      if(sign===lagna)add(cell,'em','लग्न');
+      const bodies=chart.planets.filter(p=>(navamsa?p.navIndex:p.signIndex)===sign).map(p=>p.name);
+      add(cell,'small',bodies.join(' · ')||'—');
+    });
+    add(panel,'p','इस दक्षिण भारतीय प्रारूप में राशियों की जगह स्थिर रहती है और लग्न जिस राशि में हो, उसे चिह्नित किया गया है।','astro-small');
+  }
   function renderChart(chart,label){
     const box=add(resultBody,'section','', 'astro-chart-summary');
     add(box,'h3',label+' — जन्म कुंडली');
@@ -92,6 +111,8 @@
     fact(facts,'नवांश लग्न',chart.navamsa.lagna);
     fact(facts,'जन्मस्थान',chart.input.city);
     add(box,'p',chart.input.date+' · '+chart.input.time+' IST · '+chart.computed.ephemeris,'astro-small');
+    renderSouthChart(box,chart,false);
+    renderSouthChart(box,chart,true);
     const positions=chart.planets.map(x=>[
       x.name,x.rashi+' '+x.degree.toFixed(2)+'°',String(x.house),x.navamsa,
       x.retrograde?'वक्री':'—'
