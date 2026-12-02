@@ -345,6 +345,7 @@ def main():
         month_index[month_key]['days'].append({
             'iso':d.isoformat(),'label':p['dateHindi'],'weekday':p['weekday'],
             'paksha':p['paksha'],'tithi':p['tithi'],'context':p['tithiContext'],
+            'weekdayPractice':p['weekdayPractice'],
             'festival':FESTIVALS.get(d.isoformat()),
             'available':start<=d<=end
         })
