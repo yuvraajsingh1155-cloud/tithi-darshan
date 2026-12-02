@@ -1,0 +1,17 @@
+/* Weekday deity, clothing and optional fasting information.
+   Traditional associations are editorial suggestions, not mandatory rules. */
+.weekday-guide{scroll-margin-top:90px}
+.weekday-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.weekday-guide-card{min-width:0;padding:20px;border:1px solid var(--border,rgba(127,127,127,.25));border-radius:18px;background:var(--surface,rgba(127,127,127,.045));display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 20px rgba(0,0,0,.035)}
+.weekday-guide-card h3{font-size:clamp(1.13rem,1.7vw,1.45rem);line-height:1.3;margin:0}
+.weekday-guide-card p{margin:0;line-height:1.65}
+.weekday-card-label{font-size:.87rem;font-weight:700;opacity:.85}
+.weekday-small{font-size:.9rem;opacity:.85}
+.weekday-color-line{display:flex;align-items:center;gap:12px}
+.weekday-color-dot{width:32px;height:32px;flex-shrink:0;background:var(--weekday-color,#ccc);border-radius:50%;border:2px solid rgba(127,127,127,.45);box-shadow:0 0 0 3px rgba(127,127,127,.08)}
+.weekday-guide-note{font-size:.91rem;line-height:1.65;margin:16px 0 0;opacity:.86}
+.weekday-guide-note a{text-decoration:underline;text-underline-offset:2px}
+.vrat-day-clothes,.vrat-day-fast{font-size:.91rem}
+.vrat-day-color{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--weekday-color,#bbb);border:1px solid rgba(127,127,127,.4);vertical-align:middle;margin-right:5px}
+@media(max-width:950px){.weekday-guide-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.weekday-guide-grid{grid-template-columns:1fr;gap:12px}.weekday-guide-card{padding:16px}.weekday-guide-note{margin-top:12px}}
