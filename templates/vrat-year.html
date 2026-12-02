@@ -8,6 +8,7 @@
   <p><a class="outline-button" href="/calendar/">मासिक पंचांग देखें ↗</a></p>
 </div></section>
 <section class="shell heritage-section vrat-year-wrap" aria-label="365 दिन का व्रत-पर्व कैलेंडर">
+  <p class="vrat-disclaimer"><strong>वार के देवता और कपड़ों के रंग:</strong> ये सामान्य लोक-परंपराएँ हैं; इन्हें अनिवार्य व्रत या सुनिश्चित शुभ-अशुभ का नियम न मानें। सभी रंग पहने जा सकते हैं। <a href="https://hindi.hindutone.com/hinduism/hindu-days-of-week-and-significance-of-each-day/" rel="nofollow noopener" target="_blank">वार-देवता संदर्भ ↗</a> · <a href="https://ndtv.in/faith/faith-day-wise-color-of-dress-what-is-the-meaning-of-colors-4116774" rel="nofollow noopener" target="_blank">वस्त्र रंग संदर्भ ↗</a></p>
   <p class="vrat-disclaimer"><strong>महत्वपूर्ण:</strong> व्रत का निर्णय केवल सूर्योदय की तिथि से नहीं होता। स्थान, स्मार्त/वैष्णव परंपरा, प्रदोष या निशीथ काल और पारण के नियम अलग हो सकते हैं। यहाँ बिना जाँची तारीखों को त्योहार घोषित नहीं किया गया है। <a href="/jankari/ekadashi-kab-hai/">व्रत के नियम समझें ↗</a></p>
   <nav class="vrat-month-nav" aria-label="महीना चुनें">{% for month in months %}<a href="#vrat-{{month.key}}">{{month.label}}</a>{% endfor %}</nav>
   {% for month in months %}
@@ -18,7 +19,10 @@
       <article class="vrat-day {% if day.festival %}vrat-day-event{% endif %}">
         <header><time datetime="{{day.iso}}">{{day.label}}</time><span>{{day.weekday}}</span></header>
         <strong class="vrat-day-tithi">{{day.paksha}} · {{day.tithi}}</strong>
-        <p class="vrat-day-practice"><b>{{day.weekdayPractice.title}}:</b> {{day.weekdayPractice.text}}</p>
+        <p class="vrat-day-practice"><b>आराध्य देव:</b> {{day.weekdayTip.deity}} <small>({{day.weekdayTip.also}})</small></p>
+        <p class="vrat-day-clothes"><b>आज का पारंपरिक कपड़ों का रंग:</b> <span class="vrat-day-color" style="--weekday-color:{{day.weekdayTip.color_hex}}" aria-hidden="true"></span>{{day.weekdayTip.color}}। {{day.weekdayTip.clothing}}</p>
+        <p class="vrat-day-practice"><b>पूजा:</b> {{day.weekdayTip.puja}}</p>
+        <p class="vrat-day-fast"><b>इच्छानुसार व्रत:</b> {{day.weekdayTip.fast}}। {{day.weekdayTip.fast_detail}}</p>
         {% if day.festival %}
           <h3>{{day.festival.title}}</h3>
           <p>{{day.festival.description}}</p>
