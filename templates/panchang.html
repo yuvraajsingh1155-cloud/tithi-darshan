@@ -53,6 +53,7 @@
 <section class="shell premium-home-shortcuts" aria-label="मुख्य सुविधाएँ">
   <div class="home-shortcuts-grid">
     <a href="/calendar/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#calendar"></use></svg><b>मासिक कैलेंडर</b><small>तिथि और पर्व</small></a>
+    <a href="/vrat-parv-365/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#calendar"></use></svg><b>365 दिन व्रत-पर्व</b><small>हर दिन की तिथि और सत्यापित पर्व</small></a>
     <a href="/rashifal/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#moon"></use></svg><b>12 राशियाँ</b><small>राशिचक्र जानें</small></a>
     <a href="/kundli-milan/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#heart"></use></svg><b>कुंडली मिलान</b><small>36 गुण देखें</small></a>
     <a href="#muhurat"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#clock"></use></svg><b>राहुकाल</b><small>आज का समय</small></a>
@@ -67,7 +68,7 @@
   </div>
 </section>
 <section class="shell premium-festivals" aria-label="आगामी सत्यापित उत्सव">
-  <div class="section-heading"><div><span class="kicker">प्रामाणिक संपादकीय सूची</span><h2>आगामी व्रत और पर्व</h2></div></div>
+  <div class="section-heading"><div><span class="kicker">प्रामाणिक संपादकीय सूची</span><h2>आगामी व्रत और पर्व</h2></div><a href="/vrat-parv-365/" class="outline-button">365 दिन का कैलेंडर ↗</a></div>
   {% if upcoming_festivals %}
     <div class="premium-festival-grid">{% for event in upcoming_festivals %}
     <a href="/panchang/delhi/{{event.date}}/" class="premium-festival-card"><strong>{{event.title}}</strong><span>{{event.date}}</span><small>स्थान और परंपरा के अनुसार तिथि सत्यापित करें ↗</small></a>
