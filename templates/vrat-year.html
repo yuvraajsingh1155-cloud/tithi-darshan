@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="/assets/vrat-calendar.css?v=1">
+<section class="heritage-head calendar-hero"><div class="shell">
+  <span class="eyebrow">ॐ दैनिक पंचांग • 365 दिन</span>
+  <h1>अगले 365 दिन का व्रत, पर्व और तिथि कैलेंडर</h1>
+  <p>{{ first_date }} से {{ last_date }} तक दिल्ली के सूर्योदय की तिथि देखें। केवल संपादकीय रूप से स्रोत-जाँचे पर्वों को नाम और विवरण के साथ दिखाया गया है; हर दिन व्रत होना आवश्यक नहीं है।</p>
+  <p><a class="outline-button" href="/calendar/">मासिक पंचांग देखें ↗</a></p>
+</div></section>
+<section class="shell heritage-section vrat-year-wrap" aria-label="365 दिन का व्रत-पर्व कैलेंडर">
+  <p class="vrat-disclaimer"><strong>महत्वपूर्ण:</strong> व्रत का निर्णय केवल सूर्योदय की तिथि से नहीं होता। स्थान, स्मार्त/वैष्णव परंपरा, प्रदोष या निशीथ काल और पारण के नियम अलग हो सकते हैं। यहाँ बिना जाँची तारीखों को त्योहार घोषित नहीं किया गया है। <a href="/jankari/ekadashi-kab-hai/">व्रत के नियम समझें ↗</a></p>
+  <nav class="vrat-month-nav" aria-label="महीना चुनें">{% for month in months %}<a href="#vrat-{{month.key}}">{{month.label}}</a>{% endfor %}</nav>
+  {% for month in months %}
+  <section id="vrat-{{month.key}}" class="vrat-month-section" aria-label="{{month.label}}">
+    <h2>{{month.label}}</h2>
+    <div class="vrat-day-grid">
+      {% for day in month.days %}
+      <article class="vrat-day {% if day.festival %}vrat-day-event{% endif %}">
+        <header><time datetime="{{day.iso}}">{{day.label}}</time><span>{{day.weekday}}</span></header>
+        <strong class="vrat-day-tithi">{{day.paksha}} · {{day.tithi}}</strong>
+        {% if day.festival %}
+          <h3>{{day.festival.title}}</h3>
+          <p>{{day.festival.description}}</p>
+          <small>{{day.festival.scope}}</small>
+          <a rel="nofollow noopener" target="_blank" href="{{day.festival.source}}">पर्व का स्रोत ↗</a>
+        {% else %}
+          <p>{{day.context}}</p>
+          <small>इस तारीख के लिए अभी कोई स्रोत-जाँचा विशेष पर्व दर्ज नहीं है; स्थानीय व्रत हो सकते हैं।</small>
+        {% endif %}
+        {% if day.available %}<a class="vrat-date-link" href="/panchang/delhi/{{day.iso}}/">उस दिन का पूरा पंचांग ↗</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p class="vrat-disclaimer">यह रोलिंग 365-दिन गाइड है; रोज़ की नई बिल्ड के साथ तारीखें आगे बढ़ती हैं। भविष्य की तिथि अनुमानित गणना है, स्थानीय पर्व-व्रत के अंतिम निर्णय के लिए प्रामाणिक स्थानीय पंचांग से पुष्टि करें।</p>
+</section>
+{% endblock %}
