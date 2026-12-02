@@ -295,9 +295,41 @@ def main():
     ][:5]
     generated=0
     panchang_cache={}
+    # Civil tithi segments mark the day's 00:00 boundary, not necessarily
+    # the astronomical beginning of that tithi. Recover the last actual
+    # lunar 12-degree transition from the prior two civil dates once per day,
+    # then attach it to each city's sunrise tithi.
+    tithi_date_cache={}
+    def segments_cached(d):
+        iso=d.isoformat()
+        if iso not in tithi_date_cache:
+            tithi_date_cache[iso]=civil_tithi_segments(d)
+        return tithi_date_cache[iso]
     for d in dates_between(start,end):
+        genuine_starts=[]
+        for back in (2,1,0):
+            iso_date=d-timedelta(days=back)
+            for idx,seg in enumerate(segments_cached(iso_date)):
+                if idx==0: # artificial 00:00 civil-day boundary
+                    continue
+                genuine_starts.append((datetime.fromisoformat(seg['startIso']),seg))
         for city in CITIES:
             p=panchang_for(d,city)
+            rise=datetime.fromisoformat(p['sunriseIso'])
+            candidates=[(moment,seg) for moment,seg in genuine_starts
+                        if moment<=rise and seg['tithi']==p['tithi'] and seg['paksha']==p['paksha']]
+            if not candidates:
+                raise ValueError(f"No real tithi-start transition for {d} / {city['slug']}")
+            start_moment=max(candidates,key=lambda x:x[0])[0]
+            p['tithiStartIso']=start_moment.isoformat()
+            p['tithiStart']=f"{start_moment.day:02d}/{start_moment.month:02d}/{start_moment.year} {start_moment.strftime('%I:%M %p')} IST"
+            p['tithiEndDetailed']=f"{datetime.fromisoformat(p['tithiEndIso']).strftime('%d/%m/%Y %I:%M %p')} IST"
+            p['tithiDaySegments']=[
+                {**seg,
+                 'from':datetime.fromisoformat(seg['startIso']).strftime('%I:%M %p'),
+                 'to':datetime.fromisoformat(seg['endIso']).strftime('%I:%M %p'),
+                 'nextDay':datetime.fromisoformat(seg['endIso']).date()!=d}
+                for seg in p['tithiSegments']]
             p['weekdayTip']=WEEKDAY_TRADITIONS[p['weekday']]
             p['day_choghadiya']=daytime_choghadiya(d,p['sunriseIso'],p['sunsetIso'])
             tomorrow_rise_iso=dt_from_jd(event_jd(d+timedelta(days=1),city,True)).astimezone(IST).isoformat()
