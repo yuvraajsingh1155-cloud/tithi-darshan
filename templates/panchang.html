@@ -119,6 +119,35 @@
   <article class="factcard"><div class="fact-icon">✧</div><span>योग</span><strong>{{ p.yoga }}</strong><small>{{ p.yogaEnd }} तक</small></article>
   <article class="factcard"><div class="fact-icon">☀</div><span>करण</span><strong>{{ p.karana }}</strong><small>{{ p.karanaEnd }} तक</small></article>
 </div></section>
+<link rel="stylesheet" href="/assets/tithi-intervals.css?v=1">
+<section class="shell content-section tithi-times-section" id="tithi-time-windows" aria-label="आज की तिथि कब से कब तक">
+  <div class="section-heading"><div><span class="kicker">ज्योतिष गणना • सटीक परिवर्तन</span>
+    <h2>{{p.dateHindi}} को तिथि कब शुरू और कब समाप्त होगी?</h2>
+    <p>दिए गए आरंभ–समाप्ति समय वास्तविक चंद्र-सूर्य कोणीय सीमा से निकाले गए हैं; किसी एक दिन की तिथि पिछले कैलेंडर दिन से चल सकती है।</p></div></div>
+  <div class="tithi-time-facts">
+    <div class="tithi-time-fact"><b>सूर्योदय पर तिथि</b><strong>{{p.paksha}} {{p.tithi}}</strong></div>
+    <div class="tithi-time-fact"><b>इस तिथि का वास्तविक आरंभ</b><strong><time datetime="{{p.tithiStartIso}}">{{p.tithiStart}}</time></strong></div>
+    <div class="tithi-time-fact"><b>इस तिथि की वास्तविक समाप्ति</b><strong><time datetime="{{p.tithiEndIso}}">{{p.tithiEndDetailed}}</time></strong></div>
+    <div class="tithi-time-fact"><b>आज राहुकाल</b><strong>{{p.rahu.start}} – {{p.rahu.end}}</strong></div>
+  </div>
+  <h3>आज की सभी तिथियों का समयक्रम (00:00 से अगले 00:00 बजे तक)</h3>
+  <div class="tithi-period-list">
+    {% for seg in p.tithiDaySegments %}
+    <div class="tithi-period-card"><b>{{seg.paksha}} {{seg.tithi}}</b>
+      <time datetime="{{seg.startIso}}">{{seg.from}}</time> –
+      <time datetime="{{seg.endIso}}">{{seg.to}}{% if seg.nextDay %} (अगले दिन){% endif %}</time>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="tithi-time-disclaimer">समय IST में है। ऊपर की समयरेखा नागरिक दिन के भीतर दिखाई देने वाला हिस्सा है, इसलिए 00:00 से दिखने वाली तिथि का वास्तविक आरंभ उससे पहले भी हो सकता है। व्रत, एकादशी पारण, प्रदोष और निशीथ के निर्णय के लिए केवल तिथि-संपर्क पर्याप्त नहीं; स्थानीय पर्व नियम अलग जाँचें।</p>
+  {% if festival %}
+  <div class="tithi-time-fact"><b>आज का दर्ज व्रत / पर्व: {{festival.title}}</b>
+    <p>{{festival.description}}</p>
+    {% if festival.parana %}<p>स्रोत-जाँचा पारण: {{festival.parana}}</p>{% else %}<p>व्रत शुरू करने और पारण का विशिष्ट समय इस विवरण में प्रमाणित नहीं किया गया है। संबंधित स्थानीय पंचांग और परंपरा से पुष्टि करें।</p>{% endif %}
+    <a href="{{festival.source}}" target="_blank" rel="noopener nofollow">धार्मिक कैलेंडर स्रोत ↗</a>
+  </div>
+  {% endif %}
+</section>
 <section class="shell section-flex"><div class="panel times-panel"><div class="panel-heading"><span class="kicker">दिन का समय</span><h2>सूर्य और चंद्र के समय</h2><p>शहर के अक्षांश और देशांतर के अनुसार गणना</p></div>
   <div class="timeline-row"><div class="round-icon sunshine">☀</div><div><strong>सूर्योदय</strong><small>दिन की शुरुआत</small></div><b><time data-clock="{{ p.sunriseIso }}">{{ p.sunrise }}</time></b></div>
   <div class="timeline-row"><div class="round-icon sunset">◐</div><div><strong>सूर्यास्त</strong><small>दिन का समापन</small></div><b><time data-clock="{{ p.sunsetIso }}">{{ p.sunset }}</time></b></div>
