@@ -1,0 +1,18 @@
+/* Rolling 365-day vrat-panchang guide */
+.vrat-year-wrap{padding-top:28px;padding-bottom:64px}
+.vrat-disclaimer{background:var(--surface, #fffaf2);border:1px solid var(--border, #dfd6c8);border-radius:14px;padding:17px 20px;line-height:1.7}
+.vrat-month-nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.vrat-month-nav a{padding:8px 13px;border:1px solid currentColor;border-radius:40px;text-decoration:none}
+.vrat-month-section{margin:28px 0 46px;scroll-margin-top:92px}
+.vrat-month-section h2{margin-bottom:16px}
+.vrat-day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.vrat-day{padding:16px;border:1px solid var(--border,#d8d3c7);border-radius:16px;background:var(--surface,#fff);display:flex;flex-direction:column;gap:9px}
+.vrat-day-event{border-color:#b38b3c}
+.vrat-day header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.vrat-day header span,.vrat-day small{opacity:.8;font-size:.88rem}
+.vrat-day h3{font-size:1.15rem;line-height:1.35;margin:0}
+.vrat-day p{line-height:1.55;margin:0}
+.vrat-day a{align-self:flex-start}
+.vrat-day-tithi{font-size:.92rem}
+.vrat-date-link{margin-top:auto;font-weight:700}
+@media(max-width:600px){.vrat-year-wrap{padding-top:18px}.vrat-day{padding:14px}.vrat-day-grid{grid-template-columns:1fr}}
