@@ -49,6 +49,35 @@
   </div>
 </div></div>
 <div class="notice-wrap"><div class="shell"><div class="notice"><span class="notice-label">आज के मुख्य सवाल</span><div class="scroll-line"><div class="marquee"><span>आज की तिथि क्या है?</span><i>✧</i><span>आज क्या खास है?</span><i>✧</i><span>आज क्या करना चाहिए?</span><i>✧</i><span>आज का शुभ मुहूर्त</span><i>✧</i><span>राहुकाल का समय</span></div></div><a href="#sawal">सभी जवाब ↓</a></div></div></div>
+{% set w = p.weekdayTip %}
+<section class="shell content-section weekday-guide" id="aaj-ka-devta" aria-label="{{p.weekday}} की देव उपासना, कपड़ों का रंग और व्रत">
+  <div class="section-heading"><div><span class="kicker">प्रत्येक वार की पारंपरिक जानकारी • {{p.weekday}}</span>
+    <h2>{% if is_today %}आज किस भगवान का दिन है और क्या पहनें?{% else %}{{p.dateHindi}} को किस देवता की पूजा और कौन सा रंग?{% endif %}</h2>
+    <p>सप्ताह के सातों दिनों की आराधना, वस्त्र-रंग और इच्छानुसार व्रत की प्रचलित परंपराएँ।</p></div>
+    <a href="/vrat-parv-365/" class="outline-button">365 दिन देखें ↗</a>
+  </div>
+  <div class="weekday-guide-grid">
+    <article class="weekday-guide-card">
+      <span class="weekday-card-label">🙏 {{p.weekday}} के आराध्य देवता</span>
+      <h3>{{w.deity}}</h3>
+      <p>{{w.also}}</p>
+      <p><strong>पूजा का सुझाव:</strong> {{w.puja}}</p>
+    </article>
+    <article class="weekday-guide-card">
+      <span class="weekday-card-label">👕 आज कौन सा कपड़ा पहनना शुभ माना जाता है?</span>
+      <div class="weekday-color-line"><span class="weekday-color-dot" style="--weekday-color: {{w.color_hex}}" aria-hidden="true"></span><h3>{{w.color}}</h3></div>
+      <p>{{w.clothing}}</p>
+      <p class="weekday-small">यह लोकमान्यता का रंग-सुझाव है; दूसरे रंग पहनना अशुभ नहीं है। साफ और आरामदायक कपड़े चुनें।</p>
+    </article>
+    <article class="weekday-guide-card">
+      <span class="weekday-card-label">🪔 आज व्रत रख सकते हैं?</span>
+      <h3>{{w.fast}}</h3>
+      <p>{{w.fast_detail}}</p>
+      <p class="weekday-small">उपवास आवश्यक नहीं है। स्वास्थ्य, आवश्यक भोजन-पानी और दवाओं की जरूरत को प्राथमिकता दें।</p>
+    </article>
+  </div>
+  <p class="weekday-guide-note">वार के देवता, वस्त्र-रंग और व्रत की परंपराएँ क्षेत्र एवं परिवार के अनुसार बदल सकती हैं। किसी रंग से निश्चित लाभ का वैज्ञानिक दावा नहीं किया जा रहा। संदर्भ: <a href="https://hindi.hindutone.com/hinduism/hindu-days-of-week-and-significance-of-each-day/" rel="nofollow noopener" target="_blank">साप्ताहिक आराधना ↗</a> · <a href="https://ndtv.in/faith/faith-day-wise-color-of-dress-what-is-the-meaning-of-colors-4116774" rel="nofollow noopener" target="_blank">रंग परंपरा ↗</a></p>
+</section>
 {% if page_type == 'home' %}
 <section class="shell premium-home-shortcuts" aria-label="मुख्य सुविधाएँ">
   <div class="home-shortcuts-grid">
@@ -144,7 +173,7 @@
 <div class="advice-grid"><div class="advice-card"><span class="advice-no">01</span><h3>{{ p.weekdayPractice.title }}</h3><p>{{ p.weekdayPractice.text }}</p></div><div class="advice-card"><span class="advice-no">02</span><h3>पूजा और जप</h3><p>अपनी पारिवारिक परंपरा के अनुसार दैनिक पूजा, ध्यान या मंत्र-जप के लिए समय निकाल सकते हैं।</p></div><div class="advice-card"><span class="advice-no">03</span><h3>सेवा और संयम</h3><p>दान, सेवा, स्वच्छता और जरूरतमंदों की सहायता जैसे काम किसी विशेष मुहूर्त पर निर्भर नहीं होते।</p></div></div>
 </section>
 <section class="shell content-section faq-section" id="sawal"><div class="section-heading"><div><span class="kicker">सीधे और छोटे जवाब</span><h2>आज की तिथि से जुड़े सवाल</h2></div></div>
-<div class="faq-grid"><details open><summary>आज कौन सी तिथि है?</summary><p>{{ p.dateHindi }}, {{ p.weekday }} को {{ p.city }} में {{ p.paksha }} की {{ p.tithi }} है। तिथि {{ p.tithiEnd }} तक रहेगी।</p></details><details><summary>आज कौन सा नक्षत्र है?</summary><p>सूर्योदय के समय {{ p.nakshatra }} नक्षत्र है। यह {{ p.nakshatraEnd }} तक रहेगा।</p></details><details><summary>आज राहुकाल कितने बजे है?</summary><p>{{ p.city }} में राहुकाल {{ p.rahu.start }} से {{ p.rahu.end }} तक है।</p></details><details><summary>आज शुभ मुहूर्त कब है?</summary><p>परंपरागत अभिजीत मुहूर्त {{ p.abhijit.start }} से {{ p.abhijit.end }} तक है। यह सभी शुभ कार्यों के लिए उपयुक्त होने की गारंटी नहीं है।</p></details><details><summary>पंचांग शहर बदलने पर क्यों बदलता है?</summary><p>सूर्योदय, सूर्यास्त और स्थानीय समय में स्थान के अनुसार फर्क होता है। भारतीय तिथि सामान्यतः स्थानीय सूर्योदय पर चल रही तिथि से बताई जाती है।</p></details><details><summary>क्या यह विवाह का मुहूर्त बताता है?</summary><p>नहीं। यहाँ सामान्य दैनिक मुहूर्त दिखते हैं। विवाह जैसे कार्य के लिए व्यक्तिगत और क्षेत्रीय पंचांग पर विचार आवश्यक है।</p></details></div></section>
+<div class="faq-grid"><details open><summary>आज कौन सी तिथि है?</summary><p>{{ p.dateHindi }}, {{ p.weekday }} को {{ p.city }} में {{ p.paksha }} की {{ p.tithi }} है। तिथि {{ p.tithiEnd }} तक रहेगी।</p></details><details><summary>आज कौन सा नक्षत्र है?</summary><p>सूर्योदय के समय {{ p.nakshatra }} नक्षत्र है। यह {{ p.nakshatraEnd }} तक रहेगा।</p></details><details><summary>आज राहुकाल कितने बजे है?</summary><p>{{ p.city }} में राहुकाल {{ p.rahu.start }} से {{ p.rahu.end }} तक है।</p></details><details><summary>आज शुभ मुहूर्त कब है?</summary><p>परंपरागत अभिजीत मुहूर्त {{ p.abhijit.start }} से {{ p.abhijit.end }} तक है। यह सभी शुभ कार्यों के लिए उपयुक्त होने की गारंटी नहीं है।</p></details><details><summary>पंचांग शहर बदलने पर क्यों बदलता है?</summary><p>सूर्योदय, सूर्यास्त और स्थानीय समय में स्थान के अनुसार फर्क होता है। भारतीय तिथि सामान्यतः स्थानीय सूर्योदय पर चल रही तिथि से बताई जाती है।</p></details><details><summary>आज किस रंग के कपड़े पहनना शुभ माना जाता है?</summary><p>{{p.weekday}} के लिए {{w.color}} रंग का सुझाव प्रचलित है। {{w.clothing}} यह धार्मिक लोकमान्यता है, कोई अनिवार्य नियम नहीं।</p></details><details><summary>आज कौन सा व्रत रख सकते हैं?</summary><p>{{w.fast}}। {{w.fast_detail}} स्वास्थ्य अनुकूल हो तभी उपवास करें।</p></details><details><summary>क्या यह विवाह का मुहूर्त बताता है?</summary><p>नहीं। यहाँ सामान्य दैनिक मुहूर्त दिखते हैं। विवाह जैसे कार्य के लिए व्यक्तिगत और क्षेत्रीय पंचांग पर विचार आवश्यक है।</p></details></div></section>
 <section class="shell content-section city-links" aria-label="पंचांग जानकारी"><div class="section-heading"><div><span class="kicker">तिथि और मुहूर्त को समझें</span><h2>आज के पंचांग से जुड़े उपयोगी गाइड</h2><p>तिथि, नक्षत्र और व्रत के बारे में आसान भाषा में विस्तृत जानकारी पढ़ें।</p></div></div><div class="city-pills"><a href="/jankari/tithi-kab-badalti-hai/">तिथि कब बदलती है? ↗</a><a href="/jankari/nakshatra-kya-hai/">नक्षत्र कैसे जानें? ↗</a><a href="/jankari/ekadashi-kab-hai/">एकादशी व्रत नियम ↗</a><a href="/jankari/amavasya-purnima/">अमावस्या और पूर्णिमा ↗</a></div></section>
 <section class="shell nextbar"><div><span class="kicker">अगला दिन जानें</span><h2>कल का पंचांग भी देखें</h2><p>एक क्लिक में अगली तिथि और उसके मुहूर्त।</p></div><div class="date-arrows"><a data-preferred-panchang href="/">आज का पंचांग</a>{% if previous_date %}<a href="/panchang/{{ p.citySlug }}/{{ previous_date }}/">← पिछला दिन</a>{% endif %}{% if next_date %}<a class="next-link" href="/panchang/{{ p.citySlug }}/{{ next_date }}/">अगला दिन →</a>{% endif %}</div></section>
 <section class="shell content-section city-links"><div class="section-heading"><div><span class="kicker">शहर के अनुसार तिथि</span><h2>दूसरे शहर का पंचांग</h2></div></div><div class="city-pills">{% for city in cities %}<a {% if city.slug==p.citySlug %}class="active"{% endif %} href="/panchang/{{ city.slug }}/{{ p.date }}/">{{ city.name }} <span>↗</span></a>{% endfor %}</div></section>
