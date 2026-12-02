@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta name="google-site-verification" content="bKY-7W-xTWobDovDVPclWFqyrD5zfqEeX9VgQpuyAQ0">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f2"><meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/tithi-192.png">
+  <script>
+    /* Set theme before CSS paints to avoid a light-theme flash. */
+    try {
+      const v=JSON.parse(localStorage.getItem('tithi-darshan:preferences:v1')||'{}');
+      const mode=['dark','light','system'].includes(v.theme)?v.theme:'system';
+      document.documentElement.dataset.theme=mode==='system'
+        ?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;
+      document.documentElement.dataset.themeMode=mode;
+      document.documentElement.dataset.density=v.density==='compact'?'compact':'comfortable';
+      document.documentElement.dataset.contrast=v.high_contrast?'high':'normal';
+      document.documentElement.dataset.motion=v.reduced_motion?'reduce':'normal';
+    } catch(e) {}
+  </script>
+  <title>जन्म कुंडली बनाएँ और कुंडली मिलान करें | तिथि दर्शन</title>
+  <meta name="description" content="जन्मतिथि, समय और शहर से स्वचालित जन्म कुंडली, ग्रह, लग्न, नवांश और 36 गुण मिलान।">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://hindu-tithi-darshan.pages.dev/janam-kundli/">
+  <meta property="og:url" content="https://hindu-tithi-darshan.pages.dev/janam-kundli/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="तिथि दर्शन">
+  <meta property="og:locale" content="hi_IN">
+  <meta property="og:image" content="https://hindu-tithi-darshan.pages.dev/icons/tithi-512.png">
+  <meta property="og:image:alt" content="तिथि दर्शन का मौलिक सूर्यमंडल प्रतीक">
+  <meta name="twitter:image" content="https://hindu-tithi-darshan.pages.dev/icons/tithi-512.png">
+  <meta property="og:title" content="जन्म कुंडली बनाएँ और कुंडली मिलान करें | तिथि दर्शन"><meta property="og:description" content="जन्मतिथि, समय और शहर से स्वचालित जन्म कुंडली, ग्रह, लग्न, नवांश और 36 गुण मिलान।">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=premium26">
+  <link rel="stylesheet" href="/assets/premium.css?v=3">
+  <link rel="stylesheet" href="/assets/visual-v3.css?v=1">
+  <link rel="stylesheet" href="/assets/state-city.css?v=1">
+  
+  <link rel="stylesheet" href="/assets/theme-consistency.css?v=20261130">
+  <link rel="stylesheet" href="/assets/mobile-responsive.css?v=20261130">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"तिथि दर्शन","inLanguage":"hi-IN","description":"हिंदू पंचांग, आज की तिथि और शहर के अनुसार मुहूर्त","url":"https://hindu-tithi-darshan.pages.dev/"}</script>
+  <script src="/assets/preferences.js?v=1" defer></script>
+  <script src="/assets/site.js?v=2" defer></script>
+  <script src="/assets/shell.js?v=1" defer></script>
+</head>
+<body data-page="janam-kundli" data-city="" data-date="">
+  <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
+  <header class="header td-app-header"><div class="shell nav">
+    <a class="brand td-brand" href="/" aria-label="तिथि दर्शन मुखपृष्ठ">
+      <img class="td-brandmark" src="/assets/brand-mark.svg" alt="" width="46" height="46">
+      <span><b>तिथि दर्शन</b><small>दैनिक पंचांग · TITHI DARSHAN</small></span>
+    </a>
+    <nav class="navlinks td-primary-nav" id="primary-nav" aria-label="मुख्य नेविगेशन">
+      <a class="td-nav-primary" href="/"><span data-i18n="home">आज का पंचांग</span></a>
+      <details class="td-nav-group">
+        <summary>पंचांग <svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#chevron-down"></use></svg></summary>
+        <div class="td-nav-panel">
+          <a href="/" data-preferred-panchang><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#sun"></use></svg> आज का पंचांग</a>
+          <a href="/calendar/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#calendar"></use></svg> मासिक कैलेंडर</a>
+          <a href="/ekadashi/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#moon"></use></svg> एकादशी</a>
+          <a href="/shehar/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#map-pin"></use></svg> शहर के अनुसार</a>
+          <a href="/jankari/rahu-kaal/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#clock"></use></svg> राहुकाल</a>
+        </div>
+      </details>
+      <details class="td-nav-group">
+        <summary>ज्योतिष <svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#chevron-down"></use></svg></summary>
+        <div class="td-nav-panel">
+          <a href="/kundli-milan/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#heart"></use></svg> कुंडली मिलान</a>
+          <a href="/janam-kundli/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#moon"></use></svg> जन्म कुंडली बनाएं</a>
+          <a href="/rashifal/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#sun"></use></svg> राशिफल</a>
+          <a href="/jankari/shubh-muhurat/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#clock"></use></svg> मुहूर्त</a>
+        </div>
+      </details>
+      <details class="td-nav-group">
+        <summary>धर्म और संस्कृति <svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#chevron-down"></use></svg></summary>
+        <div class="td-nav-panel">
+          <a href="/devi-devta/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#sparkle"></use></svg> देव दर्शन</a>
+          <a href="/vrat-parv-365/">365 दिन के व्रत और पर्व</a>
+          <a href="/lekh/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#book"></use></svg> धार्मिक लेख</a>
+          <a href="/jankari/sampadakiya-neeti/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#shield"></use></svg> हमारी नीति</a>
+        </div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a href="/" data-preferred-panchang class="td-header-location" title="पसंदीदा शहर का पंचांग"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#map-pin"></use></svg><span id="header-city-label">दिल्ली</span></a>
+      <a class="header-icon-button td-header-search" href="/khoj/" aria-label="वेबसाइट में खोजें — Ctrl+K" title="खोजें"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#search"></use></svg></a>
+      <button type="button" id="theme-toggle" class="header-icon-button" aria-label="थीम बदलें" title="थीम बदलें"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#sun"></use></svg></button>
+      <a id="header-account-link" class="nav-cta td-account-cta" href="/mera-account/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#account"></use></svg><span>लॉगिन</span></a>
+      <div class="td-header-profile" id="header-profile" hidden>
+        <button type="button" id="header-profile-trigger" class="td-profile-trigger" aria-expanded="false" aria-controls="header-profile-menu" aria-label="प्रोफाइल मेन्यू">
+          <span id="header-profile-initial" class="td-profile-initial">ॐ</span><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#chevron-down"></use></svg>
+        </button>
+        <div id="header-profile-menu" class="td-profile-dropdown" hidden role="group" aria-label="प्रोफाइल विकल्प">
+          <div class="td-profile-identity"><strong id="header-profile-name">मेरा अकाउंट</strong><small id="header-profile-email"></small></div>
+          <a href="/mera-account/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#grid"></use></svg> मेरा डैशबोर्ड</a>
+          <a href="/mera-account/#profile-form"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#edit"></use></svg> प्रोफाइल बदलें</a>
+          <a href="/settings/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#settings"></use></svg> सेटिंग्स और थीम</a>
+          <a href="/mera-account/#privacy-panel"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#shield"></use></svg> गोपनीयता और डेटा</a>
+          <button type="button" id="header-logout"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#logout"></use></svg> लॉगआउट</button>
+        </div>
+      </div>
+      <button type="button" id="menu-toggle" class="header-icon-button menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="मेन्यू खोलें"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#menu"></use></svg></button>
+    </div>
+  </div></header>
+  <div class="td-nav-backdrop" id="nav-backdrop" hidden></div>
+  <nav class="mobile-bottom-nav" aria-label="मोबाइल मुख्य नेविगेशन">
+    <a href="/" data-nav-key="home"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#home"></use></svg><small>होम</small></a>
+    <a href="/calendar/" data-nav-key="calendar"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#calendar"></use></svg><small>पंचांग</small></a>
+    <a href="/kundli-milan/" data-nav-key="kundli"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#heart"></use></svg><small>मिलान</small></a>
+    <a href="/rashifal/" data-nav-key="rashi"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#moon"></use></svg><small>राशिफल</small></a>
+    <a href="/mera-account/" data-nav-key="account"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#account"></use></svg><small>अकाउंट</small></a>
+  </nav>
+  <main id="main-content">
+<link rel="stylesheet" href="/assets/janam-kundli.css?v=1">
+<section class="heritage-head astro-birth-head"><div class="shell">
+  <span class="eyebrow">ॐ भारतीय ज्योतिष • गणना आधारित</span>
+  <h1>जन्म कुंडली बनाएँ और कुंडली मिलान करें</h1>
+  <p>जन्म तारीख, सही जन्म समय और जन्मस्थान चुनें। जन्म कुंडली के लग्न, ग्रह-स्थिति, 12 भाव, नक्षत्र, नवांश और पारंपरिक दशा का विवरण देखें। दो व्यक्तियों का 36 गुण मिलान भी करें।</p>
+  <div class="heritage-cta"><a class="outline-button" href="/kundli-milan/">अष्टकूट मिलान की विधि ↗</a><a class="outline-button" href="/vidhi/">पंचांग गणना पद्धति ↗</a></div>
+</div></section>
+<section class="shell heritage-section astro-birth-container">
+  <div class="astro-birth-switch" role="group" aria-label="कुंडली सुविधा चुनें">
+    <button type="button" class="astro-switch-active" id="astro-single-mode" aria-pressed="true">एक व्यक्ति की जन्म कुंडली</button>
+    <button type="button" id="astro-pair-mode" aria-pressed="false">दो व्यक्तियों का कुंडली मिलान</button>
+  </div>
+  <p class="astro-trust">स्वतंत्र गणना: Swiss Ephemeris (Moshier), लाहिड़ी अयनांश, उत्तर भारतीय ज्योतिष की Whole-sign भाव पद्धति और पारंपरिक अष्टकूट नियम। जन्म के सही मिनट बहुत जरूरी हैं।</p>
+  <form id="astro-birth-form" class="astro-birth-form">
+    <div class="astro-input-people">
+      <fieldset data-person="a">
+        <legend id="astro-person-a-label">व्यक्ति 1 — जन्म विवरण</legend>
+        <label>नाम (वैकल्पिक)<input id="astro-name-a" type="text" autocomplete="off" maxlength="60" placeholder="केवल रिपोर्ट पर दिखाने के लिए"></label>
+        <div class="astro-birth-pair">
+          <label>जन्म तारीख <input id="astro-date-a" type="date" min="1950-01-01" max="2026-12-02" required></label>
+          <label>जन्म का सही समय (IST) <input id="astro-time-a" type="time" required></label>
+        </div>
+        <label>जन्मस्थान (भारत) <select id="astro-place-a" required><option value="">शहर / जिला चुनें</option><option value="delhi">दिल्ली — Delhi</option><option value="lucknow">लखनऊ — Lucknow</option><option value="varanasi">वाराणसी — Varanasi</option><option value="mumbai">मुंबई — Mumbai</option><option value="kolkata">कोलकाता — Kolkata</option><option value="jaipur">जयपुर — Jaipur</option><option value="bengaluru">बेंगलुरु — Bengaluru</option><option value="patna">पटना — Patna</option><option value="hardoi">हरदोई — Hardoi</option><option value="prayagraj">प्रयागराज — Prayagraj</option><option value="kanpur">कानपुर — Kanpur</option><option value="bhopal">भोपाल — Bhopal</option><option value="amaravati">अमरावती — Amaravati</option><option value="visakhapatnam">विशाखापत्तनम — Visakhapatnam</option><option value="vijayawada">विजयवाड़ा — Vijayawada</option><option value="itanagar">ईटानगर — Itanagar</option><option value="naharlagun">नाहरलागुन — Naharlagun</option><option value="guwahati">गुवाहाटी — Guwahati</option><option value="dispur">दिसपुर — Dispur</option><option value="silchar">सिलचर — Silchar</option><option value="gaya">गया — Gaya</option><option value="muzaffarpur">मुजफ्फरपुर — Muzaffarpur</option><option value="raipur">रायपुर — Raipur</option><option value="bilaspur">बिलासपुर — Bilaspur</option><option value="panaji">पणजी — Panaji</option><option value="margao">मडगांव — Margao</option><option value="gandhinagar">गांधीनगर — Gandhinagar</option><option value="ahmedabad">अहमदाबाद — Ahmedabad</option><option value="surat">सूरत — Surat</option><option value="gurugram">गुरुग्राम — Gurugram</option><option value="faridabad">फरीदाबाद — Faridabad</option><option value="shimla">शिमला — Shimla</option><option value="dharamshala">धर्मशाला — Dharamshala</option><option value="ranchi">रांची — Ranchi</option><option value="jamshedpur">जमशेदपुर — Jamshedpur</option><option value="mysuru">मैसूरु — Mysuru</option><option value="mangaluru">मंगलुरु — Mangaluru</option><option value="thiruvananthapuram">तिरुवनंतपुरम — Thiruvananthapuram</option><option value="kochi">कोच्चि — Kochi</option><option value="kozhikode">कोझिकोड — Kozhikode</option><option value="indore">इंदौर — Indore</option><option value="jabalpur">जबलपुर — Jabalpur</option><option value="pune">पुणे — Pune</option><option value="nagpur">नागपुर — Nagpur</option><option value="nashik">नासिक — Nashik</option><option value="imphal">इम्फाल — Imphal</option><option value="shillong">शिलांग — Shillong</option><option value="aizawl">आइजोल — Aizawl</option><option value="kohima">कोहिमा — Kohima</option><option value="dimapur">दीमापुर — Dimapur</option><option value="bhubaneswar">भुवनेश्वर — Bhubaneswar</option><option value="cuttack">कटक — Cuttack</option><option value="chandigarh">चंडीगढ़ — Chandigarh</option><option value="amritsar">अमृतसर — Amritsar</option><option value="ludhiana">लुधियाना — Ludhiana</option><option value="jodhpur">जोधपुर — Jodhpur</option><option value="udaipur">उदयपुर — Udaipur</option><option value="gangtok">गंगटोक — Gangtok</option><option value="chennai">चेन्नई — Chennai</option><option value="coimbatore">कोयंबटूर — Coimbatore</option><option value="madurai">मदुरै — Madurai</option><option value="hyderabad">हैदराबाद — Hyderabad</option><option value="warangal">वारंगल — Warangal</option><option value="agartala">अगरतला — Agartala</option><option value="agra">आगरा — Agra</option><option value="ayodhya">अयोध्या — Ayodhya</option><option value="meerut">मेरठ — Meerut</option><option value="ghaziabad">गाजियाबाद — Ghaziabad</option><option value="gorakhpur">गोरखपुर — Gorakhpur</option><option value="dehradun">देहरादून — Dehradun</option><option value="haridwar">हरिद्वार — Haridwar</option><option value="nainital">नैनीताल — Nainital</option><option value="siliguri">सिलीगुड़ी — Siliguri</option><option value="durgapur">दुर्गापुर — Durgapur</option><option value="sri-vijaya-puram">श्री विजयपुरम (पोर्ट ब्लेयर) — Sri Vijaya Puram</option><option value="daman">दमन — Daman</option><option value="silvassa">सिलवासा — Silvassa</option><option value="diu">दीव — Diu</option><option value="srinagar">श्रीनगर — Srinagar</option><option value="jammu">जम्मू — Jammu</option><option value="leh">लेह — Leh</option><option value="kargil">कारगिल — Kargil</option><option value="kavaratti">कवरत्ती — Kavaratti</option><option value="puducherry">पुडुचेरी — Puducherry</option><option value="karaikal">कराईकल — Karaikal</option><option value="_custom">मेरा स्थान सूची में नहीं है (निर्देशांक भरें)</option></select></label>
+        <div class="astro-custom-place" id="astro-custom-a" hidden>
+          <label>जन्मस्थान का नाम <input id="astro-city-a" type="text" maxlength="80" placeholder="शहर / कस्बा"></label>
+          <div class="astro-birth-pair">
+            <label>Latitude <input id="astro-lat-a" type="number" step="any" min="-60" max="60" placeholder="जैसे 27.3947"></label>
+            <label>Longitude <input id="astro-lon-a" type="number" step="any" min="-180" max="180" placeholder="जैसे 80.1317"></label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-person="b" id="astro-person-b" hidden disabled>
+        <legend>व्यक्ति 2 — जन्म विवरण</legend>
+        <label>नाम (वैकल्पिक)<input id="astro-name-b" type="text" autocomplete="off" maxlength="60" placeholder="केवल रिपोर्ट पर दिखाने के लिए"></label>
+        <div class="astro-birth-pair">
+          <label>जन्म तारीख <input id="astro-date-b" type="date" min="1950-01-01" max="2026-12-02" required></label>
+          <label>जन्म का सही समय (IST) <input id="astro-time-b" type="time" required></label>
+        </div>
+        <label>जन्मस्थान (भारत) <select id="astro-place-b" required><option value="">शहर / जिला चुनें</option><option value="delhi">दिल्ली — Delhi</option><option value="lucknow">लखनऊ — Lucknow</option><option value="varanasi">वाराणसी — Varanasi</option><option value="mumbai">मुंबई — Mumbai</option><option value="kolkata">कोलकाता — Kolkata</option><option value="jaipur">जयपुर — Jaipur</option><option value="bengaluru">बेंगलुरु — Bengaluru</option><option value="patna">पटना — Patna</option><option value="hardoi">हरदोई — Hardoi</option><option value="prayagraj">प्रयागराज — Prayagraj</option><option value="kanpur">कानपुर — Kanpur</option><option value="bhopal">भोपाल — Bhopal</option><option value="amaravati">अमरावती — Amaravati</option><option value="visakhapatnam">विशाखापत्तनम — Visakhapatnam</option><option value="vijayawada">विजयवाड़ा — Vijayawada</option><option value="itanagar">ईटानगर — Itanagar</option><option value="naharlagun">नाहरलागुन — Naharlagun</option><option value="guwahati">गुवाहाटी — Guwahati</option><option value="dispur">दिसपुर — Dispur</option><option value="silchar">सिलचर — Silchar</option><option value="gaya">गया — Gaya</option><option value="muzaffarpur">मुजफ्फरपुर — Muzaffarpur</option><option value="raipur">रायपुर — Raipur</option><option value="bilaspur">बिलासपुर — Bilaspur</option><option value="panaji">पणजी — Panaji</option><option value="margao">मडगांव — Margao</option><option value="gandhinagar">गांधीनगर — Gandhinagar</option><option value="ahmedabad">अहमदाबाद — Ahmedabad</option><option value="surat">सूरत — Surat</option><option value="gurugram">गुरुग्राम — Gurugram</option><option value="faridabad">फरीदाबाद — Faridabad</option><option value="shimla">शिमला — Shimla</option><option value="dharamshala">धर्मशाला — Dharamshala</option><option value="ranchi">रांची — Ranchi</option><option value="jamshedpur">जमशेदपुर — Jamshedpur</option><option value="mysuru">मैसूरु — Mysuru</option><option value="mangaluru">मंगलुरु — Mangaluru</option><option value="thiruvananthapuram">तिरुवनंतपुरम — Thiruvananthapuram</option><option value="kochi">कोच्चि — Kochi</option><option value="kozhikode">कोझिकोड — Kozhikode</option><option value="indore">इंदौर — Indore</option><option value="jabalpur">जबलपुर — Jabalpur</option><option value="pune">पुणे — Pune</option><option value="nagpur">नागपुर — Nagpur</option><option value="nashik">नासिक — Nashik</option><option value="imphal">इम्फाल — Imphal</option><option value="shillong">शिलांग — Shillong</option><option value="aizawl">आइजोल — Aizawl</option><option value="kohima">कोहिमा — Kohima</option><option value="dimapur">दीमापुर — Dimapur</option><option value="bhubaneswar">भुवनेश्वर — Bhubaneswar</option><option value="cuttack">कटक — Cuttack</option><option value="chandigarh">चंडीगढ़ — Chandigarh</option><option value="amritsar">अमृतसर — Amritsar</option><option value="ludhiana">लुधियाना — Ludhiana</option><option value="jodhpur">जोधपुर — Jodhpur</option><option value="udaipur">उदयपुर — Udaipur</option><option value="gangtok">गंगटोक — Gangtok</option><option value="chennai">चेन्नई — Chennai</option><option value="coimbatore">कोयंबटूर — Coimbatore</option><option value="madurai">मदुरै — Madurai</option><option value="hyderabad">हैदराबाद — Hyderabad</option><option value="warangal">वारंगल — Warangal</option><option value="agartala">अगरतला — Agartala</option><option value="agra">आगरा — Agra</option><option value="ayodhya">अयोध्या — Ayodhya</option><option value="meerut">मेरठ — Meerut</option><option value="ghaziabad">गाजियाबाद — Ghaziabad</option><option value="gorakhpur">गोरखपुर — Gorakhpur</option><option value="dehradun">देहरादून — Dehradun</option><option value="haridwar">हरिद्वार — Haridwar</option><option value="nainital">नैनीताल — Nainital</option><option value="siliguri">सिलीगुड़ी — Siliguri</option><option value="durgapur">दुर्गापुर — Durgapur</option><option value="sri-vijaya-puram">श्री विजयपुरम (पोर्ट ब्लेयर) — Sri Vijaya Puram</option><option value="daman">दमन — Daman</option><option value="silvassa">सिलवासा — Silvassa</option><option value="diu">दीव — Diu</option><option value="srinagar">श्रीनगर — Srinagar</option><option value="jammu">जम्मू — Jammu</option><option value="leh">लेह — Leh</option><option value="kargil">कारगिल — Kargil</option><option value="kavaratti">कवरत्ती — Kavaratti</option><option value="puducherry">पुडुचेरी — Puducherry</option><option value="karaikal">कराईकल — Karaikal</option><option value="_custom">मेरा स्थान सूची में नहीं है (निर्देशांक भरें)</option></select></label>
+        <div class="astro-custom-place" id="astro-custom-b" hidden>
+          <label>जन्मस्थान का नाम <input id="astro-city-b" type="text" maxlength="80" placeholder="शहर / कस्बा"></label>
+          <div class="astro-birth-pair">
+            <label>Latitude <input id="astro-lat-b" type="number" step="any" min="-60" max="60" placeholder="जैसे 26.8467"></label>
+            <label>Longitude <input id="astro-lon-b" type="number" step="any" min="-180" max="180" placeholder="जैसे 80.9462"></label>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+    <p class="astro-small">अभी वर्ष 1950 से वर्तमान तारीख तक भारत का IST (UTC+05:30) समर्थित है। पुराने ऐतिहासिक टाइमज़ोन, दूसरे देशों, अनिश्चित जन्मसमय और अस्पष्ट स्थानों के लिए सही लग्न नहीं निकाला जा सकता।</p>
+    <button type="submit" id="astro-submit" class="heritage-button">मेरी जन्म कुंडली बनाएँ</button>
+    <div id="astro-status" class="astro-birth-status" role="status" aria-live="polite" hidden></div>
+  </form>
+</section>
+<section class="shell heritage-section astro-output" id="astro-report" hidden aria-live="polite">
+  <div class="section-heading"><div><span class="kicker">आपकी व्यक्तिगत गणना</span><h2>कुंडली रिपोर्ट</h2></div></div>
+  <div id="astro-report-body"></div>
+  <div class="astro-report-actions">
+    <button type="button" id="astro-print" class="outline-button">रिपोर्ट प्रिंट / PDF</button>
+    <button type="button" id="astro-save" class="heritage-button">लॉगिन करके रिपोर्ट सेव करें</button>
+    <p id="astro-save-status" role="status"></p>
+  </div>
+  <p class="astro-small">रिपोर्ट केवल गणना के बाद आपके ब्राउज़र में दिखाई जाती है। बिना Save दबाए जन्म-विवरण डेटाबेस में नहीं रखा जाता। गणना अनुरोध Supabase सर्वर को भेजा जाता है; नाम केवल आपके ब्राउज़र में रहता है। सेव करने पर निजी अकाउंट में रिपोर्ट रखी जाएगी, जहाँ से आप उसे हटा सकते हैं।</p>
+  <p class="astro-small">**ध्यान दें:** ज्योतिषीय अष्टकूट/मांगलिक निष्कर्ष एक धार्मिक-सांस्कृतिक परंपरा हैं, विवाह के सफल होने, स्वास्थ्य या जीवन घटनाओं के वैज्ञानिक पूर्वानुमान नहीं। मांगलिक दोष के अपवाद और व्रत/विवाह मुहूर्त का विशिष्ट निर्णय इस सुविधा में शामिल नहीं है।</p>
+</section>
+<script id="astro-city-json" type="application/json">[{"alt": 216, "english": "Delhi", "lat": 28.6139, "lon": 77.209, "name": "\u0926\u093f\u0932\u094d\u0932\u0940", "slug": "delhi", "state": "DL"}, {"alt": 123, "english": "Lucknow", "lat": 26.8467, "lon": 80.9462, "name": "\u0932\u0916\u0928\u090a", "slug": "lucknow", "state": "UP"}, {"alt": 80, "english": "Varanasi", "lat": 25.3176, "lon": 82.9739, "name": "\u0935\u093e\u0930\u093e\u0923\u0938\u0940", "slug": "varanasi", "state": "UP"}, {"alt": 14, "english": "Mumbai", "lat": 19.076, "lon": 72.8777, "name": "\u092e\u0941\u0902\u092c\u0908", "slug": "mumbai", "state": "MH"}, {"alt": 9, "english": "Kolkata", "lat": 22.5726, "lon": 88.3639, "name": "\u0915\u094b\u0932\u0915\u093e\u0924\u093e", "slug": "kolkata", "state": "WB"}, {"alt": 431, "english": "Jaipur", "lat": 26.9124, "lon": 75.7873, "name": "\u091c\u092f\u092a\u0941\u0930", "slug": "jaipur", "state": "RJ"}, {"alt": 920, "english": "Bengaluru", "lat": 12.9716, "lon": 77.5946, "name": "\u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941", "slug": "bengaluru", "state": "KA"}, {"alt": 53, "english": "Patna", "lat": 25.5941, "lon": 85.1376, "name": "\u092a\u091f\u0928\u093e", "slug": "patna", "state": "BR"}, {"alt": 134, "english": "Hardoi", "lat": 27.3947, "lon": 80.1317, "name": "\u0939\u0930\u0926\u094b\u0908", "slug": "hardoi", "state": "UP"}, {"alt": 98, "english": "Prayagraj", "lat": 25.4358, "lon": 81.8463, "name": "\u092a\u094d\u0930\u092f\u093e\u0917\u0930\u093e\u091c", "slug": "prayagraj", "state": "UP"}, {"alt": 126, "english": "Kanpur", "lat": 26.4499, "lon": 80.3319, "name": "\u0915\u093e\u0928\u092a\u0941\u0930", "slug": "kanpur", "state": "UP"}, {"alt": 527, "english": "Bhopal", "lat": 23.2599, "lon": 77.4126, "name": "\u092d\u094b\u092a\u093e\u0932", "slug": "bhopal", "state": "MP"}, {"alt": 0, "english": "Amaravati", "lat": 16.5131, "lon": 80.5165, "name": "\u0905\u092e\u0930\u093e\u0935\u0924\u0940", "slug": "amaravati", "state": "AP"}, {"alt": 0, "english": "Visakhapatnam", "lat": 17.6868, "lon": 83.2185, "name": "\u0935\u093f\u0936\u093e\u0916\u093e\u092a\u0924\u094d\u0924\u0928\u092e", "slug": "visakhapatnam", "state": "AP"}, {"alt": 0, "english": "Vijayawada", "lat": 16.5062, "lon": 80.648, "name": "\u0935\u093f\u091c\u092f\u0935\u093e\u0921\u093c\u093e", "slug": "vijayawada", "state": "AP"}, {"alt": 0, "english": "Itanagar", "lat": 27.0844, "lon": 93.6053, "name": "\u0908\u091f\u093e\u0928\u0917\u0930", "slug": "itanagar", "state": "AR"}, {"alt": 0, "english": "Naharlagun", "lat": 27.1047, "lon": 93.6951, "name": "\u0928\u093e\u0939\u0930\u0932\u093e\u0917\u0941\u0928", "slug": "naharlagun", "state": "AR"}, {"alt": 0, "english": "Guwahati", "lat": 26.1445, "lon": 91.7362, "name": "\u0917\u0941\u0935\u093e\u0939\u093e\u091f\u0940", "slug": "guwahati", "state": "AS"}, {"alt": 0, "english": "Dispur", "lat": 26.1433, "lon": 91.7898, "name": "\u0926\u093f\u0938\u092a\u0941\u0930", "slug": "dispur", "state": "AS"}, {"alt": 0, "english": "Silchar", "lat": 24.8273, "lon": 92.7979, "name": "\u0938\u093f\u0932\u091a\u0930", "slug": "silchar", "state": "AS"}, {"alt": 0, "english": "Gaya", "lat": 24.7955, "lon": 85.0002, "name": "\u0917\u092f\u093e", "slug": "gaya", "state": "BR"}, {"alt": 0, "english": "Muzaffarpur", "lat": 26.1209, "lon": 85.3647, "name": "\u092e\u0941\u091c\u092b\u094d\u092b\u0930\u092a\u0941\u0930", "slug": "muzaffarpur", "state": "BR"}, {"alt": 0, "english": "Raipur", "lat": 21.2514, "lon": 81.6296, "name": "\u0930\u093e\u092f\u092a\u0941\u0930", "slug": "raipur", "state": "CG"}, {"alt": 0, "english": "Bilaspur", "lat": 22.0797, "lon": 82.1409, "name": "\u092c\u093f\u0932\u093e\u0938\u092a\u0941\u0930", "slug": "bilaspur", "state": "CG"}, {"alt": 0, "english": "Panaji", "lat": 15.4909, "lon": 73.8278, "name": "\u092a\u0923\u091c\u0940", "slug": "panaji", "state": "GA"}, {"alt": 0, "english": "Margao", "lat": 15.2832, "lon": 73.9862, "name": "\u092e\u0921\u0917\u093e\u0902\u0935", "slug": "margao", "state": "GA"}, {"alt": 0, "english": "Gandhinagar", "lat": 23.2156, "lon": 72.6369, "name": "\u0917\u093e\u0902\u0927\u0940\u0928\u0917\u0930", "slug": "gandhinagar", "state": "GJ"}, {"alt": 0, "english": "Ahmedabad", "lat": 23.0225, "lon": 72.5714, "name": "\u0905\u0939\u092e\u0926\u093e\u092c\u093e\u0926", "slug": "ahmedabad", "state": "GJ"}, {"alt": 0, "english": "Surat", "lat": 21.1702, "lon": 72.8311, "name": "\u0938\u0942\u0930\u0924", "slug": "surat", "state": "GJ"}, {"alt": 0, "english": "Gurugram", "lat": 28.4595, "lon": 77.0266, "name": "\u0917\u0941\u0930\u0941\u0917\u094d\u0930\u093e\u092e", "slug": "gurugram", "state": "HR"}, {"alt": 0, "english": "Faridabad", "lat": 28.4089, "lon": 77.3178, "name": "\u092b\u0930\u0940\u0926\u093e\u092c\u093e\u0926", "slug": "faridabad", "state": "HR"}, {"alt": 0, "english": "Shimla", "lat": 31.1048, "lon": 77.1734, "name": "\u0936\u093f\u092e\u0932\u093e", "slug": "shimla", "state": "HP"}, {"alt": 0, "english": "Dharamshala", "lat": 32.219, "lon": 76.3234, "name": "\u0927\u0930\u094d\u092e\u0936\u093e\u0932\u093e", "slug": "dharamshala", "state": "HP"}, {"alt": 0, "english": "Ranchi", "lat": 23.3441, "lon": 85.3096, "name": "\u0930\u093e\u0902\u091a\u0940", "slug": "ranchi", "state": "JH"}, {"alt": 0, "english": "Jamshedpur", "lat": 22.8046, "lon": 86.2029, "name": "\u091c\u092e\u0936\u0947\u0926\u092a\u0941\u0930", "slug": "jamshedpur", "state": "JH"}, {"alt": 0, "english": "Mysuru", "lat": 12.2958, "lon": 76.6394, "name": "\u092e\u0948\u0938\u0942\u0930\u0941", "slug": "mysuru", "state": "KA"}, {"alt": 0, "english": "Mangaluru", "lat": 12.9141, "lon": 74.856, "name": "\u092e\u0902\u0917\u0932\u0941\u0930\u0941", "slug": "mangaluru", "state": "KA"}, {"alt": 0, "english": "Thiruvananthapuram", "lat": 8.5241, "lon": 76.9366, "name": "\u0924\u093f\u0930\u0941\u0935\u0928\u0902\u0924\u092a\u0941\u0930\u092e", "slug": "thiruvananthapuram", "state": "KL"}, {"alt": 0, "english": "Kochi", "lat": 9.9312, "lon": 76.2673, "name": "\u0915\u094b\u091a\u094d\u091a\u093f", "slug": "kochi", "state": "KL"}, {"alt": 0, "english": "Kozhikode", "lat": 11.2588, "lon": 75.7804, "name": "\u0915\u094b\u091d\u093f\u0915\u094b\u0921", "slug": "kozhikode", "state": "KL"}, {"alt": 0, "english": "Indore", "lat": 22.7196, "lon": 75.8577, "name": "\u0907\u0902\u0926\u094c\u0930", "slug": "indore", "state": "MP"}, {"alt": 0, "english": "Jabalpur", "lat": 23.1815, "lon": 79.9864, "name": "\u091c\u092c\u0932\u092a\u0941\u0930", "slug": "jabalpur", "state": "MP"}, {"alt": 0, "english": "Pune", "lat": 18.5204, "lon": 73.8567, "name": "\u092a\u0941\u0923\u0947", "slug": "pune", "state": "MH"}, {"alt": 0, "english": "Nagpur", "lat": 21.1458, "lon": 79.0882, "name": "\u0928\u093e\u0917\u092a\u0941\u0930", "slug": "nagpur", "state": "MH"}, {"alt": 0, "english": "Nashik", "lat": 19.9975, "lon": 73.7898, "name": "\u0928\u093e\u0938\u093f\u0915", "slug": "nashik", "state": "MH"}, {"alt": 0, "english": "Imphal", "lat": 24.817, "lon": 93.9368, "name": "\u0907\u092e\u094d\u092b\u093e\u0932", "slug": "imphal", "state": "MN"}, {"alt": 0, "english": "Shillong", "lat": 25.5788, "lon": 91.8933, "name": "\u0936\u093f\u0932\u093e\u0902\u0917", "slug": "shillong", "state": "ML"}, {"alt": 0, "english": "Aizawl", "lat": 23.7271, "lon": 92.7176, "name": "\u0906\u0907\u091c\u094b\u0932", "slug": "aizawl", "state": "MZ"}, {"alt": 0, "english": "Kohima", "lat": 25.6747, "lon": 94.11, "name": "\u0915\u094b\u0939\u093f\u092e\u093e", "slug": "kohima", "state": "NL"}, {"alt": 0, "english": "Dimapur", "lat": 25.9091, "lon": 93.7266, "name": "\u0926\u0940\u092e\u093e\u092a\u0941\u0930", "slug": "dimapur", "state": "NL"}, {"alt": 0, "english": "Bhubaneswar", "lat": 20.2961, "lon": 85.8245, "name": "\u092d\u0941\u0935\u0928\u0947\u0936\u094d\u0935\u0930", "slug": "bhubaneswar", "state": "OD"}, {"alt": 0, "english": "Cuttack", "lat": 20.4625, "lon": 85.883, "name": "\u0915\u091f\u0915", "slug": "cuttack", "state": "OD"}, {"alt": 0, "english": "Chandigarh", "lat": 30.7333, "lon": 76.7794, "name": "\u091a\u0902\u0921\u0940\u0917\u0922\u093c", "slug": "chandigarh", "state": "CH"}, {"alt": 0, "english": "Amritsar", "lat": 31.634, "lon": 74.8723, "name": "\u0905\u092e\u0943\u0924\u0938\u0930", "slug": "amritsar", "state": "PB"}, {"alt": 0, "english": "Ludhiana", "lat": 30.901, "lon": 75.8573, "name": "\u0932\u0941\u0927\u093f\u092f\u093e\u0928\u093e", "slug": "ludhiana", "state": "PB"}, {"alt": 0, "english": "Jodhpur", "lat": 26.2389, "lon": 73.0243, "name": "\u091c\u094b\u0927\u092a\u0941\u0930", "slug": "jodhpur", "state": "RJ"}, {"alt": 0, "english": "Udaipur", "lat": 24.5854, "lon": 73.7125, "name": "\u0909\u0926\u092f\u092a\u0941\u0930", "slug": "udaipur", "state": "RJ"}, {"alt": 0, "english": "Gangtok", "lat": 27.3314, "lon": 88.6138, "name": "\u0917\u0902\u0917\u091f\u094b\u0915", "slug": "gangtok", "state": "SK"}, {"alt": 0, "english": "Chennai", "lat": 13.0827, "lon": 80.2707, "name": "\u091a\u0947\u0928\u094d\u0928\u0908", "slug": "chennai", "state": "TN"}, {"alt": 0, "english": "Coimbatore", "lat": 11.0168, "lon": 76.9558, "name": "\u0915\u094b\u092f\u0902\u092c\u091f\u0942\u0930", "slug": "coimbatore", "state": "TN"}, {"alt": 0, "english": "Madurai", "lat": 9.9252, "lon": 78.1198, "name": "\u092e\u0926\u0941\u0930\u0948", "slug": "madurai", "state": "TN"}, {"alt": 0, "english": "Hyderabad", "lat": 17.385, "lon": 78.4867, "name": "\u0939\u0948\u0926\u0930\u093e\u092c\u093e\u0926", "slug": "hyderabad", "state": "TS"}, {"alt": 0, "english": "Warangal", "lat": 17.9689, "lon": 79.5941, "name": "\u0935\u093e\u0930\u0902\u0917\u0932", "slug": "warangal", "state": "TS"}, {"alt": 0, "english": "Agartala", "lat": 23.8315, "lon": 91.2868, "name": "\u0905\u0917\u0930\u0924\u0932\u093e", "slug": "agartala", "state": "TR"}, {"alt": 0, "english": "Agra", "lat": 27.1767, "lon": 78.0081, "name": "\u0906\u0917\u0930\u093e", "slug": "agra", "state": "UP"}, {"alt": 0, "english": "Ayodhya", "lat": 26.799, "lon": 82.204, "name": "\u0905\u092f\u094b\u0927\u094d\u092f\u093e", "slug": "ayodhya", "state": "UP"}, {"alt": 0, "english": "Meerut", "lat": 28.9845, "lon": 77.7064, "name": "\u092e\u0947\u0930\u0920", "slug": "meerut", "state": "UP"}, {"alt": 0, "english": "Ghaziabad", "lat": 28.6692, "lon": 77.4538, "name": "\u0917\u093e\u091c\u093f\u092f\u093e\u092c\u093e\u0926", "slug": "ghaziabad", "state": "UP"}, {"alt": 0, "english": "Gorakhpur", "lat": 26.7606, "lon": 83.3732, "name": "\u0917\u094b\u0930\u0916\u092a\u0941\u0930", "slug": "gorakhpur", "state": "UP"}, {"alt": 0, "english": "Dehradun", "lat": 30.3165, "lon": 78.0322, "name": "\u0926\u0947\u0939\u0930\u093e\u0926\u0942\u0928", "slug": "dehradun", "state": "UK"}, {"alt": 0, "english": "Haridwar", "lat": 29.9457, "lon": 78.1642, "name": "\u0939\u0930\u093f\u0926\u094d\u0935\u093e\u0930", "slug": "haridwar", "state": "UK"}, {"alt": 0, "english": "Nainital", "lat": 29.3803, "lon": 79.4636, "name": "\u0928\u0948\u0928\u0940\u0924\u093e\u0932", "slug": "nainital", "state": "UK"}, {"alt": 0, "english": "Siliguri", "lat": 26.7271, "lon": 88.3953, "name": "\u0938\u093f\u0932\u0940\u0917\u0941\u0921\u093c\u0940", "slug": "siliguri", "state": "WB"}, {"alt": 0, "english": "Durgapur", "lat": 23.5204, "lon": 87.3119, "name": "\u0926\u0941\u0930\u094d\u0917\u093e\u092a\u0941\u0930", "slug": "durgapur", "state": "WB"}, {"alt": 0, "english": "Sri Vijaya Puram", "lat": 11.6234, "lon": 92.7265, "name": "\u0936\u094d\u0930\u0940 \u0935\u093f\u091c\u092f\u092a\u0941\u0930\u092e (\u092a\u094b\u0930\u094d\u091f \u092c\u094d\u0932\u0947\u092f\u0930)", "slug": "sri-vijaya-puram", "state": "AN"}, {"alt": 0, "english": "Daman", "lat": 20.3974, "lon": 72.8328, "name": "\u0926\u092e\u0928", "slug": "daman", "state": "DN"}, {"alt": 0, "english": "Silvassa", "lat": 20.2739, "lon": 72.9967, "name": "\u0938\u093f\u0932\u0935\u093e\u0938\u093e", "slug": "silvassa", "state": "DN"}, {"alt": 0, "english": "Diu", "lat": 20.7144, "lon": 70.9822, "name": "\u0926\u0940\u0935", "slug": "diu", "state": "DN"}, {"alt": 0, "english": "Srinagar", "lat": 34.0837, "lon": 74.7973, "name": "\u0936\u094d\u0930\u0940\u0928\u0917\u0930", "slug": "srinagar", "state": "JK"}, {"alt": 0, "english": "Jammu", "lat": 32.7266, "lon": 74.857, "name": "\u091c\u092e\u094d\u092e\u0942", "slug": "jammu", "state": "JK"}, {"alt": 0, "english": "Leh", "lat": 34.1526, "lon": 77.5771, "name": "\u0932\u0947\u0939", "slug": "leh", "state": "LA"}, {"alt": 0, "english": "Kargil", "lat": 34.5539, "lon": 76.1349, "name": "\u0915\u093e\u0930\u0917\u093f\u0932", "slug": "kargil", "state": "LA"}, {"alt": 0, "english": "Kavaratti", "lat": 10.5667, "lon": 72.6369, "name": "\u0915\u0935\u0930\u0924\u094d\u0924\u0940", "slug": "kavaratti", "state": "LD"}, {"alt": 0, "english": "Puducherry", "lat": 11.9416, "lon": 79.8083, "name": "\u092a\u0941\u0921\u0941\u091a\u0947\u0930\u0940", "slug": "puducherry", "state": "PY"}, {"alt": 0, "english": "Karaikal", "lat": 10.9254, "lon": 79.838, "name": "\u0915\u0930\u093e\u0908\u0915\u0932", "slug": "karaikal", "state": "PY"}]</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.87.3/dist/umd/supabase.min.js" defer></script>
+<script src="/assets/janam-kundli.js?v=1" defer></script>
+</main>
+  <footer class="footer td-footer"><div class="shell">
+    <div class="td-footer-grid">
+      <div class="td-footer-brand"><a class="brand td-brand" href="/"><img src="/assets/brand-mark.svg" alt="" width="44" height="44"><span><b>तिथि दर्शन</b><small>TRADITION · TIME · TRUST</small></span></a>
+        <p>भारतीय पंचांग और सांस्कृतिक ज्ञान, स्पष्ट गणना-पद्धति और स्थानीय संदर्भ के साथ।</p>
+        <span class="td-footer-stamp"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#shield"></use></svg> पारदर्शी गणना · आपका विश्वास</span>
+      </div>
+      <div><h2>पंचांग</h2><a href="/">आज की तिथि</a><a href="/calendar/">मासिक कैलेंडर</a><a href="/ekadashi/">एकादशी</a><a href="/shehar/">शहर</a></div>
+      <div><h2>अनुभव</h2><a href="/devi-devta/">देव दर्शन</a><a href="/kundli-milan/">कुंडली मिलान</a><a href="/rashifal/">राशिफल</a><a href="/lekh/">लेख पढ़ें</a></div>
+      <div><h2>हमारे बारे में</h2><a href="/jankari/hamare-bare-mein/">परिचय</a><a href="/vidhi/">गणना पद्धति</a><a href="/jankari/gopniyata-neeti/">गोपनीयता</a><a href="/jankari/seva-ki-sharten/">उपयोग की शर्तें</a><a href="/jankari/sampark/">संपर्क</a></div>
+    </div>
+    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-02T13:00:29+00:00">2026-12-02T13:00:29+00:00</time> UTC</span></div>
+  </div></footer>
+  <dialog id="td-search-dialog" class="td-search-dialog" aria-labelledby="td-search-heading">
+    <div class="td-command-head"><div><span class="kicker">तिथि दर्शन • Quick Search</span><h2 id="td-search-heading">क्या जानना चाहते हैं?</h2></div>
+      <button type="button" id="td-search-close" class="td-command-close" aria-label="खोज बंद करें"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#close"></use></svg></button>
+    </div>
+    <form action="/khoj/" method="get" role="search" id="td-command-form">
+      <label class="td-search-field" for="td-command-input"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#search"></use></svg>
+        <input id="td-command-input" type="search" name="q" maxlength="120" placeholder="तिथि, शहर, एकादशी या लेख खोजें" autocomplete="off">
+        <span class="td-keycap">↵</span>
+      </label>
+    </form>
+    <div class="td-command-results" id="td-command-results" aria-live="polite">
+      <p class="td-command-hint">उदाहरण: आज की तिथि, हरदोई, एकादशी</p>
+    </div>
+    <div class="td-command-footer"><span>↑ ↓ परिणाम चुनें · Esc बंद करें</span><a href="/khoj/">संपूर्ण खोज पेज ↗</a></div>
+  </dialog>
+  <div id="td-toast" class="td-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
