@@ -1,0 +1,41 @@
+name: Kundli Calculation API Smoke Test
+on:
+  push:
+    paths:
+      - '.github/workflows/kundli-api-smoke.yml'
+      - 'supabase/functions/kundli-calculate/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify real server astrology response (no personal data)
+        run: |
+          python - <<'PY'
+          import json,urllib.request,urllib.error
+          url='https://ipqejplvpmznhhtcmozz.supabase.co/functions/v1/kundli-calculate'
+          key='sb_publishable_y1vGfmJdnj9V9vc7KSWvqw_agNwvhW-'
+          headers={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json',
+                   'Origin':'https://hindu-tithi-darshan.pages.dev'}
+          a={'date':'2000-01-15','time':'12:30','city':'Delhi','lat':28.6139,'lon':77.209}
+          b={'date':'2001-07-21','time':'15:40','city':'Lucknow','lat':26.8467,'lon':80.9462}
+          req=urllib.request.Request(url,data=json.dumps({'people':[a,b]}).encode(),headers=headers,method='POST')
+          try:
+              with urllib.request.urlopen(req,timeout=40) as res:
+                  data=json.load(res)
+              print('API HTTP 200')
+              print('Version:',data.get('version'))
+              print('Moon Nakshatras:',[c.get('moon',{}).get('nakshatra') for c in data.get('charts',[])])
+              print('Lagnas:',[c.get('lagna',{}).get('rashi') for c in data.get('charts',[])])
+              print('Score:',data.get('matching',{}).get('total'))
+              assert len(data['charts'])==2
+              assert all(len(c['planets'])==9 for c in data['charts'])
+              assert all(0<=c['moon']['nakshatraIndex']<=26 for c in data['charts'])
+              assert 0<=data['matching']['total']<=36
+          except urllib.error.HTTPError as e:
+              print('API HTTP',e.code,'Response:',e.read().decode()[:1000])
+              raise
+          PY
