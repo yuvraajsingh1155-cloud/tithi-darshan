@@ -34,6 +34,11 @@ STATES=json.loads((ROOT/'data/states.json').read_text(encoding='utf-8'))
 if len(STATES)!=36 or len({s['code'] for s in STATES})!=36 or any(c.get('state') not in {s['code'] for s in STATES} for c in CITIES):
     raise ValueError('Invalid state/UT or city geography registry')
 FESTIVALS=json.loads((ROOT/'data/festivals.json').read_text(encoding='utf-8'))
+WEEKDAY_GUIDE=json.loads((ROOT/'data/weekday_traditions.json').read_text(encoding='utf-8'))
+WEEKDAY_TRADITIONS=WEEKDAY_GUIDE['days']
+EXPECTED_VARAS={'सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार','रविवार'}
+if set(WEEKDAY_TRADITIONS)!=EXPECTED_VARAS:
+    raise ValueError('Weekday traditions must cover all seven days')
 DEITY_DETAILS=json.loads((ROOT/'data/deity_details.json').read_text(encoding='utf-8'))
 EDITORIAL=json.loads((ROOT/'data/articles.json').read_text(encoding='utf-8'))
 TOPICS=EDITORIAL['topics']
@@ -293,6 +298,7 @@ def main():
     for d in dates_between(start,end):
         for city in CITIES:
             p=panchang_for(d,city)
+            p['weekdayTip']=WEEKDAY_TRADITIONS[p['weekday']]
             p['day_choghadiya']=daytime_choghadiya(d,p['sunriseIso'],p['sunsetIso'])
             tomorrow_rise_iso=dt_from_jd(event_jd(d+timedelta(days=1),city,True)).astimezone(IST).isoformat()
             p['night_choghadiya']=nighttime_choghadiya(d,p['sunsetIso'],tomorrow_rise_iso)
@@ -346,6 +352,7 @@ def main():
             'iso':d.isoformat(),'label':p['dateHindi'],'weekday':p['weekday'],
             'paksha':p['paksha'],'tithi':p['tithi'],'context':p['tithiContext'],
             'weekdayPractice':p['weekdayPractice'],
+            'weekdayTip':WEEKDAY_TRADITIONS[p['weekday']],
             'festival':FESTIVALS.get(d.isoformat()),
             'available':start<=d<=end
         })
