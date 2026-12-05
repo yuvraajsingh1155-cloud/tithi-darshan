@@ -59,6 +59,7 @@
     </script>
     {% endif %}
     <p class="home-deity-summary"><strong>वार की परंपरा:</strong> {{ w.deity }} · वस्त्र रंग: {{ w.color }} · <a href="#aaj-ka-devta">आराधना और व्रत के सुझाव</a></p>
+    <button type="button" class="td-photo-open" data-td-photo-open>📷 आज का पंचांग फोटो शेयर करें</button>
   </div>
 </section>
 {{ panchang_summary() }}
@@ -100,7 +101,8 @@
     <p class="fine"><span class="verified">✓ गणना आधारित</span> लाहिड़ी अयनांश · शहर के सूर्योदय पर तिथि · समय IST</p>
     <div class="panchang-action-row" aria-label="पंचांग के विकल्प">
       <button type="button" data-copy-page>लिंक कॉपी करें</button>
-      <button type="button" data-share-page>पंचांग शेयर करें</button>
+      <button type="button" data-share-page>पंचांग लिंक शेयर करें</button>
+      <button type="button" data-td-photo-open>पंचांग फोटो शेयर करें</button>
       <button type="button" data-print-page>प्रिंट / PDF</button>
     </div>
   </div>
@@ -265,6 +267,79 @@
 <section class="shell heritage-section home-topics"><div class="section-heading"><div><span class="kicker">आस्था और जानकारी</span><h2>लोकप्रिय विषय</h2><p>विषय चुनकर उससे जुड़े प्रकाशित लेख पढ़ें।</p></div><a href="/lekh/" class="topic-more">सभी लेख ↗</a></div><div class="topic-grid topic-grid-home">{% for topic in topics %}<a class="topic-card" href="/vishay/{{ topic.slug }}/"><span class="topic-symbol">{{ topic.symbol }}</span><h3>{{ topic.name }}</h3><p>{{ topic.description }}</p><span class="subtle-arrow">विषय पढ़ें →</span></a>{% endfor %}</div></section>
 <section class="shell heritage-section home-articles"><div class="section-heading"><div><span class="kicker">नवीनतम प्रकाशित लेख</span><h2>पढ़िए और समझिए</h2><p>नया लेख प्रकाशित होते ही यहाँ जुड़ जाएगा।</p></div><a class="topic-more" href="/lekh/">सभी लेख ↗</a></div><div class="article-grid">{% for article in recent_articles %}<a class="article-card" href="/lekh/{{ article.slug }}/"><span class="article-category">{{ article.category_name }}</span><h3>{{ article.title }}</h3><p>{{ article.summary }}</p><span class="article-meta">पूरा लेख पढ़ें →</span></a>{% endfor %}</div><div class="home-cta"><a class="heritage-button" href="/kundli-milan/">✧ कुंडली मिलान समझें</a><a class="outline-button" href="/vishay/manglik-dosh/">☄ मांगलिक दोष क्या है?</a></div></section>
 {% endif %}
+<style>
+.td-photo-open{margin-top:.7rem;padding:.65rem 1rem;border:0;border-radius:.75rem;background:#8a321d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#td-photo-dialog{width:min(94vw,480px);max-height:90dvh;overflow:auto;padding:1rem;border:1px solid #bd7739;border-radius:1rem;background:var(--cream,#fff8e9);color:var(--ink,#32190d);box-sizing:border-box}
+#td-photo-dialog::backdrop{background:#0009}
+#td-photo-dialog img{display:block;width:auto;max-width:100%;max-height:49dvh;margin:.5rem auto;border-radius:.5rem;object-fit:contain}
+.td-photo-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+.td-photo-controls button,.td-photo-controls a{border:1px solid #a96332;border-radius:.5rem;padding:.5rem .7rem;background:transparent;color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+#td-photo-share{background:#176b42;color:white}
+</style>
+<dialog id="td-photo-dialog" aria-labelledby="td-photo-title">
+<h2 id="td-photo-title">आज का पंचांग • शेयर कार्ड</h2>
+<p>WhatsApp Status के लिए 9:16 फोटो। शेयर मेन्यू में WhatsApp चुनें।</p>
+<img id="td-photo-preview" alt="पंचांग शेयर कार्ड का पूर्वावलोकन" hidden>
+<div class="td-photo-controls">
+<button type="button" id="td-photo-share" disabled>WhatsApp / फोटो शेयर करें</button>
+<button type="button" id="td-photo-save" disabled>फोटो डाउनलोड करें</button>
+<button type="button" id="td-photo-copy">वेबसाइट लिंक कॉपी करें</button>
+<a id="td-photo-wa" target="_blank" rel="noopener">WhatsApp पर लिंक भेजें</a>
+<button type="button" id="td-photo-close">बंद करें</button>
+</div>
+<p id="td-photo-status" role="status" aria-live="polite"></p>
+<p>यदि WhatsApp फोटो के साथ लिंक नहीं लेता है, लिंक कॉपी करके कैप्शन या अलग टेक्स्ट स्टेटस में लगाएँ।</p>
+</dialog>
+<div id="td-photo-data" hidden
+ data-date="{{ p.date }}" data-day="{{ p.dateHindi }} · {{ p.weekday }}" data-city="{{ p.city }}"
+ data-tithi="{{ p.paksha }} {{ p.tithi }}" data-end="{{ p.tithiEnd }}" data-nakshatra="{{ p.nakshatra }}" data-yoga="{{ p.yoga }}" data-karana="{{ p.karana }}"
+ data-sunrise="{{ p.sunrise }}" data-sunset="{{ p.sunset }}" data-rahu="{{ p.rahu.start }} – {{ p.rahu.end }}"
+ data-festival="{% if festival %}{{ festival.title }}{% else %}विशेष सत्यापित पर्व दर्ज नहीं{% endif %}"
+ data-fast="{{ w.fast }}" data-deity="{{ w.deity }}" data-puja="{{ w.puja }}" data-color="{{ w.color }}"></div>
+<script>
+(() => {
+'use strict';
+const d=document.getElementById('td-photo-data').dataset, dialog=document.getElementById('td-photo-dialog'), preview=document.getElementById('td-photo-preview'), status=document.getElementById('td-photo-status'), share=document.getElementById('td-photo-share'), save=document.getElementById('td-photo-save'), url='https://hindu-tithi-darshan.pages.dev/';
+const caption='तिथि दर्शन | '+d.day+' | '+d.city+'\n'+d.tithi+'\n'+url;
+document.getElementById('td-photo-wa').href='https://wa.me/?text='+encodeURIComponent(caption);
+let file=null, objectUrl=null;
+function makeCard(){
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+ const W=1080, H=1920;
+ const gradient=ctx.createLinearGradient(0,0,W,H);gradient.addColorStop(0,'#fff5df');gradient.addColorStop(1,'#f4d9a5');ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#ba792d';ctx.lineWidth=5;ctx.strokeRect(26,26,W-52,H-52);ctx.lineWidth=2;ctx.strokeRect(40,40,W-80,H-80);
+ const font=(size,bold=false)=>{ctx.font=(bold?'700 ':'500 ')+size+'px Hind, "Noto Sans Devanagari", sans-serif';};
+ function line(value,x,y,size,color='#55240f',bold=false,align='left',max=900){font(size,bold);ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(value,x,y,max);}
+ function wrapped(value,x,y,max,size,leading,maxLines){font(size);ctx.fillStyle='#55240f';ctx.textAlign='left';const words=value.split(/\s+/);let out=[],buf='';for(const word of words){const test=buf?buf+' '+word:word;if(buf&&ctx.measureText(test).width>max){out.push(buf);buf=word;}else buf=test;}if(buf)out.push(buf);let shown=out.slice(0,maxLines);if(out.length>maxLines)shown[shown.length-1]+='…';shown.forEach((s,i)=>ctx.fillText(s,x,y+i*leading,max));}
+ function panel(y,h,title){ctx.fillStyle='#fffaf0';ctx.fillRect(65,y,950,h);ctx.fillStyle='#a74a25';ctx.fillRect(65,y,10,h);line(title,96,y+58,43,'#8a321d',true);}
+ line('ॐ',540,142,90,'#a74a25',true,'center');line('तिथि दर्शन',540,235,76,'#7e281b',true,'center');line('आज का हिंदू पंचांग',540,303,48,'#8a321d',true,'center');line(d.day+' · '+d.city,540,371,40,'#55240f',false,'center');
+ panel(414,480,'सूर्योदय पर पंचांग');line(d.tithi,96,552,65,'#7e281b',true);line('तिथि समाप्ति: '+d.end,96,616,39);
+ line('नक्षत्र: '+d.nakshatra,96,685,40);line('योग: '+d.yoga,96,750,40);line('करण: '+d.karana,96,815,40);line('सूर्योदय: '+d.sunrise+'   सूर्यास्त: '+d.sunset,96,869,33);
+ panel(922,252,'आज का व्रत / पर्व');wrapped(d.festival,96,1033,875,42,49,2);wrapped('वार का वैकल्पिक व्रत: '+d.fast,96,1134,875,36,42,1);
+ panel(1202,405,'आज क्या करें?');wrapped('आराध्य: '+d.deity,96,1316,875,42,49,2);wrapped(d.puja,96,1415,875,37,47,3);wrapped('पारंपरिक वस्त्र रंग: '+d.color,96,1570,875,36,43,1);
+ line('राहुकाल: '+d.rahu,540,1670,37,'#55240f',true,'center');line('स्थानीय समय IST • परंपरागत सुझाव',540,1732,32,'#55240f',false,'center');
+ ctx.fillStyle='#8a321d';ctx.fillRect(65,1771,950,106);line('पूरा पंचांग पढ़ें',540,1813,33,'#fff6e5',true,'center');line('hindu-tithi-darshan.pages.dev',540,1855,32,'#fff6e5',true,'center');
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image unavailable')),'image/png'));
+}
+async function open(){
+ if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
+ if(file)return;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
+ try{
+ if(document.fonts)await Promise.all([document.fonts.load('500 42px Hind','तिथि दर्शन'),document.fonts.load('700 76px Hind','तिथि दर्शन')]).catch(()=>{});
+ const blob=await makeCard();file=new File([blob],'tithi-darshan-'+d.date+'.png',{type:'image/png'});
+ if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(blob);preview.src=objectUrl;preview.hidden=false;save.disabled=false;share.disabled=false;status.textContent='फोटो तैयार है।';
+ }catch(e){status.textContent='फोटो नहीं बन सकी। नीचे से वेबसाइट लिंक शेयर करें।';}
+}
+document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
+document.getElementById('td-photo-close').addEventListener('click',()=>{if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
+function download(){if(!file)return;const a=document.createElement('a');a.href=objectUrl;a.download=file.name;document.body.appendChild(a);a.click();a.remove();status.textContent='फोटो सेव करें और WhatsApp में My status से चुनें।';}
+save.addEventListener('click',download);
+share.addEventListener('click',async()=>{if(!file)return;try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:caption});status.textContent='शेयर मेन्यू पूरा हुआ।';}else{download();}}catch(e){if(e.name!=='AbortError')status.textContent='फोटो डाउनलोड करके WhatsApp Status में लगाएँ।';}});
+document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);status.textContent='वेबसाइट लिंक कॉपी हो गया।';}catch(e){status.textContent=url;}});
+})();
+</script>
+
 <script id="tithi-civil-segments" type="application/json">{{p.tithiTimelineJson|safe}}</script>
 <script src="/assets/freshness.js?v=2" defer></script>
 {% endblock %}
