@@ -28,6 +28,7 @@
   <meta property="og:type" content="website"><meta property="og:site_name" content="तिथि दर्शन">
   <meta property="og:locale" content="hi_IN">
   <meta property="og:image" content="https://hindu-tithi-darshan.pages.dev/icons/tithi-512.png">
+  
   <meta property="og:image:alt" content="तिथि दर्शन का मौलिक सूर्यमंडल प्रतीक">
   <meta name="twitter:image" content="https://hindu-tithi-darshan.pages.dev/icons/tithi-512.png">
   <meta property="og:title" content="9 दिसंबर 2026 चेन्नई पंचांग | तिथि दर्शन"><meta property="og:description" content="9 दिसंबर 2026 चेन्नई पंचांग: कृष्ण पक्ष अमावस्या तिथि 06:21 (सुबह) तक; ज्येष्ठा नक्षत्र, राहुकाल 12:01 (दोपहर) से 01:26 (दोपहर)।">
@@ -139,6 +140,7 @@
     <div class="panchang-action-row" aria-label="पंचांग के विकल्प">
       <button type="button" data-copy-page>लिंक कॉपी करें</button>
       <button type="button" data-share-page>पंचांग लिंक शेयर करें</button>
+      <button type="button" data-td-link-preview>फोटो वाला क्लिक करने योग्य लिंक शेयर करें</button>
       <button type="button" data-td-photo-open>पंचांग फोटो शेयर करें</button>
       <button type="button" data-print-page>प्रिंट / PDF</button>
     </div>
@@ -440,6 +442,14 @@ async function open(){
  }catch(e){status.textContent='फोटो नहीं बन सकी। नीचे से वेबसाइट लिंक शेयर करें।';}
 }
 document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
+const datedUrl=url+'panchang/'+encodeURIComponent(document.body.dataset.city||'delhi')+'/'+encodeURIComponent(d.date)+'/';
+document.querySelectorAll('[data-td-link-preview]').forEach(button=>button.addEventListener('click',async()=>{
+  try {
+    if(navigator.share){await navigator.share({url:datedUrl});return;}
+  }catch(e){if(e.name==='AbortError')return;}
+  window.location.href='https://wa.me/?text='+encodeURIComponent(datedUrl);
+}));
+
 document.getElementById('td-photo-close').addEventListener('click',()=>{if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
 function download(){if(!file)return;const a=document.createElement('a');a.href=objectUrl;a.download=file.name;document.body.appendChild(a);a.click();a.remove();status.textContent='फोटो सेव करें और WhatsApp में My status से चुनें।';}
 save.addEventListener('click',download);
@@ -461,7 +471,7 @@ document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{
       <div><h2>अनुभव</h2><a href="/devi-devta/">देव दर्शन</a><a href="/kundli-milan/">कुंडली मिलान</a><a href="/rashifal/">राशिफल</a><a href="/lekh/">लेख पढ़ें</a></div>
       <div><h2>हमारे बारे में</h2><a href="/jankari/hamare-bare-mein/">परिचय</a><a href="/vidhi/">गणना पद्धति</a><a href="/jankari/gopniyata-neeti/">गोपनीयता</a><a href="/jankari/seva-ki-sharten/">उपयोग की शर्तें</a><a href="/jankari/sampark/">संपर्क</a></div>
     </div>
-    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-05T19:05:24+00:00">2026-12-05T19:05:24+00:00</time> UTC</span></div>
+    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-05T19:20:05+00:00">2026-12-05T19:20:05+00:00</time> UTC</span></div>
   </div></footer>
   <dialog id="td-search-dialog" class="td-search-dialog" aria-labelledby="td-search-heading">
     <div class="td-command-head"><div><span class="kicker">तिथि दर्शन • Quick Search</span><h2 id="td-search-heading">क्या जानना चाहते हैं?</h2></div>
