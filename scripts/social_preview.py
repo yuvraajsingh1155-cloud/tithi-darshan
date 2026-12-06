@@ -5,8 +5,6 @@ from io import BytesIO
 
 def make_social_preview(p, festival, dist, city_slug='delhi'):
     target = Path(dist) / 'social' / city_slug / (p['date'] + '.png')
-    if target.exists():
-        return True
     try:
         from PIL import Image, ImageDraw, ImageFont, features
         if not features.check_feature('raqm'):
@@ -34,11 +32,13 @@ def make_social_preview(p, festival, dist, city_slug='delhi'):
         line('आज का हिंदू पंचांग',122,40,'#fff5dc')
         line(p['dateHindi']+' • '+p['weekday']+' • '+p['city'],223,34)
         line(p['paksha']+' '+p['tithi'],278,56)
-        line('नक्षत्र: '+p['nakshatra']+'  |  योग: '+p['yoga'],365,33)
+        line('नक्षत्र: '+p['nakshatra']+'  |  योग: '+p['yoga'],350,32)
+        line('सूर्योदय: '+p['sunrise']+'  |  सूर्यास्त: '+p['sunset'],390,29)
         draw.rounded_rectangle((40,426,760,616),radius=18,fill='#fffaf0')
         line('आज का व्रत / पर्व',441,34)
         line(festival['title'] if festival else p['weekdayTip']['fast'],493,38)
-        line('आज की आराधना: '+p['weekdayTip']['deity'],553,34)
+        line('आराधना: '+p['weekdayTip']['deity']+'  |  वस्त्र: '+p['weekdayTip']['color'],545,30)
+        line('अभिजीत: '+p['abhijit']['start']+' – '+p['abhijit']['end'],583,26)
         line('पूरा पंचांग देखने के लिए लिंक खोलें',643,37)
         line('hindu-tithi-darshan.pages.dev',712,31)
         target.parent.mkdir(parents=True,exist_ok=True)
