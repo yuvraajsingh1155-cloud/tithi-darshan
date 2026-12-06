@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/assets/visual-v3.css?v=1">
   <link rel="stylesheet" href="/assets/state-city.css?v=1">
   <link rel="stylesheet" href="/assets/theme-consistency.css?v=20261206-3">
-  <link rel="stylesheet" href="/assets/home-location.css?v=2">
+  <link rel="stylesheet" href="/assets/home-location.css?v=3">
   <link rel="stylesheet" href="/assets/mobile-responsive.css?v=20261130">
   <link rel="stylesheet" href="/assets/weekday-guide.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,26 +122,39 @@
 
 
 
+
 <section class="shell home-daily-priority" aria-labelledby="home-daily-heading">
   <div class="home-daily-card" id="td-city-card">
     <div class="home-card-brand">
-      <span>दैनिक हिंदू पंचांग</span>
+      <span>तिथि दर्शन · दैनिक पंचांग</span>
       <a href="#home-location-details" data-change-location>📍 नैनीताल · शहर बदलें</a>
     </div>
     <p class="kicker">6 दिसंबर 2026 · रविवार</p>
     <h1 id="home-daily-heading">आज की तिथि · कृष्ण पक्ष त्रयोदशी</h1>
-    <p><strong>आज का व्रत / पर्व · रवि प्रदोष व्रत</strong> रविवार के प्रदोष काल में भगवान शिव की पूजा की परंपरा है; दिन-निर्णय प्रदोषकाल की तिथि पर निर्भर करता है। <a href="#vishesh">व्रत और स्रोत देखें ↓</a></p>
+    <p class="home-festival"><span>आज का व्रत</span><strong>रवि प्रदोष व्रत</strong></p>
     
-    
-    <p><strong>वार का वैकल्पिक व्रत:</strong> रविवार का सूर्य-व्रत (इच्छानुसार)</p><p><strong>पूजा सुझाव:</strong> प्रातः सूर्य का स्मरण, कृतज्ञता और जल-अर्पण की परंपरा है।</p><p class="home-deity-summary"><strong>वार की परंपरा:</strong> भगवान सूर्यदेव · <span style="display:inline-block;width:1em;height:1em;border-radius:50%;border:1px solid #987;background:#EA7A31"></span> वस्त्र रंग: नारंगी या लाल · <a href="#aaj-ka-devta">आराधना और व्रत के सुझाव</a></p>
-    <div class="home-card-times"><div>नक्षत्र<strong>स्वाती</strong></div><div>तिथि समाप्ति<strong>7 दिसंबर 02:22 (सुबह)</strong></div><div>सूर्योदय<strong>06:52 (सुबह)</strong></div><div>सूर्यास्त<strong>05:13 (शाम)</strong></div><div>अभिजीत मुहूर्त<strong>11:42 (सुबह) – 12:23 (दोपहर)</strong></div><div>राहुकाल<strong>03:55 (दोपहर) – 05:13 (शाम)</strong></div></div>
+    <dl class="home-card-times">
+      <div><dt>तिथि समाप्ति</dt><dd><time datetime="2026-12-07T02:22:35.573282+05:30">7 दिसंबर 02:22 (सुबह)</time></dd></div>
+      <div><dt>सूर्योदय</dt><dd>06:52 (सुबह)</dd></div>
+      <div><dt>राहुकाल</dt><dd>03:55 (दोपहर) – 05:13 (शाम)</dd></div>
+    </dl>
     <div class="home-card-actions">
-      <button type="button" class="td-photo-open" data-td-photo-open>पंचांग फोटो शेयर करें</button>
-      <a class="home-whatsapp" href="https://wa.me/?text=https%3A//hindu-tithi-darshan.pages.dev/shehar/nainital/" data-td-link-preview target="_blank" rel="noopener">WhatsApp पर पंचांग लिंक भेजें</a>
+      <button type="button" class="td-photo-open" data-td-photo-open>WhatsApp Status कार्ड</button>
+      <a class="home-whatsapp" href="https://wa.me/?text=https%3A//hindu-tithi-darshan.pages.dev/shehar/nainital/" data-td-link-preview target="_blank" rel="noopener">WhatsApp लिंक</a>
+      <button class="home-copy" type="button" data-copy-page>लिंक कॉपी करें</button>
     </div>
+    
+    <div class="freshness-banner" id="freshness-banner" role="alert" hidden><strong>पुराना पंचांग दिख रहा है।</strong><span id="freshness-reason">नई तारीख का डेटा जाँचा जा रहा है।</span></div>
+    <div class="current-tithi-card" id="current-tithi-card" role="status" aria-live="polite">
+      <span class="kicker">वर्तमान तिथि • अभी</span>
+      <strong id="current-tithi-name">खगोलीय समय मिलाया जा रहा है…</strong>
+      <span id="current-tithi-detail"></span>
+      <small id="current-tithi-next"></small>
+    </div>
+
   </div>
 </section>
-<section class="shell content-section" aria-label="अपना स्थान चुनें"><details id="home-location-details"><summary>📍 नैनीताल · अपना स्थान बदलें</summary>    <form id="homeLocationForm" class="searchbox home-location-form" autocomplete="off" aria-label="राज्य और शहर चुनकर आज का पंचांग देखें">
+<section class="shell home-location-section" aria-label="अपना स्थान चुनें"><details id="home-location-details"><summary>राज्य और शहर चुनें</summary>    <form id="homeLocationForm" class="searchbox home-location-form" autocomplete="off" aria-label="राज्य और शहर चुनकर आज का पंचांग देखें">
       <div class="form-field">
         <label for="homeStateSelect">अपना राज्य / केंद्रशासित प्रदेश</label>
         <select id="homeStateSelect" name="state" required aria-label="राज्य या केंद्रशासित प्रदेश चुनें">
@@ -160,6 +173,8 @@
     <script type="application/json" id="homeDetailedCities">[{"alt": 216, "english": "Delhi", "lat": 28.6139, "lon": 77.209, "name": "\u0926\u093f\u0932\u094d\u0932\u0940", "slug": "delhi", "state": "DL"}, {"alt": 123, "english": "Lucknow", "lat": 26.8467, "lon": 80.9462, "name": "\u0932\u0916\u0928\u090a", "slug": "lucknow", "state": "UP"}, {"alt": 80, "english": "Varanasi", "lat": 25.3176, "lon": 82.9739, "name": "\u0935\u093e\u0930\u093e\u0923\u0938\u0940", "slug": "varanasi", "state": "UP"}, {"alt": 14, "english": "Mumbai", "lat": 19.076, "lon": 72.8777, "name": "\u092e\u0941\u0902\u092c\u0908", "slug": "mumbai", "state": "MH"}, {"alt": 9, "english": "Kolkata", "lat": 22.5726, "lon": 88.3639, "name": "\u0915\u094b\u0932\u0915\u093e\u0924\u093e", "slug": "kolkata", "state": "WB"}, {"alt": 431, "english": "Jaipur", "lat": 26.9124, "lon": 75.7873, "name": "\u091c\u092f\u092a\u0941\u0930", "slug": "jaipur", "state": "RJ"}, {"alt": 920, "english": "Bengaluru", "lat": 12.9716, "lon": 77.5946, "name": "\u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941", "slug": "bengaluru", "state": "KA"}, {"alt": 53, "english": "Patna", "lat": 25.5941, "lon": 85.1376, "name": "\u092a\u091f\u0928\u093e", "slug": "patna", "state": "BR"}, {"alt": 134, "english": "Hardoi", "lat": 27.3947, "lon": 80.1317, "name": "\u0939\u0930\u0926\u094b\u0908", "slug": "hardoi", "state": "UP"}, {"alt": 98, "english": "Prayagraj", "lat": 25.4358, "lon": 81.8463, "name": "\u092a\u094d\u0930\u092f\u093e\u0917\u0930\u093e\u091c", "slug": "prayagraj", "state": "UP"}, {"alt": 126, "english": "Kanpur", "lat": 26.4499, "lon": 80.3319, "name": "\u0915\u093e\u0928\u092a\u0941\u0930", "slug": "kanpur", "state": "UP"}, {"alt": 527, "english": "Bhopal", "lat": 23.2599, "lon": 77.4126, "name": "\u092d\u094b\u092a\u093e\u0932", "slug": "bhopal", "state": "MP"}, {"alt": 0, "english": "Amaravati", "lat": 16.5131, "lon": 80.5165, "name": "\u0905\u092e\u0930\u093e\u0935\u0924\u0940", "slug": "amaravati", "state": "AP"}, {"alt": 0, "english": "Visakhapatnam", "lat": 17.6868, "lon": 83.2185, "name": "\u0935\u093f\u0936\u093e\u0916\u093e\u092a\u0924\u094d\u0924\u0928\u092e", "slug": "visakhapatnam", "state": "AP"}, {"alt": 0, "english": "Vijayawada", "lat": 16.5062, "lon": 80.648, "name": "\u0935\u093f\u091c\u092f\u0935\u093e\u0921\u093c\u093e", "slug": "vijayawada", "state": "AP"}, {"alt": 0, "english": "Itanagar", "lat": 27.0844, "lon": 93.6053, "name": "\u0908\u091f\u093e\u0928\u0917\u0930", "slug": "itanagar", "state": "AR"}, {"alt": 0, "english": "Naharlagun", "lat": 27.1047, "lon": 93.6951, "name": "\u0928\u093e\u0939\u0930\u0932\u093e\u0917\u0941\u0928", "slug": "naharlagun", "state": "AR"}, {"alt": 0, "english": "Guwahati", "lat": 26.1445, "lon": 91.7362, "name": "\u0917\u0941\u0935\u093e\u0939\u093e\u091f\u0940", "slug": "guwahati", "state": "AS"}, {"alt": 0, "english": "Dispur", "lat": 26.1433, "lon": 91.7898, "name": "\u0926\u093f\u0938\u092a\u0941\u0930", "slug": "dispur", "state": "AS"}, {"alt": 0, "english": "Silchar", "lat": 24.8273, "lon": 92.7979, "name": "\u0938\u093f\u0932\u091a\u0930", "slug": "silchar", "state": "AS"}, {"alt": 0, "english": "Gaya", "lat": 24.7955, "lon": 85.0002, "name": "\u0917\u092f\u093e", "slug": "gaya", "state": "BR"}, {"alt": 0, "english": "Muzaffarpur", "lat": 26.1209, "lon": 85.3647, "name": "\u092e\u0941\u091c\u092b\u094d\u092b\u0930\u092a\u0941\u0930", "slug": "muzaffarpur", "state": "BR"}, {"alt": 0, "english": "Raipur", "lat": 21.2514, "lon": 81.6296, "name": "\u0930\u093e\u092f\u092a\u0941\u0930", "slug": "raipur", "state": "CG"}, {"alt": 0, "english": "Bilaspur", "lat": 22.0797, "lon": 82.1409, "name": "\u092c\u093f\u0932\u093e\u0938\u092a\u0941\u0930", "slug": "bilaspur", "state": "CG"}, {"alt": 0, "english": "Panaji", "lat": 15.4909, "lon": 73.8278, "name": "\u092a\u0923\u091c\u0940", "slug": "panaji", "state": "GA"}, {"alt": 0, "english": "Margao", "lat": 15.2832, "lon": 73.9862, "name": "\u092e\u0921\u0917\u093e\u0902\u0935", "slug": "margao", "state": "GA"}, {"alt": 0, "english": "Gandhinagar", "lat": 23.2156, "lon": 72.6369, "name": "\u0917\u093e\u0902\u0927\u0940\u0928\u0917\u0930", "slug": "gandhinagar", "state": "GJ"}, {"alt": 0, "english": "Ahmedabad", "lat": 23.0225, "lon": 72.5714, "name": "\u0905\u0939\u092e\u0926\u093e\u092c\u093e\u0926", "slug": "ahmedabad", "state": "GJ"}, {"alt": 0, "english": "Surat", "lat": 21.1702, "lon": 72.8311, "name": "\u0938\u0942\u0930\u0924", "slug": "surat", "state": "GJ"}, {"alt": 0, "english": "Gurugram", "lat": 28.4595, "lon": 77.0266, "name": "\u0917\u0941\u0930\u0941\u0917\u094d\u0930\u093e\u092e", "slug": "gurugram", "state": "HR"}, {"alt": 0, "english": "Faridabad", "lat": 28.4089, "lon": 77.3178, "name": "\u092b\u0930\u0940\u0926\u093e\u092c\u093e\u0926", "slug": "faridabad", "state": "HR"}, {"alt": 0, "english": "Shimla", "lat": 31.1048, "lon": 77.1734, "name": "\u0936\u093f\u092e\u0932\u093e", "slug": "shimla", "state": "HP"}, {"alt": 0, "english": "Dharamshala", "lat": 32.219, "lon": 76.3234, "name": "\u0927\u0930\u094d\u092e\u0936\u093e\u0932\u093e", "slug": "dharamshala", "state": "HP"}, {"alt": 0, "english": "Ranchi", "lat": 23.3441, "lon": 85.3096, "name": "\u0930\u093e\u0902\u091a\u0940", "slug": "ranchi", "state": "JH"}, {"alt": 0, "english": "Jamshedpur", "lat": 22.8046, "lon": 86.2029, "name": "\u091c\u092e\u0936\u0947\u0926\u092a\u0941\u0930", "slug": "jamshedpur", "state": "JH"}, {"alt": 0, "english": "Mysuru", "lat": 12.2958, "lon": 76.6394, "name": "\u092e\u0948\u0938\u0942\u0930\u0941", "slug": "mysuru", "state": "KA"}, {"alt": 0, "english": "Mangaluru", "lat": 12.9141, "lon": 74.856, "name": "\u092e\u0902\u0917\u0932\u0941\u0930\u0941", "slug": "mangaluru", "state": "KA"}, {"alt": 0, "english": "Thiruvananthapuram", "lat": 8.5241, "lon": 76.9366, "name": "\u0924\u093f\u0930\u0941\u0935\u0928\u0902\u0924\u092a\u0941\u0930\u092e", "slug": "thiruvananthapuram", "state": "KL"}, {"alt": 0, "english": "Kochi", "lat": 9.9312, "lon": 76.2673, "name": "\u0915\u094b\u091a\u094d\u091a\u093f", "slug": "kochi", "state": "KL"}, {"alt": 0, "english": "Kozhikode", "lat": 11.2588, "lon": 75.7804, "name": "\u0915\u094b\u091d\u093f\u0915\u094b\u0921", "slug": "kozhikode", "state": "KL"}, {"alt": 0, "english": "Indore", "lat": 22.7196, "lon": 75.8577, "name": "\u0907\u0902\u0926\u094c\u0930", "slug": "indore", "state": "MP"}, {"alt": 0, "english": "Jabalpur", "lat": 23.1815, "lon": 79.9864, "name": "\u091c\u092c\u0932\u092a\u0941\u0930", "slug": "jabalpur", "state": "MP"}, {"alt": 0, "english": "Pune", "lat": 18.5204, "lon": 73.8567, "name": "\u092a\u0941\u0923\u0947", "slug": "pune", "state": "MH"}, {"alt": 0, "english": "Nagpur", "lat": 21.1458, "lon": 79.0882, "name": "\u0928\u093e\u0917\u092a\u0941\u0930", "slug": "nagpur", "state": "MH"}, {"alt": 0, "english": "Nashik", "lat": 19.9975, "lon": 73.7898, "name": "\u0928\u093e\u0938\u093f\u0915", "slug": "nashik", "state": "MH"}, {"alt": 0, "english": "Imphal", "lat": 24.817, "lon": 93.9368, "name": "\u0907\u092e\u094d\u092b\u093e\u0932", "slug": "imphal", "state": "MN"}, {"alt": 0, "english": "Shillong", "lat": 25.5788, "lon": 91.8933, "name": "\u0936\u093f\u0932\u093e\u0902\u0917", "slug": "shillong", "state": "ML"}, {"alt": 0, "english": "Aizawl", "lat": 23.7271, "lon": 92.7176, "name": "\u0906\u0907\u091c\u094b\u0932", "slug": "aizawl", "state": "MZ"}, {"alt": 0, "english": "Kohima", "lat": 25.6747, "lon": 94.11, "name": "\u0915\u094b\u0939\u093f\u092e\u093e", "slug": "kohima", "state": "NL"}, {"alt": 0, "english": "Dimapur", "lat": 25.9091, "lon": 93.7266, "name": "\u0926\u0940\u092e\u093e\u092a\u0941\u0930", "slug": "dimapur", "state": "NL"}, {"alt": 0, "english": "Bhubaneswar", "lat": 20.2961, "lon": 85.8245, "name": "\u092d\u0941\u0935\u0928\u0947\u0936\u094d\u0935\u0930", "slug": "bhubaneswar", "state": "OD"}, {"alt": 0, "english": "Cuttack", "lat": 20.4625, "lon": 85.883, "name": "\u0915\u091f\u0915", "slug": "cuttack", "state": "OD"}, {"alt": 0, "english": "Chandigarh", "lat": 30.7333, "lon": 76.7794, "name": "\u091a\u0902\u0921\u0940\u0917\u0922\u093c", "slug": "chandigarh", "state": "CH"}, {"alt": 0, "english": "Amritsar", "lat": 31.634, "lon": 74.8723, "name": "\u0905\u092e\u0943\u0924\u0938\u0930", "slug": "amritsar", "state": "PB"}, {"alt": 0, "english": "Ludhiana", "lat": 30.901, "lon": 75.8573, "name": "\u0932\u0941\u0927\u093f\u092f\u093e\u0928\u093e", "slug": "ludhiana", "state": "PB"}, {"alt": 0, "english": "Jodhpur", "lat": 26.2389, "lon": 73.0243, "name": "\u091c\u094b\u0927\u092a\u0941\u0930", "slug": "jodhpur", "state": "RJ"}, {"alt": 0, "english": "Udaipur", "lat": 24.5854, "lon": 73.7125, "name": "\u0909\u0926\u092f\u092a\u0941\u0930", "slug": "udaipur", "state": "RJ"}, {"alt": 0, "english": "Gangtok", "lat": 27.3314, "lon": 88.6138, "name": "\u0917\u0902\u0917\u091f\u094b\u0915", "slug": "gangtok", "state": "SK"}, {"alt": 0, "english": "Chennai", "lat": 13.0827, "lon": 80.2707, "name": "\u091a\u0947\u0928\u094d\u0928\u0908", "slug": "chennai", "state": "TN"}, {"alt": 0, "english": "Coimbatore", "lat": 11.0168, "lon": 76.9558, "name": "\u0915\u094b\u092f\u0902\u092c\u091f\u0942\u0930", "slug": "coimbatore", "state": "TN"}, {"alt": 0, "english": "Madurai", "lat": 9.9252, "lon": 78.1198, "name": "\u092e\u0926\u0941\u0930\u0948", "slug": "madurai", "state": "TN"}, {"alt": 0, "english": "Hyderabad", "lat": 17.385, "lon": 78.4867, "name": "\u0939\u0948\u0926\u0930\u093e\u092c\u093e\u0926", "slug": "hyderabad", "state": "TS"}, {"alt": 0, "english": "Warangal", "lat": 17.9689, "lon": 79.5941, "name": "\u0935\u093e\u0930\u0902\u0917\u0932", "slug": "warangal", "state": "TS"}, {"alt": 0, "english": "Agartala", "lat": 23.8315, "lon": 91.2868, "name": "\u0905\u0917\u0930\u0924\u0932\u093e", "slug": "agartala", "state": "TR"}, {"alt": 0, "english": "Agra", "lat": 27.1767, "lon": 78.0081, "name": "\u0906\u0917\u0930\u093e", "slug": "agra", "state": "UP"}, {"alt": 0, "english": "Ayodhya", "lat": 26.799, "lon": 82.204, "name": "\u0905\u092f\u094b\u0927\u094d\u092f\u093e", "slug": "ayodhya", "state": "UP"}, {"alt": 0, "english": "Meerut", "lat": 28.9845, "lon": 77.7064, "name": "\u092e\u0947\u0930\u0920", "slug": "meerut", "state": "UP"}, {"alt": 0, "english": "Ghaziabad", "lat": 28.6692, "lon": 77.4538, "name": "\u0917\u093e\u091c\u093f\u092f\u093e\u092c\u093e\u0926", "slug": "ghaziabad", "state": "UP"}, {"alt": 0, "english": "Gorakhpur", "lat": 26.7606, "lon": 83.3732, "name": "\u0917\u094b\u0930\u0916\u092a\u0941\u0930", "slug": "gorakhpur", "state": "UP"}, {"alt": 0, "english": "Dehradun", "lat": 30.3165, "lon": 78.0322, "name": "\u0926\u0947\u0939\u0930\u093e\u0926\u0942\u0928", "slug": "dehradun", "state": "UK"}, {"alt": 0, "english": "Haridwar", "lat": 29.9457, "lon": 78.1642, "name": "\u0939\u0930\u093f\u0926\u094d\u0935\u093e\u0930", "slug": "haridwar", "state": "UK"}, {"alt": 0, "english": "Nainital", "lat": 29.3803, "lon": 79.4636, "name": "\u0928\u0948\u0928\u0940\u0924\u093e\u0932", "slug": "nainital", "state": "UK"}, {"alt": 0, "english": "Siliguri", "lat": 26.7271, "lon": 88.3953, "name": "\u0938\u093f\u0932\u0940\u0917\u0941\u0921\u093c\u0940", "slug": "siliguri", "state": "WB"}, {"alt": 0, "english": "Durgapur", "lat": 23.5204, "lon": 87.3119, "name": "\u0926\u0941\u0930\u094d\u0917\u093e\u092a\u0941\u0930", "slug": "durgapur", "state": "WB"}, {"alt": 0, "english": "Sri Vijaya Puram", "lat": 11.6234, "lon": 92.7265, "name": "\u0936\u094d\u0930\u0940 \u0935\u093f\u091c\u092f\u092a\u0941\u0930\u092e (\u092a\u094b\u0930\u094d\u091f \u092c\u094d\u0932\u0947\u092f\u0930)", "slug": "sri-vijaya-puram", "state": "AN"}, {"alt": 0, "english": "Daman", "lat": 20.3974, "lon": 72.8328, "name": "\u0926\u092e\u0928", "slug": "daman", "state": "DN"}, {"alt": 0, "english": "Silvassa", "lat": 20.2739, "lon": 72.9967, "name": "\u0938\u093f\u0932\u0935\u093e\u0938\u093e", "slug": "silvassa", "state": "DN"}, {"alt": 0, "english": "Diu", "lat": 20.7144, "lon": 70.9822, "name": "\u0926\u0940\u0935", "slug": "diu", "state": "DN"}, {"alt": 0, "english": "Srinagar", "lat": 34.0837, "lon": 74.7973, "name": "\u0936\u094d\u0930\u0940\u0928\u0917\u0930", "slug": "srinagar", "state": "JK"}, {"alt": 0, "english": "Jammu", "lat": 32.7266, "lon": 74.857, "name": "\u091c\u092e\u094d\u092e\u0942", "slug": "jammu", "state": "JK"}, {"alt": 0, "english": "Leh", "lat": 34.1526, "lon": 77.5771, "name": "\u0932\u0947\u0939", "slug": "leh", "state": "LA"}, {"alt": 0, "english": "Kargil", "lat": 34.5539, "lon": 76.1349, "name": "\u0915\u093e\u0930\u0917\u093f\u0932", "slug": "kargil", "state": "LA"}, {"alt": 0, "english": "Kavaratti", "lat": 10.5667, "lon": 72.6369, "name": "\u0915\u0935\u0930\u0924\u094d\u0924\u0940", "slug": "kavaratti", "state": "LD"}, {"alt": 0, "english": "Puducherry", "lat": 11.9416, "lon": 79.8083, "name": "\u092a\u0941\u0921\u0941\u091a\u0947\u0930\u0940", "slug": "puducherry", "state": "PY"}, {"alt": 0, "english": "Karaikal", "lat": 10.9254, "lon": 79.838, "name": "\u0915\u0930\u093e\u0908\u0915\u0932", "slug": "karaikal", "state": "PY"}]</script>
     <script src="/assets/home-location.js?v=5" defer></script>
 </details></section>
+<details class="shell home-explore" id="home-explore">
+  <summary>पूरा पंचांग, व्रत और पूजा सुझाव</summary>
 <section class="shell content-section home-panchang-priority" id="panchang"><div class="section-heading"><div><span class="kicker">पंचांग के पाँच अंग</span><h2>6 दिसंबर 2026 का पंचांग</h2><p>सभी मान नैनीताल में स्थानीय सूर्योदय के समय के अनुसार।</p></div><div class="muted-tag">स्थान: नैनीताल · भारत</div></div>
 <div class="five-grid">
   <article class="factcard first"><div class="fact-icon">☾</div><span>तिथि</span><strong>त्रयोदशी</strong><small>कृष्ण पक्ष · 7 दिसंबर 02:22 (सुबह) तक</small></article>
@@ -170,37 +185,7 @@
 </div></section>
 
 
-<div class="hero home-location-hero"><div class="shell hero-grid">
-  <div class="hero-main">
-    <div class="eyebrow"><span class="pulse"></span> दैनिक हिंदू पंचांग · 6 दिसंबर 2026</div>
-    <h2>आज सूर्योदय पर कौन सी तिथि थी?</h2>
-    <p class="hero-sub">नैनीताल में 6 दिसंबर 2026, रविवार को <strong>कृष्ण पक्ष की त्रयोदशी</strong> तिथि है। सूर्योदय पर मौजूद तिथि का समापन <strong>7 दिसंबर 02:22 (सुबह)</strong> पर होगा।</p>
-    <div class="freshness-banner" id="freshness-banner" role="alert" hidden><strong>पुराना पंचांग दिख रहा है।</strong><span id="freshness-reason">नई तारीख का डेटा जाँचा जा रहा है।</span></div>
-    <div class="current-tithi-card" id="current-tithi-card" role="status" aria-live="polite">
-      <span class="kicker">वर्तमान तिथि • अभी</span>
-      <strong id="current-tithi-name">खगोलीय समय मिलाया जा रहा है…</strong>
-      <span id="current-tithi-detail"></span>
-      <small id="current-tithi-next"></small>
-    </div>
-    
-    
-    <p class="fine"><span class="verified">✓ गणना आधारित</span> लाहिड़ी अयनांश · शहर के सूर्योदय पर तिथि · समय IST</p>
-    <div class="panchang-action-row" aria-label="पंचांग के विकल्प">
-      <button type="button" data-copy-page>लिंक कॉपी करें</button>
-      <button type="button" data-share-page>पंचांग लिंक शेयर करें</button>
-      
-      
-      <button type="button" data-print-page>प्रिंट / PDF</button>
-    </div>
-  </div>
-  <div class="featured"><div class="mandala"><div class="mandala-center">ॐ</div></div>
-    <div class="featured-top"><span>✦ सूर्योदय पर विद्यमान तिथि</span><span class="date-chip">रविवार</span></div>
-    <div class="featured-name">त्रयोदशी</div><div class="featured-paksha">कृष्ण पक्ष <span>·</span> 6 दिसंबर 2026</div>
-    <div class="featured-line"></div><div class="featured-label">तिथि समाप्ति</div><div class="featured-time">7 दिसंबर 02:22 (सुबह)</div>
-    <div class="remaining" data-tithi-end="2026-12-07T02:22:35.573282+05:30">समय की गणना हो रही है…</div>
-  </div>
-</div></div>
-<div class="notice-wrap"><div class="shell"><div class="notice"><span class="notice-label">आज के मुख्य सवाल</span><div class="scroll-line"><div class="marquee"><span>आज की तिथि क्या है?</span><i>✧</i><span>आज क्या खास है?</span><i>✧</i><span>आज क्या करना चाहिए?</span><i>✧</i><span>आज का शुभ मुहूर्त</span><i>✧</i><span>राहुकाल का समय</span></div></div><a href="#sawal">सभी जवाब ↓</a></div></div></div>
+
 <section class="shell content-section weekday-guide" id="aaj-ka-devta" aria-label="रविवार की देव उपासना, कपड़ों का रंग और व्रत">
   <div class="section-heading"><div><span class="kicker">प्रत्येक वार की पारंपरिक जानकारी • रविवार</span>
     <h2>आज किस भगवान का दिन है और क्या पहनें?</h2>
@@ -452,6 +437,7 @@
 
 <section class="shell heritage-section home-topics"><div class="section-heading"><div><span class="kicker">आस्था और जानकारी</span><h2>लोकप्रिय विषय</h2><p>विषय चुनकर उससे जुड़े प्रकाशित लेख पढ़ें।</p></div><a href="/lekh/" class="topic-more">सभी लेख ↗</a></div><div class="topic-grid topic-grid-home"></div></section>
 <section class="shell heritage-section home-articles"><div class="section-heading"><div><span class="kicker">नवीनतम प्रकाशित लेख</span><h2>पढ़िए और समझिए</h2><p>नया लेख प्रकाशित होते ही यहाँ जुड़ जाएगा।</p></div><a class="topic-more" href="/lekh/">सभी लेख ↗</a></div><div class="article-grid"></div><div class="home-cta"><a class="heritage-button" href="/kundli-milan/">✧ कुंडली मिलान समझें</a><a class="outline-button" href="/vishay/manglik-dosh/">☄ मांगलिक दोष क्या है?</a></div></section>
+</details>
 
 <style>
 .td-photo-open{margin-top:.7rem;padding:.65rem 1rem;border:0;border-radius:.75rem;background:#8a321d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
@@ -463,59 +449,40 @@
 #td-photo-share{background:#176b42;color:white}
 </style>
 <dialog id="td-photo-dialog" aria-labelledby="td-photo-title">
-<h2 id="td-photo-title">आज का पंचांग • शेयर कार्ड</h2>
-<p>WhatsApp Status के लिए 9:16 फोटो। शेयर मेन्यू में WhatsApp चुनें।</p>
+<h2 id="td-photo-title">WhatsApp Status कार्ड</h2>
 <img id="td-photo-preview" alt="पंचांग शेयर कार्ड का पूर्वावलोकन" hidden>
 <div class="td-photo-controls">
-<button type="button" id="td-photo-share" disabled>WhatsApp / फोटो शेयर करें</button>
-<button type="button" id="td-photo-save" disabled>फोटो डाउनलोड करें</button>
+<button type="button" id="td-photo-share" disabled>फोटो शेयर करें</button>
+<button type="button" id="td-photo-save" disabled>PNG डाउनलोड करें</button>
 <button type="button" id="td-photo-copy">वेबसाइट लिंक कॉपी करें</button>
 <a id="td-photo-wa" target="_blank" rel="noopener">WhatsApp पर लिंक भेजें</a>
 <button type="button" id="td-photo-close">बंद करें</button>
 </div>
 <p id="td-photo-status" role="status" aria-live="polite"></p>
-<p>यदि WhatsApp फोटो के साथ लिंक नहीं लेता है, लिंक कॉपी करके कैप्शन या अलग टेक्स्ट स्टेटस में लगाएँ।</p>
+<p>WhatsApp में My Status खोलें और डाउनलोड किया हुआ कार्ड चुनें।</p>
 </dialog>
 <div id="td-photo-data" hidden
  data-date="2026-12-06" data-day="6 दिसंबर 2026 · रविवार" data-city="नैनीताल, उत्तराखंड"
- data-tithi="कृष्ण पक्ष त्रयोदशी" data-end="7 दिसंबर 02:22 (सुबह)" data-nakshatra="स्वाती" data-yoga="शोभन" data-karana="गर"
+ data-tithi="कृष्ण पक्ष त्रयोदशी" data-end="7 दिसंबर 02:22 (सुबह)"
  data-abhijit="11:42 (सुबह) – 12:23 (दोपहर)" data-sunrise="06:52 (सुबह)" data-sunset="05:13 (शाम)" data-rahu="03:55 (दोपहर) – 05:13 (शाम)"
  data-festival="रवि प्रदोष व्रत"
- data-fast="रविवार का सूर्य-व्रत (इच्छानुसार)" data-deity="भगवान सूर्यदेव" data-puja="प्रातः सूर्य का स्मरण, कृतज्ञता और जल-अर्पण की परंपरा है।" data-color="नारंगी या लाल"></div>
+ data-deity="भगवान सूर्यदेव" data-color="नारंगी या लाल"></div>
+<script src="/assets/status-card.js?v=1"></script>
 <script>
 (() => {
 'use strict';
 const d=document.getElementById('td-photo-data').dataset, dialog=document.getElementById('td-photo-dialog'), preview=document.getElementById('td-photo-preview'), status=document.getElementById('td-photo-status'), share=document.getElementById('td-photo-share'), save=document.getElementById('td-photo-save'), url=new URL('/panchang/'+encodeURIComponent("nainital")+'/'+encodeURIComponent(d.date)+'/',location.origin).href;
 const caption='तिथि दर्शन | '+d.day+' | '+d.city+'\n'+d.tithi+'\n'+url;
 document.getElementById('td-photo-wa').href='https://wa.me/?text='+encodeURIComponent(caption);
-let file=null, objectUrl=null;
-function makeCard(){
- const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
- const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
- const W=1080, H=1920;
- const gradient=ctx.createLinearGradient(0,0,W,H);gradient.addColorStop(0,'#fff5df');gradient.addColorStop(1,'#f4d9a5');ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H);
- ctx.strokeStyle='#ba792d';ctx.lineWidth=5;ctx.strokeRect(26,26,W-52,H-52);ctx.lineWidth=2;ctx.strokeRect(40,40,W-80,H-80);
- const font=(size,bold=false)=>{ctx.font=(bold?'700 ':'500 ')+size+'px Hind, "Noto Sans Devanagari", sans-serif';};
- function line(value,x,y,size,color='#55240f',bold=false,align='left',max=900){font(size,bold);ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(value,x,y,max);}
- function wrapped(value,x,y,max,size,leading,maxLines){font(size);ctx.fillStyle='#55240f';ctx.textAlign='left';const words=value.split(/\s+/);let out=[],buf='';for(const word of words){const test=buf?buf+' '+word:word;if(buf&&ctx.measureText(test).width>max){out.push(buf);buf=word;}else buf=test;}if(buf)out.push(buf);let shown=out.slice(0,maxLines);if(out.length>maxLines)shown[shown.length-1]+='…';shown.forEach((s,i)=>ctx.fillText(s,x,y+i*leading,max));}
- function panel(y,h,title){ctx.fillStyle='#fffaf0';ctx.fillRect(65,y,950,h);ctx.fillStyle='#a74a25';ctx.fillRect(65,y,10,h);line(title,96,y+58,43,'#8a321d',true);}
- line('ॐ',540,142,90,'#a74a25',true,'center');line('तिथि दर्शन',540,235,76,'#7e281b',true,'center');line('आज का हिंदू पंचांग',540,303,48,'#8a321d',true,'center');line(d.city,540,354,45,'#55240f',true,'center');line(d.day,540,400,30,'#55240f',false,'center');
- panel(430,464,'सूर्योदय पर पंचांग');line(d.tithi,96,552,65,'#7e281b',true);line('तिथि समाप्ति: '+d.end,96,616,39);
- line('नक्षत्र: '+d.nakshatra,96,685,40);line('योग: '+d.yoga,96,750,40);line('करण: '+d.karana,96,815,40);line('सूर्योदय: '+d.sunrise+'   सूर्यास्त: '+d.sunset,96,869,33);
- panel(922,252,'आज का व्रत / पर्व');wrapped(d.festival,96,1033,875,42,49,2);wrapped('वार का वैकल्पिक व्रत: '+d.fast,96,1134,875,36,42,1);
- panel(1202,405,'आज क्या करें?');wrapped('आराध्य: '+d.deity,96,1316,875,42,49,2);wrapped(d.puja,96,1415,875,37,47,3);wrapped('पारंपरिक वस्त्र रंग: '+d.color,96,1570,875,36,43,1);
- line('राहुकाल: '+d.rahu,540,1670,37,'#55240f',true,'center');line('अभिजीत मुहूर्त: '+d.abhijit,540,1732,34,'#55240f',true,'center');
- ctx.fillStyle='#8a321d';ctx.fillRect(65,1771,950,106);line('पूरा पंचांग पढ़ें',540,1813,33,'#fff6e5',true,'center');line('hindu-tithi-darshan.pages.dev',540,1855,32,'#fff6e5',true,'center');
- return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image unavailable')),'image/png'));
-}
+let file=null, objectUrl=null, preparing=false;
 async function open(){
  if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
- if(file)return;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
+ if(file||preparing)return;preparing=true;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
  try{
- if(document.fonts)await Promise.all([document.fonts.load('500 42px Hind','तिथि दर्शन'),document.fonts.load('700 76px Hind','तिथि दर्शन')]).catch(()=>{});
- const blob=await makeCard();file=new File([blob],'tithi-darshan-'+"nainital"+'-'+d.date+'.png',{type:'image/png'});
+ const blob=await window.TithiStatusCard.render(d);file=new File([blob],'tithi-darshan-'+"nainital"+'-'+d.date+'.png',{type:'image/png'});
  if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(blob);preview.src=objectUrl;preview.hidden=false;save.disabled=false;share.disabled=false;status.textContent='फोटो तैयार है।';
  }catch(e){status.textContent='फोटो नहीं बन सकी। नीचे से वेबसाइट लिंक शेयर करें।';}
+ finally{preparing=false;}
 }
 document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
 const whatsappUrl=document.getElementById('td-photo-wa').href;
@@ -545,7 +512,7 @@ document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{
       <div><h2>अनुभव</h2><a href="/devi-devta/">देव दर्शन</a><a href="/kundli-milan/">कुंडली मिलान</a><a href="/rashifal/">राशिफल</a><a href="/lekh/">लेख पढ़ें</a></div>
       <div><h2>हमारे बारे में</h2><a href="/jankari/hamare-bare-mein/">परिचय</a><a href="/vidhi/">गणना पद्धति</a><a href="/jankari/gopniyata-neeti/">गोपनीयता</a><a href="/jankari/seva-ki-sharten/">उपयोग की शर्तें</a><a href="/jankari/sampark/">संपर्क</a></div>
     </div>
-    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T14:30:33+00:00">2026-12-06T14:30:33+00:00</time> UTC</span></div>
+    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T15:15:04+00:00">2026-12-06T15:15:04+00:00</time> UTC</span></div>
   </div></footer>
   <dialog id="td-search-dialog" class="td-search-dialog" aria-labelledby="td-search-heading">
     <div class="td-command-head"><div><span class="kicker">तिथि दर्शन • Quick Search</span><h2 id="td-search-heading">क्या जानना चाहते हैं?</h2></div>

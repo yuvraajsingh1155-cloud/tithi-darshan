@@ -197,21 +197,14 @@
       const caption='तिथि दर्शन | '+name+' | '+d+'\n'+seg.paksha+' '+seg.tithi+'\nस्थानीय समय अनुमानित: सूर्योदय '+clock(rise)+' · सूर्यास्त '+clock(set)+'\n'+link.href;
       const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actions.append(b);};
       button('WhatsApp पर स्थानीय पंचांग भेजें',()=>{location.href='https://wa.me/?text='+encodeURIComponent(caption);});
-      button('स्थानीय पंचांग फोटो शेयर करें',async()=>{
+      button('WhatsApp Status कार्ड डाउनलोड करें',async()=>{
         try{
-          if(document.fonts)await document.fonts.ready;
-          const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
-          const ctx=canvas.getContext('2d');ctx.fillStyle='#fff0cf';ctx.fillRect(0,0,canvas.width,canvas.height);
-          ctx.strokeStyle='#a74a25';ctx.lineWidth=6;ctx.strokeRect(30,30,1020,1860);
-          ctx.textAlign='center';ctx.fillStyle='#82331e';
-          const line=(t,y,size)=>{ctx.font='600 '+size+'px Hind, "Noto Sans Devanagari", sans-serif';ctx.fillText(t,540,y,960);};
-          line('ॐ तिथि दर्शन',130,76);line('स्थानीय पंचांग',230,58);line(name,330,52);line(d,410,44);
-          line(seg.paksha+' '+seg.tithi,540,65);line('सूर्योदय: '+clock(rise),680,48);line('सूर्यास्त: '+clock(set),780,48);
-          line('राहुकाल: '+clock(rahu)+' – '+clock((rahu+daylight/8)%24),890,43);
-          line('व्रत: '+(festival?.title||guide.fast||'—'),980,38);line('आराध्य: '+(guide.deity||'—'),1040,38);line('वस्त्र रंग: '+(guide.color||'—')+' (लोक-परंपरा)',1100,34);line('स्थानीय सौर समय अनुमानित है',1150,30);line('hindu-tithi-darshan.pages.dev',1750,38);
-          const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('फोटो नहीं बनी');
+          const blob=await window.TithiStatusCard.render({
+            city:name,day:d,tithi:seg.paksha+' '+seg.tithi,festival:festival?.title||guide.fast||'—',
+            deity:guide.deity,color:guide.color,sunrise:clock(rise),sunset:clock(set),
+            rahu:clock(rahu)+' – '+clock((rahu+daylight/8)%24),estimated:true
+          });
           const file=new File([blob],'tithi-darshan-'+id+'-'+d+'.png',{type:'image/png'});
-          if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:caption});return;}
           const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
         }catch(e){if(e.name!=='AbortError')put('place-error','फोटो शेयर नहीं हुई। स्थानीय पंचांग लिंक भेजें।');}
       });
