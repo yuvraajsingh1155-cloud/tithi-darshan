@@ -27,41 +27,99 @@ body[data-page="home"] .hero-grid{position:relative}
 }
 @media(prefers-reduced-motion:reduce){.home-city-results{scroll-behavior:auto}}
 
-.home-daily-priority{padding-block-start:clamp(.65rem,2vw,1.25rem)}
+/* Daily Panchang landing and city pages. */
+.shell:is(.home-daily-priority,.home-location-section,.home-explore){max-width:1050px}
+.home-daily-priority{padding-block-start:clamp(.75rem,3vw,2rem)}
+html[data-theme] #main-content .home-daily-priority{background:transparent}
 html[data-theme] #td-city-card{
-  padding:clamp(.9rem,2.5vw,1.75rem);
-  border:1px solid var(--td-readable-line);
-  border-radius:1rem;
-  background:linear-gradient(145deg,var(--td-readable-card),var(--td-readable-callout));
-  color:var(--td-readable-ink);
-  box-shadow:0 8px 24px #0001;
+  --daily-surface:#fffaf3;
+  --daily-paper:#fff1dc;
+  --daily-line:#ead7bd;
+  --daily-accent:#922d39;
+  --daily-action-ink:#fff9f2;
+  padding:0;
+  overflow:hidden;
   overflow-wrap:anywhere;
+  border:1px solid var(--daily-line);
+  border-radius:clamp(1rem,2.8vw,1.65rem);
+  background:linear-gradient(115deg,var(--daily-surface),var(--daily-paper));
+  color:var(--td-readable-ink);
+  box-shadow:0 16px 48px #4e28171a;
 }
-.home-card-brand{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:.3rem .85rem;padding-block-end:.55rem;margin-block-end:.65rem;
-  border-block-end:1px solid var(--td-readable-line);
-  color:var(--td-readable-muted);font-weight:700
+html[data-theme="dark"] #td-city-card{
+  --daily-surface:#251e26;
+  --daily-paper:#36232b;
+  --daily-line:#65434d;
+  --daily-accent:#9e3449;
 }
-#td-city-card h1{margin:.18rem 0 .45rem;font-size:clamp(1.55rem,4vw,2.45rem);line-height:1.25}
-#td-city-card p{margin:.2rem 0;line-height:1.55}
-#td-city-card .kicker{color:var(--td-readable-muted)}
-.home-card-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.75rem 0}
-.home-card-times div{
-  background:var(--td-readable-card);border:1px solid var(--td-readable-line);
-  border-radius:.65rem;padding:.5rem .7rem;font-size:.9rem;color:var(--td-readable-muted)
+.home-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:#6e1d32;color:#fff7e6;
 }
-.home-card-times strong{display:block;color:var(--td-readable-ink);font-size:1rem}
-.home-card-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.home-hero-image{
+  position:absolute;z-index:-2;inset:0 0 0 auto;
+  width:58%;height:100%;object-fit:cover;object-position:center 53%;
+}
+.home-hero::before{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(90deg,#561327 0%,#742235 43%,#701e2dd9 57%,#49162125 92%);
+}
+.home-hero-content{max-width:44rem;padding:clamp(1.05rem,4vw,2.65rem)}
+.home-card-brand{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1.15rem;font-weight:700}
+.home-card-brand > span{color:#ffd397}
+html[data-theme] #td-city-card .home-card-brand a[data-change-location]{
+  display:inline-flex;gap:.3rem;align-items:center;color:#fff7e6;
+  text-decoration:none;border:1px solid #f6d49a77;border-radius:999px;
+  padding:.22rem .6rem;min-height:38px;background:#2d071b35;
+}
+.home-card-brand a span{font-size:.8em;color:#ffe0b2}
+.home-card-brand .td-icon,.home-card-actions .td-icon,.home-explore .td-icon{width:1.1em;height:1.1em;flex:none}
+html[data-theme] #td-city-card .kicker{color:#ffe2bb}
+#td-city-card .home-hero .kicker{margin:clamp(.6rem,2vw,1.25rem) 0 .3rem}
+html[data-theme] #td-city-card h1{
+  color:#fff7e6;margin:0 0 .62rem;
+  font-size:clamp(1.9rem,5.4vw,4rem);line-height:1.12;letter-spacing:0;
+  max-width:16ch;
+}
+#td-city-card h1 span{display:block;margin-bottom:.45rem;color:#ffd397;font-size:.46em;line-height:1.3}
+#td-city-card .home-festival{
+  display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .55rem;
+  margin:0;padding:.36rem .65rem;border-radius:.5rem;
+  background:#f7be6a22;color:#fff6e5;border-inline-start:3px solid #f8b557;
+}
+#td-city-card .home-festival span{color:#ffd397;font-size:.83em}
+.home-editorial-tip{margin-block:.65rem 0}
+.home-daily-tools{padding:clamp(.85rem,2.5vw,1.5rem)}
+.home-card-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 .85rem;border:1px solid var(--daily-line);border-radius:.75rem;overflow:hidden}
+.home-card-times div{min-width:0;padding:.58rem .7rem}
+.home-card-times div+div{border-inline-start:1px solid var(--daily-line)}
+.home-card-times dt{color:var(--td-readable-muted);font-size:.86em}
+.home-card-times dd{margin:0;color:var(--td-readable-ink);font-weight:700}
+.home-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem}
 #td-city-card .home-card-actions :is(button,a){
-  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
-  min-height:44px;margin:0;padding:.55rem .85rem;border:1px solid var(--td-readable-line);
-  border-radius:.55rem;font:inherit;font-weight:700;text-align:center;white-space:normal;
-  text-decoration:none;background:var(--td-readable-button);color:var(--td-readable-button-ink);
+  display:inline-flex;gap:.4em;align-items:center;justify-content:center;
+  min-height:44px;margin:0;padding:.42rem .7rem;border:1px solid transparent;
+  border-radius:.6rem;background:transparent;color:var(--td-readable-link);
+  font:inherit;font-weight:700;text-decoration:none;line-height:1.3;white-space:normal;
 }
-#td-city-card .home-card-actions .home-whatsapp{background:var(--td-readable-success-bg);color:var(--td-readable-success-ink)}
-#home-location-details{scroll-margin-top:6rem;border:1px solid var(--td-readable-line);border-radius:.75rem;padding:.65rem .85rem}
-#home-location-details summary{cursor:pointer;font-weight:700}
+#td-city-card .home-card-actions .td-photo-open{background:var(--daily-accent);color:var(--daily-action-ink);padding-inline:.95rem}
+#td-city-card .home-card-actions :is(button,a):hover{border-color:var(--td-readable-link)}
+#td-city-card .current-tithi-card{
+  margin:.7rem 0 0;padding:.54rem 0 0;border:0;border-top:1px solid var(--daily-line);
+  border-radius:0;background:transparent;box-shadow:none;min-height:0;
+}
+html[data-theme] #td-city-card .current-tithi-card .kicker{color:var(--td-readable-muted)}
+#td-city-card .current-tithi-card:not([hidden]){display:flex;flex-wrap:wrap;gap:.15rem .65rem;align-items:baseline}
+#td-city-card #current-tithi-name{font-size:inherit}
+#td-city-card :is(#current-tithi-detail,#current-tithi-next){display:none}
+.home-location-section:has(details:not([open])){display:none}
+.home-location-section,.home-explore{margin-block:.65rem}
+#home-location-details,.home-explore{border:1px solid var(--td-readable-line);border-radius:.75rem;padding:.75rem 1rem;background:var(--td-readable-card)}
+#home-location-details{scroll-margin-top:6rem}
+#home-location-details summary,.home-explore>summary{cursor:pointer;font-weight:700}
+.shell.home-explore{width:calc(100% - 2rem);max-width:968px}
+.home-explore>summary .td-icon{vertical-align:-.12em;color:var(--td-readable-link);margin-inline:.3rem}
+.home-explore[open]>summary{margin-bottom:.75rem}
 .home-location-status,.home-location-explainer,.home-city-empty{color:var(--td-readable-muted)}
 .home-location-form .home-city-option[aria-selected="true"]{background:var(--td-readable-hover)}
 .home-panchang-priority#panchang{margin-block:1rem 1.2rem;padding-block:0}
@@ -70,43 +128,15 @@ html[data-theme] #td-city-card{
 .home-panchang-priority .section-heading p{margin:0}
 .home-panchang-priority .factcard{min-width:0;min-height:0;padding:.55rem .6rem;overflow-wrap:anywhere}
 .home-panchang-priority .factcard .fact-icon{display:none}
-.home-location-hero .hero-main h2{margin:.75rem 0 .35rem}
 @media(max-width:680px){
-  .home-card-times,.home-panchang-priority .five-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+  .home-hero-image{width:100%;object-position:right 52%}
+  .home-hero::before{background:linear-gradient(90deg,#551127f5 0%,#67172eea 47%,#63162e83 100%)}
+  .home-card-times div{padding:.45rem .35rem;font-size:.83rem}
+  .home-panchang-priority .five-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
   .home-panchang-priority .five-grid .first{grid-column:1/-1}
   .home-panchang-priority .section-heading .muted-tag{display:none}
-  .home-panchang-priority .factcard strong{font-size:1rem;margin:0}
-}
-@media(max-width:420px){.home-card-actions > *{flex:1 1 100%}}
-
-/* Keep the daily essentials in view and expand the reference sections on demand. */
-html[data-theme] #td-city-card{
-  background:var(--td-readable-card);
-  background-image:linear-gradient(150deg,var(--td-readable-card),var(--td-readable-callout));
-  padding:clamp(1rem,3.5vw,2.5rem);
-}
-.shell:is(.home-daily-priority,.home-location-section,.home-explore){max-width:860px}
-.home-location-section,.home-explore{margin-block: .65rem}
-.home-explore{border:1px solid var(--td-readable-line);border-radius:.75rem;padding:.75rem 1rem;background:var(--td-readable-card)}
-.home-explore > summary{cursor:pointer;font-weight:700}
-.home-explore[open] > summary{margin-bottom:.75rem}
-.home-festival{display:flex;gap:.4rem .75rem;flex-wrap:wrap;align-items:baseline}
-.home-festival span,.home-card-times dt{color:var(--td-readable-muted)}
-.home-card-times dd{margin:0;color:var(--td-readable-ink);font-weight:700}
-#td-city-card .home-card-actions :is(.home-whatsapp,.home-copy){
-  background:transparent;color:var(--td-readable-link);border-color:transparent;
-}
-#td-city-card .current-tithi-card{margin:.65rem 0 0;padding:.55rem 0 0;border:0;border-top:1px solid var(--td-readable-line);border-radius:0;background:transparent;box-shadow:none}
-#td-city-card :is(#current-tithi-detail,#current-tithi-next){font-size:.84rem}
-@media(max-width:680px){
-  .home-card-times{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .home-card-times div{padding:.45rem;font-size:.82rem}
 }
 @media(max-width:420px){
   .home-card-actions > [data-td-photo-open]{flex:1 1 100%}
   .home-card-actions > :is(.home-whatsapp,.home-copy){flex:1 1 0}
 }
-/* The card's city link is the entry point for the location form. */
-.home-location-section:has(details:not([open])){display:none}
-.shell.home-explore{width:calc(100% - 2rem)}
-#td-city-card :is(#current-tithi-detail,#current-tithi-next){display:none}

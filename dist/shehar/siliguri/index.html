@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/assets/visual-v3.css?v=1">
   <link rel="stylesheet" href="/assets/state-city.css?v=1">
   <link rel="stylesheet" href="/assets/theme-consistency.css?v=20261206-3">
-  <link rel="stylesheet" href="/assets/home-location.css?v=3">
+  <link rel="stylesheet" href="/assets/home-location.css?v=4">
   <link rel="stylesheet" href="/assets/mobile-responsive.css?v=20261130">
   <link rel="stylesheet" href="/assets/weekday-guide.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,21 +125,30 @@
 
 <section class="shell home-daily-priority" aria-labelledby="home-daily-heading">
   <div class="home-daily-card" id="td-city-card">
+    <div class="home-hero">
+      <img class="home-hero-image" src="/assets/devotional/temple.webp" width="512" height="512" alt="" fetchpriority="high">
+      <div class="home-hero-content">
     <div class="home-card-brand">
-      <span>तिथि दर्शन · दैनिक पंचांग</span>
-      <a href="#home-location-details" data-change-location>📍 सिलीगुड़ी · शहर बदलें</a>
+      <span>दैनिक पंचांग</span>
+      <a href="#home-location-details" data-change-location>
+        <svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#map-pin"></use></svg>
+        सिलीगुड़ी <span>बदलें</span>
+      </a>
     </div>
     <p class="kicker">6 दिसंबर 2026 · रविवार</p>
-    <h1 id="home-daily-heading">आज की तिथि · कृष्ण पक्ष त्रयोदशी</h1>
+    <h1 id="home-daily-heading"><span>आज की तिथि</span>कृष्ण पक्ष त्रयोदशी</h1>
     <p class="home-festival"><span>आज का व्रत</span><strong>रवि प्रदोष व्रत</strong></p>
     
+      </div>
+    </div>
+    <div class="home-daily-tools">
     <dl class="home-card-times">
       <div><dt>तिथि समाप्ति</dt><dd><time datetime="2026-12-07T02:22:35.573282+05:30">7 दिसंबर 02:22 (सुबह)</time></dd></div>
       <div><dt>सूर्योदय</dt><dd>06:11 (सुबह)</dd></div>
       <div><dt>राहुकाल</dt><dd>03:24 (दोपहर) – 04:43 (शाम)</dd></div>
     </dl>
     <div class="home-card-actions">
-      <button type="button" class="td-photo-open" data-td-photo-open>WhatsApp Status कार्ड</button>
+      <button type="button" class="td-photo-open" data-td-photo-open><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#download"></use></svg> WhatsApp Status कार्ड</button>
       <a class="home-whatsapp" href="https://wa.me/?text=https%3A//hindu-tithi-darshan.pages.dev/shehar/siliguri/" data-td-link-preview target="_blank" rel="noopener">WhatsApp लिंक</a>
       <button class="home-copy" type="button" data-copy-page>लिंक कॉपी करें</button>
     </div>
@@ -152,6 +161,7 @@
       <small id="current-tithi-next"></small>
     </div>
 
+    </div>
   </div>
 </section>
 <section class="shell home-location-section" aria-label="अपना स्थान चुनें"><details id="home-location-details"><summary>राज्य और शहर चुनें</summary>    <form id="homeLocationForm" class="searchbox home-location-form" autocomplete="off" aria-label="राज्य और शहर चुनकर आज का पंचांग देखें">
@@ -174,7 +184,7 @@
     <script src="/assets/home-location.js?v=5" defer></script>
 </details></section>
 <details class="shell home-explore" id="home-explore">
-  <summary>पूरा पंचांग, व्रत और पूजा सुझाव</summary>
+  <summary><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#calendar"></use></svg> पूरा पंचांग, व्रत और पूजा सुझाव</summary>
 <section class="shell content-section home-panchang-priority" id="panchang"><div class="section-heading"><div><span class="kicker">पंचांग के पाँच अंग</span><h2>6 दिसंबर 2026 का पंचांग</h2><p>सभी मान सिलीगुड़ी में स्थानीय सूर्योदय के समय के अनुसार।</p></div><div class="muted-tag">स्थान: सिलीगुड़ी · भारत</div></div>
 <div class="five-grid">
   <article class="factcard first"><div class="fact-icon">☾</div><span>तिथि</span><strong>त्रयोदशी</strong><small>कृष्ण पक्ष · 7 दिसंबर 02:22 (सुबह) तक</small></article>
@@ -512,7 +522,7 @@ document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{
       <div><h2>अनुभव</h2><a href="/devi-devta/">देव दर्शन</a><a href="/kundli-milan/">कुंडली मिलान</a><a href="/rashifal/">राशिफल</a><a href="/lekh/">लेख पढ़ें</a></div>
       <div><h2>हमारे बारे में</h2><a href="/jankari/hamare-bare-mein/">परिचय</a><a href="/vidhi/">गणना पद्धति</a><a href="/jankari/gopniyata-neeti/">गोपनीयता</a><a href="/jankari/seva-ki-sharten/">उपयोग की शर्तें</a><a href="/jankari/sampark/">संपर्क</a></div>
     </div>
-    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T15:19:08+00:00">2026-12-06T15:19:08+00:00</time> UTC</span></div>
+    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T15:24:09+00:00">2026-12-06T15:24:09+00:00</time> UTC</span></div>
   </div></footer>
   <dialog id="td-search-dialog" class="td-search-dialog" aria-labelledby="td-search-heading">
     <div class="td-command-head"><div><span class="kicker">तिथि दर्शन • Quick Search</span><h2 id="td-search-heading">क्या जानना चाहते हैं?</h2></div>
