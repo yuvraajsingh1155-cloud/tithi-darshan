@@ -57,6 +57,7 @@
   };
   const choose = place => {
     selected = {place, code:state.value};
+    try{localStorage.setItem('td-location-confirmed','no');}catch{}
     input.value = displayName(place);
     closeList();
     const detailed = lookupDetailed(place);
@@ -188,6 +189,7 @@
       return;
     }
     const city=lookupDetailed(selected.place);
+    try{localStorage.setItem('td-home-place',JSON.stringify({state:state.value,id:String(selected.place[0]),slug:city?.slug||null}));localStorage.setItem('td-location-confirmed',city?.slug==='delhi'?'yes':'no');}catch{}
     if(city&&/^[a-z-]+$/.test(city.slug)){
       window.TithiPrefs?.set({preferred_city:city.slug});
       location.assign('/shehar/'+city.slug+'/');
@@ -196,5 +198,7 @@
     location.assign('/sthan/?state='+encodeURIComponent(state.value)+'&id='+encodeURIComponent(selected.place[0]));
   });
 
-  void loadState();
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('td-home-place')||'null');}catch{}
+  if(saved&&[...state.options].some(o=>o.value===saved.state))state.value=saved.state;
+  void loadState().then(()=>{if(saved&&saved.state===state.value&&!selected){const p=currentData.find(p=>String(p[0])===saved.id);if(p)choose(p);}});
 })();
