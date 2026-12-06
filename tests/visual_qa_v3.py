@@ -72,8 +72,7 @@ with sync_playwright() as p:
         dialog=page.locator("#td-search-dialog")
         assert dialog.is_visible()
         page.locator("#td-command-input").fill("शिव")
-        page.locator(".td-command-result").first.wait_for(timeout=10000)
-        assert "शिव" in page.locator(".td-command-results").inner_text()
+        page.locator(".td-command-result").filter(has_text="शिव").first.wait_for(timeout=10000)
         page.keyboard.press("Escape")
         assert not dialog.is_visible()
         # Test functional desktop dropdowns and mobile drawer.
