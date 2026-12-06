@@ -120,7 +120,8 @@
     const d=chart.manglik?.places;
     if(d){const hits=[['लग्न',d.lagna],['चंद्र',d.moon],['शुक्र',d.venus]].filter(x=>[1,4,7,8,12].includes(Number(x[1])));add(box,'h4','मंगल दोष का सरल अर्थ');add(box,'p',hits.length?'इस प्रारंभिक पद्धति में '+hits.map(x=>x[0]+' से '+x[1]+'वाँ भाव').join(', ')+' मंगल दोष के संकेत देता है। अपवादों की अलग जाँच आवश्यक है।':'चुनी गई प्रारंभिक पद्धति में मंगल दोष का संकेत नहीं मिला।');}
     add(box,'h4','महादशा का अर्थ');
-    const now=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const now=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
     const current=chart.vimshottari?.periods?.find(p=>p.start<=now&&now<p.end);
     add(box,'p','महादशा किसी ग्रह से संबंधित पारंपरिक समयखंड है। '+(current?'वर्तमान अनुमानित महादशा '+current.name+' की है ('+current.start+' से '+current.end+')। इसके प्रतीकात्मक विषय: '+(planets[current.name]||'संबंधित ग्रह के गुण')+'।':'नीचे दी गई दशा तालिका में समयखंड देखें।'));
     add(box,'p','राजयोग, धनयोग, ग्रह दृष्टि और अंतर्दशा का निष्कर्ष इस रिपोर्ट में अलग गणना के बिना नहीं दिया गया है।');

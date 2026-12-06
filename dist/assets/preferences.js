@@ -46,8 +46,7 @@
           year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
         const pick=k=>dateParts.find(p=>p.type===k)?.value;
         const date=pick('year')+'-'+pick('month')+'-'+pick('day');
-        link.href=/^\d{4}-\d{2}-\d{2}$/.test(date)
-          ?'/panchang/'+prefs.preferred_city+'/'+date+'/':'/';
+        link.href='/';
       }
     });
     document.querySelectorAll('[data-clock]').forEach(node=>{

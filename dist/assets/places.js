@@ -141,7 +141,7 @@
   };
 
   async function showPlacePage(index) {
-    const url = new URLSearchParams(location.search);
+    const url = new URLSearchParams(location.search || (history.state?.tdPlace ? new URL(history.state.tdPlace,location.origin).search : ''));
     const state = url.get('state') || '';
     const id = url.get('id');
     if (!safeState(state) || !id || !/^\d{1,14}$/.test(id)) {
@@ -159,7 +159,8 @@
       put('place-name',(p[6] ? p[6]+' · ' : '')+p[1]);
       put('place-meta',(p[2] ? 'ज़िला: '+p[2]+' · ' : '')+
         'निर्देशांक: '+p[3]+', '+p[4]+' · भारत');
-      const d = today();
+      const requested=url.get('date');
+      const d = requested && /^\d{4}-\d{2}-\d{2}$/.test(requested) ? requested : today();
       const rise = solarHour(d,p[3],p[4],true);
       const set = solarHour(d,p[3],p[4],false);
       if (rise === null || set === null) throw Error('स्थानीय सौर समय नहीं निकाला जा सका।');
@@ -191,7 +192,7 @@
       document.getElementById('place-results').hidden = false;
       const actions=document.createElement('div');
       actions.className='panchang-action-row';
-      const link=new URL('/sthan/',location.origin);link.searchParams.set('state',state);link.searchParams.set('id',id);
+      const link=new URL('/sthan/',location.origin);link.searchParams.set('state',state);link.searchParams.set('id',id);link.searchParams.set('date',d);
       const name=(p[6]||p[1])+' · '+(p[2]||state);
       const caption='तिथि दर्शन | '+name+' | '+d+'\n'+seg.paksha+' '+seg.tithi+'\nस्थानीय समय अनुमानित: सूर्योदय '+clock(rise)+' · सूर्यास्त '+clock(set)+'\n'+link.href;
       const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actions.append(b);};
@@ -199,15 +200,15 @@
       button('स्थानीय पंचांग फोटो शेयर करें',async()=>{
         try{
           if(document.fonts)await document.fonts.ready;
-          const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
+          const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
           const ctx=canvas.getContext('2d');ctx.fillStyle='#fff0cf';ctx.fillRect(0,0,1080,1350);
-          ctx.strokeStyle='#a74a25';ctx.lineWidth=6;ctx.strokeRect(30,30,1020,1290);
+          ctx.strokeStyle='#a74a25';ctx.lineWidth=6;ctx.strokeRect(30,30,1020,1860);
           ctx.textAlign='center';ctx.fillStyle='#82331e';
           const line=(t,y,size)=>{ctx.font='600 '+size+'px Hind, "Noto Sans Devanagari", sans-serif';ctx.fillText(t,540,y,960);};
           line('ॐ तिथि दर्शन',130,76);line('स्थानीय पंचांग',230,58);line(name,330,52);line(d,410,44);
           line(seg.paksha+' '+seg.tithi,540,65);line('सूर्योदय: '+clock(rise),680,48);line('सूर्यास्त: '+clock(set),780,48);
           line('राहुकाल: '+clock(rahu)+' – '+clock((rahu+daylight/8)%24),890,43);
-          line('व्रत: '+(festival?.title||guide.fast||'—'),980,38);line('आराध्य: '+(guide.deity||'—'),1040,38);line('वस्त्र रंग: '+(guide.color||'—')+' (लोक-परंपरा)',1100,34);line('स्थानीय सौर समय अनुमानित है',1150,30);line('hindu-tithi-darshan.pages.dev',1200,38);
+          line('व्रत: '+(festival?.title||guide.fast||'—'),980,38);line('आराध्य: '+(guide.deity||'—'),1040,38);line('वस्त्र रंग: '+(guide.color||'—')+' (लोक-परंपरा)',1100,34);line('स्थानीय सौर समय अनुमानित है',1150,30);line('hindu-tithi-darshan.pages.dev',1750,38);
           const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('फोटो नहीं बनी');
           const file=new File([blob],'tithi-darshan-'+id+'-'+d+'.png',{type:'image/png'});
           if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:caption});return;}
