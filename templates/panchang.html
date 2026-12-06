@@ -2,7 +2,7 @@
 {% block content %}
 {% set w = p.weekdayTip %}
 {% set landing = page_type in ('home','city') %}
-{% macro panchang_summary() %}<section class="shell content-section{% if landing %} home-panchang-priority{% endif %}" id="panchang"><div class="section-heading"><div><span class="kicker">पंचांग के पाँच अंग</span><h2>{{ p.dateHindi }} का पंचांग</h2><p>सभी मान {{ p.city }} में स्थानीय सूर्योदय के समय के अनुसार।{% if landing %} <a href="#homeLocationForm">शहर बदलें ↓</a>{% endif %}</p></div><div class="muted-tag">स्थान: {{ p.city }} · भारत</div></div>
+{% macro panchang_summary() %}<section class="shell content-section{% if landing %} home-panchang-priority{% endif %}" id="panchang"><div class="section-heading"><div><span class="kicker">पंचांग के पाँच अंग</span><h2>{{ p.dateHindi }} का पंचांग</h2><p>सभी मान {{ p.city }} में स्थानीय सूर्योदय के समय के अनुसार।{% if landing %}{% endif %}</p></div><div class="muted-tag">स्थान: {{ p.city }} · भारत</div></div>
 <div class="five-grid">
   <article class="factcard first"><div class="fact-icon">☾</div><span>तिथि</span><strong>{{ p.tithi }}</strong><small>{{ p.paksha }} · {{ p.tithiEnd }} तक</small></article>
   <article class="factcard"><div class="fact-icon">✺</div><span>वार</span><strong>{{ p.weekday }}</strong><small>सप्ताह का दिन</small></article>
@@ -12,55 +12,16 @@
 </div></section>
 {% endmacro %}
 {% if landing %}
-<style>
-.home-daily-priority{padding-top:1rem}
-.home-daily-card{padding:1.2rem;border:2px solid #bd7739;border-radius:1.2rem;background:linear-gradient(145deg,#fff8e9,#f5dfb5);color:#672c18;box-shadow:0 5px 18px #8a321d18}.home-card-brand{text-align:center;border-bottom:1px solid #dcb77c;padding-bottom:.7rem;margin-bottom:.8rem}.home-card-brand strong{display:block;font-size:1.8rem;color:#82331e}.home-card-brand span{display:block;font-weight:600}.home-card-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.8rem 0}.home-card-times div{background:#fffaf0;border-radius:.65rem;padding:.55rem;text-align:center}.home-card-times strong{display:block}
-.home-daily-card .kicker,.home-daily-card p{margin:0}
-.home-daily-card h1{color:inherit;font-size:clamp(1.65rem,4vw,2.45rem);letter-spacing:normal;margin:.14rem 0 .3rem}
-.home-daily-card a,.home-panchang-priority .section-heading a{text-decoration:underline;text-underline-offset:.15em}
-.home-daily-card .home-editorial-tip{border-block-start:1px solid var(--line);margin-block-start:.55rem;padding-block-start:.5rem}
-.home-daily-card .home-editorial-tip strong{display:block}
-.home-daily-card .home-deity-summary{margin-block-start:.5rem;font-size:.9rem}
-.home-panchang-priority#panchang{margin-block:1rem 1.2rem;padding-block:0}
-.home-panchang-priority .section-heading{margin-block-end:.55rem}
-.home-panchang-priority .section-heading h2{font-size:clamp(1.3rem,3vw,1.85rem)}
-.home-panchang-priority .section-heading p{margin:0}
-.home-panchang-priority .factcard{min-width:0;min-height:0;padding:.55rem .6rem;overflow-wrap:anywhere}
-.home-panchang-priority .factcard .fact-icon{display:none}
-.home-location-hero .hero-main h2{margin:.75rem 0 .35rem}
-#homeLocationForm{scroll-margin-top:6rem}
-@media(max-width:680px){
-.home-panchang-priority .five-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
-.home-panchang-priority .five-grid .first{grid-column:1/-1}
-.home-panchang-priority .section-heading .muted-tag{display:none}
-.home-panchang-priority .factcard strong{font-size:1rem;margin:0}
-}
-.home-daily-card,.home-daily-card p,.home-daily-card span,.home-daily-card h1,.home-daily-card strong,.home-daily-card .kicker,.home-daily-card .home-deity-summary{color:#542710!important}.home-daily-card a{color:#7b291a!important}.home-daily-card .td-photo-open{color:#fff!important}.home-card-times div{color:#542710!important;border:1px solid #dcb77c}.home-card-brand strong{color:#82331e!important}.home-daily-card .td-photo-open{display:inline-block;white-space:normal;max-width:100%}
-html body #td-city-card{background:#fff7e8!important;color:#482416!important;border:2px solid #b87938!important;border-radius:18px!important;max-width:none;margin:0 auto;padding:20px!important;color-scheme:light;box-shadow:0 8px 24px #0002}
-html body #td-city-card :is(h1,p,span,strong,div,small,.kicker){color:#482416!important}
-html body #td-city-card .home-card-brand{background:#792e20!important;border-radius:12px;padding:12px!important;margin-bottom:14px}
-html body #td-city-card .home-card-brand :is(span,strong){color:#fff5df!important}
-html body #td-city-card .home-card-times{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
-html body #td-city-card .home-card-times div{background:#f4e3c5!important;color:#482416!important;border:1px solid #d8b985!important;padding:10px 5px!important;font-size:13px!important}
-html body #td-city-card .home-card-times strong{font-size:15px!important;color:#482416!important;overflow-wrap:anywhere}
-html body #td-city-card a{color:#782e20!important}
-html body #td-city-card button{color:#fff!important;background:#792e20!important;font-size:14px!important}
-html body #td-city-card button[data-td-link-preview]{background:#176b42!important}
-@media(max-width:600px){html body #td-city-card{padding:12px!important}html body #td-city-card .home-card-times{grid-template-columns:repeat(2,minmax(0,1fr))}}
-html body #td-city-card{background:linear-gradient(135deg,#fffaf0,#f8e4bd)!important;padding:clamp(16px,3vw,32px)!important;border:1px solid #bd8b48!important;box-shadow:0 12px 36px #512a1920}
-html body #td-city-card .home-card-brand{background:linear-gradient(120deg,#702719,#a44824)!important;padding:18px!important;border:1px solid #c99b54}
-html body #td-city-card .home-card-brand strong{font-size:clamp(24px,4vw,36px)!important}
-html body #td-city-card .home-card-times div{background:#fffaf0!important;border-radius:10px!important}
-html body #td-city-card button{border:0;border-radius:10px;padding:12px 16px;margin:4px 4px 0 0;cursor:pointer}
-.home-daily-priority{padding-top:12px!important}
-</style>
 <section class="shell home-daily-priority" aria-labelledby="home-daily-heading">
   <div class="home-daily-card" id="td-city-card">
-    <div class="home-card-brand"><span>॥ ॐ श्री गणेशाय नमः ॥</span><strong>तिथि दर्शन</strong><span>📍 {{ p.city }}{% for city in cities if city.slug == p.citySlug %}{% for state in states if state.code == city.state %}, {{ state.name }}{% endfor %}{% endfor %}</span></div>
-    <p class="kicker">{{ p.dateHindi }} · {{ p.weekday }} · आज का व्रत और पर्व</p>
-    <h1 id="home-daily-heading">{% if festival %}{{ festival.title }}{% else %}आज की तिथि: {{ p.paksha }} {{ p.tithi }}{% endif %}</h1>
-    {% if festival %}<p>{{ festival.description }} <a href="#vishesh">व्रत और स्रोत देखें ↓</a></p>
-    {% else %}<p>आज के लिए संपादकीय सूची में कोई सत्यापित विशेष पर्व दर्ज नहीं है। <a href="/vrat-parv-365/">व्रत-पर्व कैलेंडर देखें</a></p>{% endif %}
+    <div class="home-card-brand">
+      <span>दैनिक हिंदू पंचांग</span>
+      <a href="#home-location-details" data-change-location>📍 {{ p.city }} · शहर बदलें</a>
+    </div>
+    <p class="kicker">{{ p.dateHindi }} · {{ p.weekday }}</p>
+    <h1 id="home-daily-heading">आज की तिथि · {{ p.paksha }} {{ p.tithi }}</h1>
+    {% if festival %}<p><strong>आज का व्रत / पर्व · {{ festival.title }}</strong> {{ festival.description }} <a href="#vishesh">व्रत और स्रोत देखें ↓</a></p>
+    {% else %}<p><strong>आज का व्रत / पर्व</strong> · कोई विशेष पर्व दर्ज नहीं है। <a href="/vrat-parv-365/">व्रत-पर्व कैलेंडर देखें</a></p>{% endif %}
     {% if p.date == '2026-12-04' %}
     <p class="home-editorial-tip" id="home-editorial-20261204" hidden><strong>आज की विशेष सलाह</strong> पारिवारिक मान्यता के अनुसार बड़े बेटे को ₹100–₹150 की दक्षिणा या उपहार दे सकते हैं। इसे शुभ माना जाता है, लेकिन यह वैकल्पिक पारिवारिक परंपरा है, कोई अनिवार्य धार्मिक नियम नहीं।</p>
     <script>
@@ -80,28 +41,30 @@ html body #td-city-card button{border:0;border-radius:10px;padding:12px 16px;mar
     {% endif %}
     <p><strong>वार का वैकल्पिक व्रत:</strong> {{ w.fast }}</p><p><strong>पूजा सुझाव:</strong> {{ w.puja }}</p><p class="home-deity-summary"><strong>वार की परंपरा:</strong> {{ w.deity }} · <span style="display:inline-block;width:1em;height:1em;border-radius:50%;border:1px solid #987;background:{{ w.color_hex }}"></span> वस्त्र रंग: {{ w.color }} · <a href="#aaj-ka-devta">आराधना और व्रत के सुझाव</a></p>
     <div class="home-card-times"><div>नक्षत्र<strong>{{ p.nakshatra }}</strong></div><div>तिथि समाप्ति<strong>{{ p.tithiEnd }}</strong></div><div>सूर्योदय<strong>{{ p.sunrise }}</strong></div><div>सूर्यास्त<strong>{{ p.sunset }}</strong></div><div>अभिजीत मुहूर्त<strong>{{ p.abhijit.start }} – {{ p.abhijit.end }}</strong></div><div>राहुकाल<strong>{{ p.rahu.start }} – {{ p.rahu.end }}</strong></div></div>
-    <button type="button" class="td-photo-open" data-td-photo-open>📷 शहर का पंचांग फोटो + लिंक</button>
-    <button type="button" class="td-photo-open" style="background:#176b42" data-td-link-preview>WhatsApp पर क्लिक करने योग्य कार्ड शेयर करें</button>
+    <div class="home-card-actions">
+      <button type="button" class="td-photo-open" data-td-photo-open>पंचांग फोटो शेयर करें</button>
+      <a class="home-whatsapp" href="https://wa.me/?text={{ ((canonical or '')|urlencode) }}" data-td-link-preview target="_blank" rel="noopener">WhatsApp पर पंचांग लिंक भेजें</a>
+    </div>
   </div>
 </section>
 <section class="shell content-section" aria-label="अपना स्थान चुनें"><details id="home-location-details"><summary>📍 {{ p.city }} · अपना स्थान बदलें</summary>    <form id="homeLocationForm" class="searchbox home-location-form" autocomplete="off" aria-label="राज्य और शहर चुनकर आज का पंचांग देखें">
       <div class="form-field">
-        <label for="homeStateSelect">1. अपना राज्य / केंद्रशासित प्रदेश</label>
+        <label for="homeStateSelect">अपना राज्य / केंद्रशासित प्रदेश</label>
         <select id="homeStateSelect" name="state" required aria-label="राज्य या केंद्रशासित प्रदेश चुनें">
           {% for state in states %}<option value="{{state.code}}" {% if state.code == (cities|selectattr('slug','equalto',p.citySlug)|map(attribute='state')|first) %}selected{% endif %}>{{state.name}}</option>{% endfor %}
         </select>
       </div>
       <div class="form-field home-city-field">
-        <label for="homeCitySearch">2. अपना शहर / कस्बा / गाँव</label>
+        <label for="homeCitySearch">अपना शहर / कस्बा / गाँव</label>
         <input id="homeCitySearch" name="city" type="search" placeholder="शहर का नाम लिखें या चुनें" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="homeCityResults" autocomplete="off" required>
         <div id="homeCityResults" class="home-city-results" role="listbox" aria-label="स्थान के सुझाव" hidden></div>
       </div>
-      <button type="submit" class="go-button">आज का पंचांग देखें <span>→</span></button>
+      <button type="submit" class="go-button">शहर सेव करें और पंचांग देखें</button>
     </form>
     <p id="homeLocationStatus" class="home-location-status" aria-live="polite" role="status">राज्य चुनें, फिर अपने शहर या कस्बे का नाम लिखें। भारत के स्थानों की सूची उपलब्ध कराई जा रही है…</p>
     <p class="home-location-explainer">सभी 36 राज्य/केंद्रशासित प्रदेश उपलब्ध हैं। <a href="/shehar/">राज्य और ज़िले के अनुसार पूरी सूची देखें ↗</a></p>
     <script type="application/json" id="homeDetailedCities">{{ cities|tojson }}</script>
-    <script src="/assets/home-location.js?v=4" defer></script>
+    <script src="/assets/home-location.js?v=5" defer></script>
 </details></section>
 {{ panchang_summary() }}
 {% endif %}
@@ -125,8 +88,8 @@ html body #td-city-card button{border:0;border-radius:10px;padding:12px 16px;mar
     <div class="panchang-action-row" aria-label="पंचांग के विकल्प">
       <button type="button" data-copy-page>लिंक कॉपी करें</button>
       <button type="button" data-share-page>पंचांग लिंक शेयर करें</button>
-      <button type="button" data-td-link-preview>फोटो वाला क्लिक करने योग्य लिंक शेयर करें</button>
-      <button type="button" data-td-photo-open>पंचांग फोटो शेयर करें</button>
+      {% if not landing %}<button type="button" data-td-link-preview>WhatsApp पर पंचांग लिंक भेजें</button>{% endif %}
+      {% if not landing %}<button type="button" data-td-photo-open>पंचांग फोटो शेयर करें</button>{% endif %}
       <button type="button" data-print-page>प्रिंट / PDF</button>
     </div>
   </div>
@@ -327,7 +290,6 @@ const d=document.getElementById('td-photo-data').dataset, dialog=document.getEle
 const caption='तिथि दर्शन | '+d.day+' | '+d.city+'\n'+d.tithi+'\n'+url;
 document.getElementById('td-photo-wa').href='https://wa.me/?text='+encodeURIComponent(caption);
 let file=null, objectUrl=null;
-function sessionStorageSafe(){try{return localStorage.getItem('td-location-confirmed')==='yes';}catch{return false;}}
 function makeCard(){
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
@@ -348,7 +310,6 @@ function makeCard(){
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image unavailable')),'image/png'));
 }
 async function open(){
- if(document.body.dataset.page==='home' && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
  if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
  if(file)return;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
  try{
@@ -358,14 +319,11 @@ async function open(){
  }catch(e){status.textContent='फोटो नहीं बन सकी। नीचे से वेबसाइट लिंक शेयर करें।';}
 }
 document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
-const datedUrl=url;
-document.querySelectorAll('[data-td-link-preview]').forEach(button=>button.addEventListener('click',async()=>{
-  if(document.body.dataset.page==='home' && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
-  try {
-    if(navigator.share){await navigator.share({url:datedUrl});return;}
-  }catch(e){if(e.name==='AbortError')return;}
-  window.location.href='https://wa.me/?text='+encodeURIComponent(datedUrl);
-}));
+const whatsappUrl=document.getElementById('td-photo-wa').href;
+document.querySelectorAll('[data-td-link-preview]').forEach(control=>{
+  if(control.tagName==='A')control.href=whatsappUrl;
+  else control.addEventListener('click',()=>window.open(whatsappUrl,'_blank','noopener'));
+});
 
 document.getElementById('td-photo-close').addEventListener('click',()=>{if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
 function download(){if(!file)return;const a=document.createElement('a');a.href=objectUrl;a.download=file.name;document.body.appendChild(a);a.click();a.remove();status.textContent='फोटो सेव करें और WhatsApp में My status से चुनें।';}
@@ -376,5 +334,5 @@ document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{
 </script>
 
 <script id="tithi-civil-segments" type="application/json">{{p.tithiTimelineJson|safe}}</script>
-<script src="/assets/freshness.js?v=2" defer></script>
+<script src="/assets/freshness.js?v=3" defer></script>
 {% endblock %}

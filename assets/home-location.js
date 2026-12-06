@@ -5,6 +5,7 @@
   const form = document.getElementById('homeLocationForm');
   if (!form) return;
 
+  const details = document.getElementById('home-location-details');
   const state = document.getElementById('homeStateSelect');
   const input = document.getElementById('homeCitySearch');
   const listbox = document.getElementById('homeCityResults');
@@ -24,7 +25,11 @@
   let active = -1;
   let currentChoices = [];
   const cached = new Map();
-  const normalize = s => String(s || '').normalize('NFKC').toLocaleLowerCase('hi-IN').trim();
+  const normalize = s => String(s || '').normalize('NFD')
+    .replace(/(\p{Script=Latin})\p{Mark}+/gu, '$1').normalize('NFC').toLocaleLowerCase('hi-IN').trim();
+  // These common Hindi spellings are missing in the upstream Uttar Pradesh catalog.
+  const aliases = {'1270370':'हरदोई','1253747':'उन्नाव','1256755':'शाहाबाद','1256753':'शाहाबाद'};
+  const hindiName = place => place[6] || aliases[place[0]] || '';
   const setNotice = message => { if (notice) notice.textContent = message; };
   const closeList = () => {
     listbox.hidden = true;
@@ -43,19 +48,20 @@
       }
     });
   };
-  const displayName = place => place[6] ? place[6]+' ('+place[1]+')' : place[1];
+  const displayName = place => hindiName(place) ? hindiName(place)+' ('+place[1]+')' : place[1];
   const lookupDetailed = place => {
     for (const city of detailedCities) {
       if (city.state !== state.value) continue;
       if (normalize(city.english) !== normalize(place[1]) &&
-          normalize(city.name) !== normalize(place[6]) &&
-          normalize(city.english) !== normalize(place[6])) continue;
+          normalize(city.name) !== normalize(hindiName(place)) &&
+          normalize(city.english) !== normalize(hindiName(place))) continue;
       if (Math.abs(Number(city.lat)-Number(place[3])) < .32 &&
           Math.abs(Number(city.lon)-Number(place[4])) < .32) return city;
     }
     return null;
   };
   const choose = place => {
+    clearTimeout(debounce);
     selected = {place, code:state.value};
 
     input.value = displayName(place);
@@ -101,18 +107,20 @@
   }
 
   function render() {
-    if (!currentData.length || document.activeElement!==input) return;
+    if (selected || !currentData.length || document.activeElement!==input) return;
     const q = normalize(input.value);
+    const exact = [];
     const result = [];
     let count = 0;
     // State shards are population-sorted. Empty query shows important towns first.
     for(const p of currentData){
-      if(q && !normalize(p[1]).includes(q) && !normalize(p[6]).includes(q) &&
+      if(q && !normalize(p[1]).includes(q) && !normalize(hindiName(p)).includes(q) &&
                !normalize(p[2]).includes(q)) continue;
       count++;
-      if(result.length<12) result.push(p);
+      const bucket = q && [p[1], hindiName(p)].some(name => normalize(name) === q) ? exact : result;
+      if(bucket.length<12) bucket.push(p);
     }
-    openChoices(result,count);
+    openChoices([...exact, ...result].slice(0, 12),count);
   }
 
   async function getState(code){
@@ -127,7 +135,7 @@
     return payload.places;
   }
 
-  async function loadState(){
+  async function loadState(restoreId){
     const call=++fetchCounter;
     selected=null;
     currentData=[];
@@ -144,6 +152,10 @@
       input.disabled=false;
       submit.disabled=false;
       setNotice(state.options[state.selectedIndex].text+' के '+places.length.toLocaleString('en-IN')+' स्थान उपलब्ध हैं। शहर का नाम लिखें या चुनें।');
+      if(restoreId){
+        const place=places.find(item=>String(item[0])===String(restoreId));
+        if(place)choose(place);
+      }
     }catch(error){
       if(call!==fetchCounter)return;
       setNotice((error?.message || 'डेटा अभी उपलब्ध नहीं है।')+'  सभी शहर खोजें: /shehar/');
@@ -154,6 +166,7 @@
   input.addEventListener('focus',render);
   input.addEventListener('input',()=>{
     selected=null;
+    closeList();
     clearTimeout(debounce);
     debounce=setTimeout(render,95);
   });
@@ -162,7 +175,7 @@
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
       if(listbox.hidden){render();e.preventDefault();return;}
       e.preventDefault();
-      setActive(active+(e.key==='ArrowDown'?1:-1));
+      setActive(active<0 ? (e.key==='ArrowDown'?0:currentChoices.length-1) : active+(e.key==='ArrowDown'?1:-1));
     }
     if(e.key==='Enter'&&!listbox.hidden){
       const item=currentChoices[active];
@@ -181,7 +194,7 @@
     if(!selected || selected.code!==state.value){
       const q=normalize(input.value);
       if(q){
-        const matches=currentData.filter(p=>normalize(p[1])===q||normalize(p[6])===q||
+        const matches=currentData.filter(p=>normalize(p[1])===q||normalize(hindiName(p))===q||
                                             normalize(displayName(p))===q);
         if(matches.length===1) selected={place:matches[0],code:state.value};
       }
@@ -193,7 +206,7 @@
       return;
     }
     const city=lookupDetailed(selected.place);
-    try{localStorage.setItem('td-home-place',JSON.stringify({state:state.value,id:String(selected.place[0]),slug:city?.slug||null}));localStorage.setItem('td-location-confirmed','yes');}catch{}
+    try{localStorage.setItem('td-home-place',JSON.stringify({state:state.value,id:String(selected.place[0]),slug:city?.slug||null,name:city?.name||hindiName(selected.place)||selected.place[1]}));}catch{}
     if(city&&/^[a-z-]+$/.test(city.slug)){
       window.TithiPrefs?.set({preferred_city:city.slug});
       void showAtHome('/shehar/'+city.slug+'/');
@@ -202,15 +215,28 @@
     void showAtHome('/sthan/?state='+encodeURIComponent(state.value)+'&id='+encodeURIComponent(selected.place[0]));
   });
 
-  let saved=null;try{saved=JSON.parse(localStorage.getItem('td-home-place')||'null');}catch{}
+  const saved=window.TithiPrefs?.getHomePlace?.();
   if(saved&&[...state.options].some(o=>o.value===saved.state))state.value=saved.state;
   const preferred=window.TithiPrefs?.get()?.preferred_city;
-  if(document.body.dataset.page==='home' && !new URLSearchParams(location.search).has('changeLocation')){
+  const changing = new URLSearchParams(location.search).has('changeLocation');
+  if(document.body.dataset.page==='home' && !changing){
     const target=saved?.slug && /^[a-z-]+$/.test(saved.slug)?'/shehar/'+saved.slug+'/':
       saved && /^[A-Z]{2}$/.test(saved.state) && /^\d+$/.test(saved.id)?'/sthan/?state='+saved.state+'&id='+saved.id:
       preferred && preferred!=='delhi' && /^[a-z-]+$/.test(preferred)?'/shehar/'+preferred+'/':null;
-    if(target && target.startsWith('/shehar/')){void showAtHome(target);return;}
-    if(target && target.startsWith('/sthan/')){void showAtHome(target);return;}
+    if(target && target !== '/shehar/delhi/'){location.replace(target);return;}
   }
-  void loadState().then(()=>{if(saved&&saved.state===state.value&&!selected){const p=currentData.find(p=>String(p[0])===String(saved.id));if(p)choose(p);}});
+  let pickerLoaded=false;
+  function startPicker(){
+    if(pickerLoaded)return;
+    pickerLoaded=true;
+    void loadState(saved?.state===state.value ? saved.id : null);
+  }
+  details.addEventListener('toggle',()=>{if(details.open)startPicker();});
+  document.querySelector('[data-change-location]')?.addEventListener('click',()=>{
+    details.open=true;
+    startPicker();
+    state.focus();
+  });
+  if(changing || location.hash==='#home-location-details')details.open=true;
+  if(details.open)startPicker();
 })();

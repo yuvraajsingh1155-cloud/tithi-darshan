@@ -121,7 +121,8 @@
   function updateCity(){
     const slug=window.TithiPrefs?.get()?.preferred_city||'delhi';
     const text=$('header-city-label');
-    if(text)text.textContent=cityNames[slug]||'पंचांग';
+    const place=window.TithiPrefs?.getHomePlace?.();
+    if(text)text.textContent=place?.name || cityNames[slug] || 'पंचांग';
   }
   const profile=$('header-profile');
   const trigger=$('header-profile-trigger');

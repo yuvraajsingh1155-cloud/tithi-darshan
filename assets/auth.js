@@ -9,15 +9,6 @@
   const authMessage = $('auth-message'), profileMessage = $('profile-message');
   const msg = (node, text) => {node.textContent = text;};
   let client, mode = 'signin', currentUser = null, userLoadVersion = 0;
-  if (!window.supabase?.createClient) {
-    msg(authMessage, 'लॉगिन लाइब्रेरी अभी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचकर पेज रीफ्रेश करें।');
-    $('auth-submit').disabled = true;
-    return;
-  }
-  client = window.supabase.createClient(url, publishableKey, {
-    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
-  });
-  window.TithiSupabaseClient=client;
   // Password reveal controls are explicit, keyboard-accessible and never log values.
   for(const [passwordId,buttonId] of [
     ['auth-password','toggle-auth-password'],
@@ -32,6 +23,15 @@
       button.setAttribute('aria-pressed',String(showing));
     });
   }
+  if (!window.supabase?.createClient) {
+    msg(authMessage, 'लॉगिन लाइब्रेरी अभी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचकर पेज रीफ्रेश करें।');
+    $('auth-submit').disabled = true;
+    return;
+  }
+  client = window.supabase.createClient(url, publishableKey, {
+    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+  });
+  window.TithiSupabaseClient=client;
   const googleButton = $('google-signin');
   const googleStatus = $('google-provider-status');
   if (googleButton) {

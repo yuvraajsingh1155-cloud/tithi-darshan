@@ -21,10 +21,10 @@ def test_manifest_has_generated_192_and_512_png_app_icons():
 
 def test_sw_excludes_private_and_time_sensitive_pages():
     sw=(DIST/'sw.js').read_text(encoding='utf-8')
-    assert 'tithi-public-v3' in sw
+    assert 'tithi-public-v4' in sw
     for route in ('/mera-account/','/settings/','/kundli-milan/'):
         assert route in sw
-    for route in ('/calendar/','/panchang/','/shehar/','/rashifal/'):
+    for route in ('/calendar/','/panchang/','/shehar/','/sthan/','/rashifal/'):
         assert route in sw
     assert 'isSensitive(url.pathname)' in sw
     assert "url.origin!==self.location.origin" in sw

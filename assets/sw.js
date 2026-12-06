@@ -1,9 +1,9 @@
 /* Tithi Darshan PWA: public editorial content offline, never yesterday as today. */
-const CACHE='tithi-public-v3';
+const CACHE='tithi-public-v4';
 const SHELL=['/offline/','/assets/style.css','/assets/premium.css',
   '/assets/site.js','/assets/preferences.js','/assets/favicon.svg'];
 const PRIVATE=['/mera-account/','/settings/','/kundli-milan/','/api/','/admin/'];
-const TIME_SENSITIVE=['/','/calendar/','/ekadashi/','/shehar/','/panchang/','/rashifal/'];
+const TIME_SENSITIVE=['/','/calendar/','/ekadashi/','/shehar/','/sthan/','/panchang/','/rashifal/'];
 const isSensitive=pathname=>TIME_SENSITIVE.some(prefix=>prefix==='/'?pathname==='/':pathname.startsWith(prefix));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)));
