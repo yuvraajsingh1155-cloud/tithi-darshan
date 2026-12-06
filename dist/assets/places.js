@@ -201,7 +201,7 @@
         try{
           if(document.fonts)await document.fonts.ready;
           const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
-          const ctx=canvas.getContext('2d');ctx.fillStyle='#fff0cf';ctx.fillRect(0,0,1080,1350);
+          const ctx=canvas.getContext('2d');ctx.fillStyle='#fff0cf';ctx.fillRect(0,0,canvas.width,canvas.height);
           ctx.strokeStyle='#a74a25';ctx.lineWidth=6;ctx.strokeRect(30,30,1020,1860);
           ctx.textAlign='center';ctx.fillStyle='#82331e';
           const line=(t,y,size)=>{ctx.font='600 '+size+'px Hind, "Noto Sans Devanagari", sans-serif';ctx.fillText(t,540,y,960);};
