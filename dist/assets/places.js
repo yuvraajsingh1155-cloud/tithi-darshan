@@ -182,6 +182,32 @@
       put('place-rahu',clock(rahu)+' – '+clock((rahu+daylight/8)%24));
       put('place-date',d);
       document.getElementById('place-results').hidden = false;
+      const actions=document.createElement('div');
+      actions.className='panchang-action-row';
+      const link=new URL('/sthan/',location.origin);link.searchParams.set('state',state);link.searchParams.set('id',id);
+      const name=(p[6]||p[1])+' · '+(p[2]||state);
+      const caption='तिथि दर्शन | '+name+' | '+d+'\n'+seg.paksha+' '+seg.tithi+'\nस्थानीय समय अनुमानित: सूर्योदय '+clock(rise)+' · सूर्यास्त '+clock(set)+'\n'+link.href;
+      const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actions.append(b);};
+      button('WhatsApp पर स्थानीय पंचांग भेजें',()=>{location.href='https://wa.me/?text='+encodeURIComponent(caption);});
+      button('स्थानीय पंचांग फोटो शेयर करें',async()=>{
+        try{
+          if(document.fonts)await document.fonts.ready;
+          const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
+          const ctx=canvas.getContext('2d');ctx.fillStyle='#fff0cf';ctx.fillRect(0,0,1080,1350);
+          ctx.strokeStyle='#a74a25';ctx.lineWidth=6;ctx.strokeRect(30,30,1020,1290);
+          ctx.textAlign='center';ctx.fillStyle='#82331e';
+          const line=(t,y,size)=>{ctx.font='600 '+size+'px Hind, "Noto Sans Devanagari", sans-serif';ctx.fillText(t,540,y,960);};
+          line('ॐ तिथि दर्शन',130,76);line('स्थानीय पंचांग',230,58);line(name,330,52);line(d,410,44);
+          line(seg.paksha+' '+seg.tithi,540,65);line('सूर्योदय: '+clock(rise),680,48);line('सूर्यास्त: '+clock(set),780,48);
+          line('राहुकाल: '+clock(rahu)+' – '+clock((rahu+daylight/8)%24),890,43);
+          line('स्थानीय सौर समय अनुमानित है',1050,38);line('hindu-tithi-darshan.pages.dev',1200,38);
+          const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('फोटो नहीं बनी');
+          const file=new File([blob],'tithi-darshan-'+id+'-'+d+'.png',{type:'image/png'});
+          if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:caption});return;}
+          const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+        }catch(e){if(e.name!=='AbortError')put('place-error','फोटो शेयर नहीं हुई। स्थानीय पंचांग लिंक भेजें।');}
+      });
+      document.getElementById('place-results').append(actions);
       if (error) error.textContent = 'खगोलीय तिथि: पूर्व-गणना · स्थानीय सूर्योदय/राहुकाल: अनुमानित।';
     } catch (e) {
       if (error) error.textContent = e.message || 'स्थान का संदर्भ समय उपलब्ध नहीं है।';
