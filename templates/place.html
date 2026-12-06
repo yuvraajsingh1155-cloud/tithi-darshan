@@ -1,21 +1,42 @@
 {% extends 'base.html' %}
 {% block content %}
-<style>#place-summary{border:1px solid #b88239;border-radius:18px;padding:clamp(14px,3vw,28px);background:var(--cream);color:var(--ink)}#place-daily{padding:1rem;border-radius:12px;border:1px solid #b88239;margin-bottom:1rem}#place-daily p{margin:.4rem 0}#place-summary .five-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.6rem}</style>
-<section class="shell content-section">
- <div class="astro-panel" id="place-summary" aria-live="polite"><h2 id="place-name">स्थान की जानकारी खुल रही है…</h2><p id="place-meta"></p><p id="place-error" role="status"></p>
- <div id="place-results" hidden><div id="place-daily"><h3>आज का व्रत एवं आराधना</h3><p id="place-festival"></p><p id="place-deity"></p><p id="place-color"></p><p id="place-puja"></p></div>
-  <div class="five-grid">
-    <article class="factcard"><span>सूर्योदय (अनुमानित)</span><strong id="place-sunrise"></strong></article>
-    <article class="factcard"><span>सूर्यास्त (अनुमानित)</span><strong id="place-sunset"></strong></article>
-    <article class="factcard"><span>सूर्योदय की तिथि</span><strong id="place-tithi"></strong></article>
-    <article class="factcard"><span>राहुकाल (अनुमानित)</span><strong id="place-rahu"></strong></article>
-    <article class="factcard"><span>पंचांग की तारीख</span><strong id="place-date"></strong></article>
+<style>
+#td-city-card .place-hero-meta{margin:.48rem 0 0;color:#ffe2bb;font-size:.88rem}
+#td-city-card .place-hero-meta:empty{display:none}
+#td-city-card .place-guide{margin:1rem 0;padding:.75rem;border:1px solid var(--daily-line);border-radius:.6rem}
+#td-city-card .place-guide summary{cursor:pointer;font-weight:700}
+#td-city-card .place-guide p{margin:.45rem 0}
+#td-city-card .place-times{margin-block:.75rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+#td-city-card .place-times strong{display:block}
+#td-city-card .place-footer{margin:.85rem 0 0}
+</style>
+<section class="shell home-daily-priority" aria-labelledby="place-name">
+ <div class="home-daily-card" id="td-city-card">
+  <div class="home-hero">
+   <img class="home-hero-image" src="/assets/devotional/temple.webp" width="512" height="512" alt="" fetchpriority="high">
+   <div class="home-hero-content">
+    <div class="home-card-brand"><span>स्थानीय पंचांग</span><a href="/?changeLocation=1" data-change-location>दूसरा राज्य या शहर चुनें</a></div>
+    <p class="kicker" id="place-date"></p>
+    <h1 id="place-name">स्थानीय पंचांग लोड हो रहा है…</h1>
+    <p class="place-hero-meta" id="place-meta"></p>
+    <p class="home-festival" id="place-tithi" hidden></p>
+   </div>
+  </div>
+  <div class="home-daily-tools">
+   <p id="place-error" role="status"></p>
+ <div id="place-results" hidden><strong id="place-festival"></strong>
+  <div class="home-card-times place-times">
+    <div>सूर्योदय<strong id="place-sunrise"></strong></div>
+    <div>सूर्यास्त<strong id="place-sunset"></strong></div>
+    <div>राहुकाल<strong id="place-rahu"></strong></div>
+  </div>
+  <details class="place-guide"><summary>पूजा सुझाव और वार की परंपरा</summary><p id="place-deity"></p><p id="place-color"></p><p id="place-puja"></p></details>
+ </div>
+ <p class="astro-small place-footer">महत्वपूर्ण: यह लोकेशन आधारित <strong>प्रारंभिक संदर्भ</strong> है; सूर्योदय/सूर्यास्त की गणना सामान्य क्षितिज और अनुमानित वातावरण पर आधारित है। ऊँचाई, पर्वत, द्वीप, क्षितिज और मौसम से वास्तविक दृश्य समय बदल सकता है। विशेष व्रत, शादी, पारण या अनुष्ठान के लिए स्थानीय प्रामाणिक पंचांग की पुष्टि करें।</p>
+ <p class="place-footer"><a href="/vidhi/">गणना विधि पढ़ें ↗</a></p>
+ <p class="astro-small">स्थान स्रोत: <a href="https://www.geonames.org/export/" rel="nofollow noopener" target="_blank">GeoNames India gazetteer (CC BY 4.0)</a>। यह सरकारी Census Towns की संपूर्ण और आधिकारिक सूची नहीं है।</p>
   </div>
  </div>
- <p class="astro-small">महत्वपूर्ण: यह लोकेशन आधारित <strong>प्रारंभिक संदर्भ</strong> है; सूर्योदय/सूर्यास्त की गणना सामान्य क्षितिज और अनुमानित वातावरण पर आधारित है। ऊँचाई, पर्वत, द्वीप, क्षितिज और मौसम से वास्तविक दृश्य समय बदल सकता है। विशेष व्रत, शादी, पारण या अनुष्ठान के लिए स्थानीय प्रामाणिक पंचांग की पुष्टि करें।</p>
- <p><a class="outline-button" href="/?changeLocation=1">दूसरा राज्य या शहर चुनें ↗</a> <a class="outline-button" href="/vidhi/">गणना विधि पढ़ें ↗</a></p>
- <p class="astro-small">स्थान स्रोत: <a href="https://www.geonames.org/export/" rel="nofollow noopener" target="_blank">GeoNames India gazetteer (CC BY 4.0)</a>। यह सरकारी Census Towns की संपूर्ण और आधिकारिक सूची नहीं है।</p>
- </div>
 </section>
-<script type="application/json" id="place-weekday-guide">{{ weekday_guide|tojson }}</script><script type="application/json" id="place-festivals">{{ festivals|tojson }}</script><script src="/assets/status-card.js?v=1" defer></script><script src="/assets/places.js?v=6" defer></script>
+<script type="application/json" id="place-weekday-guide">{{ weekday_guide|tojson }}</script><script type="application/json" id="place-festivals">{{ festivals|tojson }}</script><script src="/assets/status-card.js?v=1" defer></script><script src="/assets/places.js?v=7" defer></script>
 {% endblock %}

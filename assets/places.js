@@ -156,7 +156,9 @@
       const data = await getState(state);
       const p = data.places.find(row => row[0] === id);
       if (!p) throw Error('यह स्थान सूची में नहीं मिला।');
-      put('place-name',(p[6] ? p[6]+' · ' : '')+p[1]);
+      const saved = window.TithiPrefs?.getHomePlace?.();
+      const localName = (saved?.state === state && saved?.id === id && saved?.name) || p[6] || p[1];
+      put('place-name',localName);
       put('place-meta',(p[2] ? 'ज़िला: '+p[2]+' · ' : '')+
         'निर्देशांक: '+p[3]+', '+p[4]+' · भारत');
       const requested=url.get('date');
@@ -186,14 +188,15 @@
       const rahu = (rise + (eighth-1)*daylight/8)%24;
       put('place-sunrise',clock(rise));
       put('place-sunset',clock(set));
-      put('place-tithi',seg.paksha+' '+seg.tithi);
+      put('place-tithi','सूर्योदय की तिथि · '+seg.paksha+' '+seg.tithi);
+      document.getElementById('place-tithi').hidden = false;
       put('place-rahu',clock(rahu)+' – '+clock((rahu+daylight/8)%24));
       put('place-date',d);
       document.getElementById('place-results').hidden = false;
       const actions=document.createElement('div');
-      actions.className='panchang-action-row';
+      actions.className='home-card-actions';
       const link=new URL('/sthan/',location.origin);link.searchParams.set('state',state);link.searchParams.set('id',id);link.searchParams.set('date',d);
-      const name=(p[6]||p[1])+' · '+(p[2]||state);
+      const name=localName+' · '+(p[2]||state);
       const caption='तिथि दर्शन | '+name+' | '+d+'\n'+seg.paksha+' '+seg.tithi+'\nस्थानीय समय अनुमानित: सूर्योदय '+clock(rise)+' · सूर्यास्त '+clock(set)+'\n'+link.href;
       const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actions.append(b);};
       button('WhatsApp पर स्थानीय पंचांग भेजें',()=>{location.href='https://wa.me/?text='+encodeURIComponent(caption);});
@@ -208,6 +211,8 @@
           const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
         }catch(e){if(e.name!=='AbortError')put('place-error','फोटो शेयर नहीं हुई। स्थानीय पंचांग लिंक भेजें।');}
       });
+      actions.lastElementChild.classList.add('td-photo-open');
+      actions.prepend(actions.lastElementChild);
       document.getElementById('place-results').append(actions);
       if (error) error.textContent = 'खगोलीय तिथि: पूर्व-गणना · स्थानीय सूर्योदय/राहुकाल: अनुमानित।';
     } catch (e) {
