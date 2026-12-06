@@ -172,19 +172,9 @@
   document.addEventListener('click',e=>{
     if(!form.contains(e.target))closeList();
   });
-  async function showAtHome(target){
-    const main=document.getElementById('main-content');
-    main?.setAttribute('aria-busy','true');
-    setNotice('आपके स्थान का पंचांग लोड हो रहा है…');
-    try{
-      const response=await fetch(target,{cache:'no-cache'});
-      if(!response.ok)throw Error('स्थान का पंचांग उपलब्ध नहीं है।');
-      const html=await response.text();
-      const parsed=new DOMParser().parseFromString(html,'text/html');
-      if(!parsed.querySelector('main')||!['city','location'].includes(parsed.body.dataset.page))throw Error('स्थान का पृष्ठ मान्य नहीं है।');
-      history.replaceState({tdPlace:target},'','/');
-      document.open();document.write(html);document.close();
-    }catch(e){main?.removeAttribute('aria-busy');setNotice('चुना हुआ स्थान सुरक्षित है। पंचांग लोड नहीं हुआ; दोबारा प्रयास करें।');}
+  function showAtHome(target){
+    // Navigate normally so scripts, canonical metadata and city-specific sharing initialize correctly.
+    window.location.assign(target);
   }
   form.addEventListener('submit',e=>{
     e.preventDefault();
@@ -219,7 +209,7 @@
     const target=saved?.slug && /^[a-z-]+$/.test(saved.slug)?'/shehar/'+saved.slug+'/':
       saved && /^[A-Z]{2}$/.test(saved.state) && /^\d+$/.test(saved.id)?'/sthan/?state='+saved.state+'&id='+saved.id:
       preferred && preferred!=='delhi' && /^[a-z-]+$/.test(preferred)?'/shehar/'+preferred+'/':null;
-    if(target && target.startsWith('/shehar/') && target!=='/shehar/delhi/'){void showAtHome(target);return;}
+    if(target && target.startsWith('/shehar/')){void showAtHome(target);return;}
     if(target && target.startsWith('/sthan/')){void showAtHome(target);return;}
   }
   void loadState().then(()=>{if(saved&&saved.state===state.value&&!selected){const p=currentData.find(p=>String(p[0])===String(saved.id));if(p)choose(p);}});
