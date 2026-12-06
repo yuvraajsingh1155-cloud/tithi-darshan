@@ -20,6 +20,11 @@ with sync_playwright() as playwright:
         page.goto(BASE, wait_until="domcontentloaded")
         card = page.locator("#td-city-card")
         expect(card).to_be_visible()
+        details = page.locator("#home-explore")
+        expect(details.locator("#panchang")).to_be_hidden()
+        details.locator("summary").first.click()
+        expect(details.locator("#panchang")).to_be_visible()
+        details.locator("summary").first.click()
         expect(card.locator("h1")).to_contain_text("आज की तिथि")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         colors = []

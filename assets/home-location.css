@@ -78,3 +78,31 @@ html[data-theme] #td-city-card{
   .home-panchang-priority .factcard strong{font-size:1rem;margin:0}
 }
 @media(max-width:420px){.home-card-actions > *{flex:1 1 100%}}
+
+/* Keep the daily essentials in view and expand the reference sections on demand. */
+html[data-theme] #td-city-card{
+  background:var(--td-readable-card);
+  background-image:linear-gradient(150deg,var(--td-readable-card),var(--td-readable-callout));
+  padding:clamp(1rem,3.5vw,2.5rem);
+}
+.shell:is(.home-daily-priority,.home-location-section,.home-explore){max-width:860px}
+.home-location-section,.home-explore{margin-block: .65rem}
+.home-explore{border:1px solid var(--td-readable-line);border-radius:.75rem;padding:.75rem 1rem;background:var(--td-readable-card)}
+.home-explore > summary{cursor:pointer;font-weight:700}
+.home-explore[open] > summary{margin-bottom:.75rem}
+.home-festival{display:flex;gap:.4rem .75rem;flex-wrap:wrap;align-items:baseline}
+.home-festival span,.home-card-times dt{color:var(--td-readable-muted)}
+.home-card-times dd{margin:0;color:var(--td-readable-ink);font-weight:700}
+#td-city-card .home-card-actions :is(.home-whatsapp,.home-copy){
+  background:transparent;color:var(--td-readable-link);border-color:transparent;
+}
+#td-city-card .current-tithi-card{margin:.65rem 0 0;padding:.55rem 0 0;border:0;border-top:1px solid var(--td-readable-line);border-radius:0;background:transparent;box-shadow:none}
+#td-city-card :is(#current-tithi-detail,#current-tithi-next){font-size:.84rem}
+@media(max-width:680px){
+  .home-card-times{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-card-times div{padding:.45rem;font-size:.82rem}
+}
+@media(max-width:420px){
+  .home-card-actions > [data-td-photo-open]{flex:1 1 100%}
+  .home-card-actions > :is(.home-whatsapp,.home-copy){flex:1 1 0}
+}
