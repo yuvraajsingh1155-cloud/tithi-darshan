@@ -401,7 +401,7 @@
 <p>यदि WhatsApp फोटो के साथ लिंक नहीं लेता है, लिंक कॉपी करके कैप्शन या अलग टेक्स्ट स्टेटस में लगाएँ।</p>
 </dialog>
 <div id="td-photo-data" hidden
- data-date="2027-01-17" data-day="17 जनवरी 2027 · रविवार" data-city="लेह"
+ data-date="2027-01-17" data-day="17 जनवरी 2027 · रविवार" data-city="लेह, लद्दाख"
  data-tithi="शुक्ल पक्ष नवमी" data-end="12:27 (दोपहर)" data-nakshatra="भरणी" data-yoga="साध्य" data-karana="कौलव"
  data-sunrise="07:24 (सुबह)" data-sunset="05:34 (शाम)" data-rahu="04:18 (शाम) – 05:34 (शाम)"
  data-festival="विशेष सत्यापित पर्व दर्ज नहीं"
@@ -409,10 +409,11 @@
 <script>
 (() => {
 'use strict';
-const d=document.getElementById('td-photo-data').dataset, dialog=document.getElementById('td-photo-dialog'), preview=document.getElementById('td-photo-preview'), status=document.getElementById('td-photo-status'), share=document.getElementById('td-photo-share'), save=document.getElementById('td-photo-save'), url='https://hindu-tithi-darshan.pages.dev/';
+const d=document.getElementById('td-photo-data').dataset, dialog=document.getElementById('td-photo-dialog'), preview=document.getElementById('td-photo-preview'), status=document.getElementById('td-photo-status'), share=document.getElementById('td-photo-share'), save=document.getElementById('td-photo-save'), url=new URL('/panchang/'+encodeURIComponent("leh")+'/'+encodeURIComponent(d.date)+'/',location.origin).href;
 const caption='तिथि दर्शन | '+d.day+' | '+d.city+'\n'+d.tithi+'\n'+url;
 document.getElementById('td-photo-wa').href='https://wa.me/?text='+encodeURIComponent(caption);
 let file=null, objectUrl=null;
+function sessionStorageSafe(){try{return localStorage.getItem('td-location-confirmed')==='yes';}catch{return false;}}
 function makeCard(){
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
@@ -433,17 +434,19 @@ function makeCard(){
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image unavailable')),'image/png'));
 }
 async function open(){
+ if(document.getElementById('homeLocationForm') && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
  if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
  if(file)return;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
  try{
  if(document.fonts)await Promise.all([document.fonts.load('500 42px Hind','तिथि दर्शन'),document.fonts.load('700 76px Hind','तिथि दर्शन')]).catch(()=>{});
- const blob=await makeCard();file=new File([blob],'tithi-darshan-'+d.date+'.png',{type:'image/png'});
+ const blob=await makeCard();file=new File([blob],'tithi-darshan-'+"leh"+'-'+d.date+'.png',{type:'image/png'});
  if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(blob);preview.src=objectUrl;preview.hidden=false;save.disabled=false;share.disabled=false;status.textContent='फोटो तैयार है।';
  }catch(e){status.textContent='फोटो नहीं बन सकी। नीचे से वेबसाइट लिंक शेयर करें।';}
 }
 document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
-const datedUrl=url+'panchang/'+encodeURIComponent(document.body.dataset.city||'delhi')+'/'+encodeURIComponent(d.date)+'/';
+const datedUrl=url;
 document.querySelectorAll('[data-td-link-preview]').forEach(button=>button.addEventListener('click',async()=>{
+  if(document.getElementById('homeLocationForm') && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
   try {
     if(navigator.share){await navigator.share({url:datedUrl});return;}
   }catch(e){if(e.name==='AbortError')return;}
@@ -471,7 +474,7 @@ document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{
       <div><h2>अनुभव</h2><a href="/devi-devta/">देव दर्शन</a><a href="/kundli-milan/">कुंडली मिलान</a><a href="/rashifal/">राशिफल</a><a href="/lekh/">लेख पढ़ें</a></div>
       <div><h2>हमारे बारे में</h2><a href="/jankari/hamare-bare-mein/">परिचय</a><a href="/vidhi/">गणना पद्धति</a><a href="/jankari/gopniyata-neeti/">गोपनीयता</a><a href="/jankari/seva-ki-sharten/">उपयोग की शर्तें</a><a href="/jankari/sampark/">संपर्क</a></div>
     </div>
-    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T03:10:00+00:00">2026-12-06T03:10:00+00:00</time> UTC</span></div>
+    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T05:49:05+00:00">2026-12-06T05:49:05+00:00</time> UTC</span></div>
   </div></footer>
   <dialog id="td-search-dialog" class="td-search-dialog" aria-labelledby="td-search-heading">
     <div class="td-command-head"><div><span class="kicker">तिथि दर्शन • Quick Search</span><h2 id="td-search-heading">क्या जानना चाहते हैं?</h2></div>
