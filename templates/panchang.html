@@ -275,7 +275,7 @@
 {% endif %}
 {% include 'status-card-dialog.html' %}
 <div id="td-photo-data" hidden
- data-date="{{ p.date }}" data-day="{{ p.dateHindi }} · {{ p.weekday }}" data-city="{{ p.city }}{% for city in cities if city.slug == p.citySlug %}{% for state in states if state.code == city.state %}, {{ state.name }}{% endfor %}{% endfor %}"
+ data-date="{{ p.date }}" data-day="{{ p.dateHindi }} · {{ p.weekday }}" data-city="{{ p.city }}{% for city in cities if city.slug == p.citySlug %}{% for state in states if state.code == city.state and state.name != p.city %}, {{ state.name }}{% endfor %}{% endfor %}"
  data-tithi="{{ p.paksha }} {{ p.tithi }}" data-end="{{ p.tithiEnd }}"
  data-abhijit="{{ p.abhijit.start }} – {{ p.abhijit.end }}" data-sunrise="{{ p.sunrise }}" data-sunset="{{ p.sunset }}" data-rahu="{{ p.rahu.start }} – {{ p.rahu.end }}"
  data-festival="{{ festival.title if festival else w.fast }}"
