@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% block content %}
 {% set w = p.weekdayTip %}
-{% macro panchang_summary() %}<section class="shell content-section{% if page_type == 'home' %} home-panchang-priority{% endif %}" id="panchang"><div class="section-heading"><div><span class="kicker">पंचांग के पाँच अंग</span><h2>{{ p.dateHindi }} का पंचांग</h2><p>सभी मान {{ p.city }} में स्थानीय सूर्योदय के समय के अनुसार।{% if page_type == 'home' %} <a href="#homeLocationForm">शहर बदलें ↓</a>{% endif %}</p></div><div class="muted-tag">स्थान: {{ p.city }} · भारत</div></div>
+{% set landing = page_type in ('home','city') %}
+{% macro panchang_summary() %}<section class="shell content-section{% if landing %} home-panchang-priority{% endif %}" id="panchang"><div class="section-heading"><div><span class="kicker">पंचांग के पाँच अंग</span><h2>{{ p.dateHindi }} का पंचांग</h2><p>सभी मान {{ p.city }} में स्थानीय सूर्योदय के समय के अनुसार।{% if landing %} <a href="#homeLocationForm">शहर बदलें ↓</a>{% endif %}</p></div><div class="muted-tag">स्थान: {{ p.city }} · भारत</div></div>
 <div class="five-grid">
   <article class="factcard first"><div class="fact-icon">☾</div><span>तिथि</span><strong>{{ p.tithi }}</strong><small>{{ p.paksha }} · {{ p.tithiEnd }} तक</small></article>
   <article class="factcard"><div class="fact-icon">✺</div><span>वार</span><strong>{{ p.weekday }}</strong><small>सप्ताह का दिन</small></article>
@@ -10,7 +11,7 @@
   <article class="factcard"><div class="fact-icon">☀</div><span>करण</span><strong>{{ p.karana }}</strong><small>{{ p.karanaEnd }} तक</small></article>
 </div></section>
 {% endmacro %}
-{% if page_type == 'home' %}
+{% if landing %}
 <style>
 .home-daily-priority{padding-top:1rem}
 .home-daily-card{padding:.85rem 1rem;border:1px solid var(--line);border-inline-start:.25rem solid #bd7739;border-radius:1rem;background:var(--cream);color:var(--ink)}
@@ -35,11 +36,11 @@
 .home-panchang-priority .factcard strong{font-size:1rem;margin:0}
 }
 </style>
-<section class="shell content-section" aria-label="अपना स्थान चुनें">    <form id="homeLocationForm" class="searchbox home-location-form" autocomplete="off" aria-label="राज्य और शहर चुनकर आज का पंचांग देखें">
+<section class="shell content-section" aria-label="अपना स्थान चुनें"><details id="home-location-details"{% if page_type == "home" %} open{% endif %}><summary>📍 {{ p.city }} · अपना स्थान बदलें</summary>    <form id="homeLocationForm" class="searchbox home-location-form" autocomplete="off" aria-label="राज्य और शहर चुनकर आज का पंचांग देखें">
       <div class="form-field">
         <label for="homeStateSelect">1. अपना राज्य / केंद्रशासित प्रदेश</label>
         <select id="homeStateSelect" name="state" required aria-label="राज्य या केंद्रशासित प्रदेश चुनें">
-          {% for state in states %}<option value="{{state.code}}" {% if state.code == 'DL' %}selected{% endif %}>{{state.name}}</option>{% endfor %}
+          {% for state in states %}<option value="{{state.code}}" {% if state.code == (cities|selectattr('slug','equalto',p.citySlug)|map(attribute='state')|first) %}selected{% endif %}>{{state.name}}</option>{% endfor %}
         </select>
       </div>
       <div class="form-field home-city-field">
@@ -51,9 +52,9 @@
     </form>
     <p id="homeLocationStatus" class="home-location-status" aria-live="polite" role="status">राज्य चुनें, फिर अपने शहर या कस्बे का नाम लिखें। भारत के स्थानों की सूची उपलब्ध कराई जा रही है…</p>
     <p class="home-location-explainer">सभी 36 राज्य/केंद्रशासित प्रदेश उपलब्ध हैं। <a href="/shehar/">राज्य और ज़िले के अनुसार पूरी सूची देखें ↗</a></p>
-    <script type="application/json" id="homeDetailedCities">{{ detailed_cities|tojson }}</script>
-    <script src="/assets/home-location.js?v=1" defer></script>
-</section>
+    <script type="application/json" id="homeDetailedCities">{{ cities|tojson }}</script>
+    <script src="/assets/home-location.js?v=3" defer></script>
+</details></section>
 <section class="shell home-daily-priority" aria-labelledby="home-daily-heading">
   <div class="home-daily-card">
     <p class="kicker">{{ p.dateHindi }} · {{ p.weekday }} · आज का व्रत और पर्व</p>
@@ -77,17 +78,17 @@
     })();
     </script>
     {% endif %}
-    <p class="home-deity-summary"><strong>वार की परंपरा:</strong> {{ w.deity }} · वस्त्र रंग: {{ w.color }} · <a href="#aaj-ka-devta">आराधना और व्रत के सुझाव</a></p>
+    <p><strong>वार का वैकल्पिक व्रत:</strong> {{ w.fast }}</p><p><strong>पूजा सुझाव:</strong> {{ w.puja }}</p><p class="home-deity-summary"><strong>वार की परंपरा:</strong> {{ w.deity }} · <span style="display:inline-block;width:1em;height:1em;border-radius:50%;border:1px solid #987;background:{{ w.color_hex }}"></span> वस्त्र रंग: {{ w.color }} · <a href="#aaj-ka-devta">आराधना और व्रत के सुझाव</a></p>
     <button type="button" class="td-photo-open" data-td-photo-open>📷 आज का पंचांग फोटो शेयर करें</button>
     <button type="button" class="td-photo-open" style="background:#176b42" data-td-link-preview>WhatsApp पर क्लिक करने योग्य पंचांग शेयर करें</button>
   </div>
 </section>
 {{ panchang_summary() }}
 {% endif %}
-<div class="hero{% if page_type == 'home' %} home-location-hero{% endif %}"><div class="shell hero-grid">
+<div class="hero{% if landing %} home-location-hero{% endif %}"><div class="shell hero-grid">
   <div class="hero-main">
     <div class="eyebrow"><span class="pulse"></span> दैनिक हिंदू पंचांग · {{ p.dateHindi }}</div>
-    {% if page_type == 'home' %}<h2>आज सूर्योदय पर कौन सी तिथि थी?</h2>{% else %}<h1>{% if is_today %}आज सूर्योदय पर कौन सी तिथि थी?{% else %}{{ p.dateHindi }} को सूर्योदय पर कौन सी तिथि थी?{% endif %}</h1>{% endif %}
+    {% if landing %}<h2>आज सूर्योदय पर कौन सी तिथि थी?</h2>{% else %}<h1>{% if is_today %}आज सूर्योदय पर कौन सी तिथि थी?{% else %}{{ p.dateHindi }} को सूर्योदय पर कौन सी तिथि थी?{% endif %}</h1>{% endif %}
     <p class="hero-sub">{{ p.city }} में {{ p.dateHindi }}, {{ p.weekday }} को <strong>{{ p.paksha }} की {{ p.tithi }}</strong> तिथि है। सूर्योदय पर मौजूद तिथि का समापन <strong>{{ p.tithiEnd }}</strong> पर होगा।</p>
     <div class="freshness-banner" id="freshness-banner" role="alert" hidden><strong>पुराना पंचांग दिख रहा है।</strong><span id="freshness-reason">नई तारीख का डेटा जाँचा जा रहा है।</span></div>
     <div class="current-tithi-card" id="current-tithi-card" role="status" aria-live="polite"{% if not is_today %} hidden{% endif %}>
@@ -96,7 +97,7 @@
       <span id="current-tithi-detail"></span>
       <small id="current-tithi-next"></small>
     </div>
-    {% if page_type == 'home' %}
+    {% if landing %}
     {% else %}
     <form id="findPanchang" class="searchbox" aria-label="पंचांग खोजें"><div class="form-field"><label for="stateSelect">राज्य / केंद्रशासित प्रदेश</label><select id="stateSelect" name="state" aria-label="पहले राज्य या केंद्रशासित प्रदेश चुनें">{% for state in states %}<option value="{{ state.code }}" {% if cities|selectattr("slug", "equalto", p.citySlug)|map(attribute="state")|first == state.code %}selected{% endif %}>{{ state.name }}</option>{% endfor %}</select></div><div class="form-field"><label for="citySelect">शहर चुनें</label><select id="citySelect" name="city" aria-label="चुने हुए राज्य का शहर">{% for city in cities %}<option value="{{ city.slug }}" data-state="{{ city.state }}" {% if city.slug == p.citySlug %}selected{% endif %}>{{ city.name }}</option>{% endfor %}</select></div><span class="form-rule"></span><div class="form-field"><label for="dateSelect">तारीख चुनें</label><input type="date" id="dateSelect" name="date" value="{{ p.date }}" min="{{ min_date }}" max="{{ max_date }}"></div><button type="submit" class="go-button">पंचांग देखें <span>→</span></button></form>
     {% endif %}
@@ -145,7 +146,7 @@
   </div>
   <p class="weekday-guide-note">वार के देवता, वस्त्र-रंग और व्रत की परंपराएँ क्षेत्र एवं परिवार के अनुसार बदल सकती हैं। किसी रंग से निश्चित लाभ का वैज्ञानिक दावा नहीं किया जा रहा। संदर्भ: <a href="https://hindi.hindutone.com/hinduism/hindu-days-of-week-and-significance-of-each-day/" rel="nofollow noopener" target="_blank">साप्ताहिक आराधना ↗</a> · <a href="https://ndtv.in/faith/faith-day-wise-color-of-dress-what-is-the-meaning-of-colors-4116774" rel="nofollow noopener" target="_blank">रंग परंपरा ↗</a></p>
 </section>
-{% if page_type == 'home' %}
+{% if landing %}
 <section class="shell premium-home-shortcuts" aria-label="मुख्य सुविधाएँ">
   <div class="home-shortcuts-grid">
     <a href="/calendar/"><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#calendar"></use></svg><b>मासिक कैलेंडर</b><small>तिथि और पर्व</small></a>
@@ -174,7 +175,7 @@
   {% endif %}
 </section>
 {% endif %}
-{% if page_type == 'home' %}
+{% if landing %}
 <section class="shell deity-section" aria-label="हिंदू देवी-देवताओं का परिचय"><div class="deity-section-header"><div><span class="kicker">शुभम् करोति कल्याणम्</span><h2>देव दर्शन · श्रद्धा और संस्कृति</h2><p>भारतीय परंपराओं से प्रेरित मौलिक भक्तिमय Fine Art और उनके सांस्कृतिक अर्थ।</p></div><a href="/devi-devta/">सभी देव दर्शन ↗</a></div><div class="deity-grid">{% for deity in deities %}<a class="deity-card" href="{{ deity.href }}"><img src="/assets/{{ deity.art_small }}" srcset="/assets/{{ deity.art_small }} 320w, /assets/{{ deity.art }} 512w" sizes="(max-width:680px) 45vw, (max-width:1050px) 28vw, 210px" width="512" height="512" decoding="async" alt="{{ deity.art_alt }}" loading="lazy"><h3>{{ deity.name }}</h3><p>{{ deity.description }}</p></a>{% endfor %}</div></section>
 <section class="shell discovery-band"><div><span class="kicker">जिज्ञासा से ज्ञान तक</span><h2>तिथि से आगे भी जानिए</h2><p>कुंडली मिलान, मांगलिक दोष, व्रत, देवी-देवता और शुभ मुहूर्त से जुड़े लेख खोजें।</p></div><form method="get" action="/lekh/" class="discovery-search" role="search"><label for="homeArticleSearch">आप क्या जानना चाहते हैं?</label><div class="discovery-input"><input id="homeArticleSearch" type="search" name="q" placeholder="जैसे: मांगलिक क्या है?"><button type="submit">खोजें →</button></div></form></section>
 {% endif %}
@@ -266,7 +267,7 @@
 <section class="shell content-section city-links" aria-label="पंचांग जानकारी"><div class="section-heading"><div><span class="kicker">तिथि और मुहूर्त को समझें</span><h2>आज के पंचांग से जुड़े उपयोगी गाइड</h2><p>तिथि, नक्षत्र और व्रत के बारे में आसान भाषा में विस्तृत जानकारी पढ़ें।</p></div></div><div class="city-pills"><a href="/jankari/tithi-kab-badalti-hai/">तिथि कब बदलती है? ↗</a><a href="/jankari/nakshatra-kya-hai/">नक्षत्र कैसे जानें? ↗</a><a href="/jankari/ekadashi-kab-hai/">एकादशी व्रत नियम ↗</a><a href="/jankari/amavasya-purnima/">अमावस्या और पूर्णिमा ↗</a></div></section>
 <section class="shell nextbar"><div><span class="kicker">अगला दिन जानें</span><h2>कल का पंचांग भी देखें</h2><p>एक क्लिक में अगली तिथि और उसके मुहूर्त।</p></div><div class="date-arrows"><a data-preferred-panchang href="/">आज का पंचांग</a>{% if previous_date %}<a href="/panchang/{{ p.citySlug }}/{{ previous_date }}/">← पिछला दिन</a>{% endif %}{% if next_date %}<a class="next-link" href="/panchang/{{ p.citySlug }}/{{ next_date }}/">अगला दिन →</a>{% endif %}</div></section>
 <section class="shell content-section city-links"><div class="section-heading"><div><span class="kicker">शहर के अनुसार तिथि</span><h2>दूसरे शहर का पंचांग</h2></div></div><div class="city-pills">{% for city in cities %}<a {% if city.slug==p.citySlug %}class="active"{% endif %} href="/panchang/{{ city.slug }}/{{ p.date }}/">{{ city.name }} <span>↗</span></a>{% endfor %}</div></section>
-{% if page_type == 'home' %}
+{% if landing %}
 <section class="shell heritage-section home-topics"><div class="section-heading"><div><span class="kicker">आस्था और जानकारी</span><h2>लोकप्रिय विषय</h2><p>विषय चुनकर उससे जुड़े प्रकाशित लेख पढ़ें।</p></div><a href="/lekh/" class="topic-more">सभी लेख ↗</a></div><div class="topic-grid topic-grid-home">{% for topic in topics %}<a class="topic-card" href="/vishay/{{ topic.slug }}/"><span class="topic-symbol">{{ topic.symbol }}</span><h3>{{ topic.name }}</h3><p>{{ topic.description }}</p><span class="subtle-arrow">विषय पढ़ें →</span></a>{% endfor %}</div></section>
 <section class="shell heritage-section home-articles"><div class="section-heading"><div><span class="kicker">नवीनतम प्रकाशित लेख</span><h2>पढ़िए और समझिए</h2><p>नया लेख प्रकाशित होते ही यहाँ जुड़ जाएगा।</p></div><a class="topic-more" href="/lekh/">सभी लेख ↗</a></div><div class="article-grid">{% for article in recent_articles %}<a class="article-card" href="/lekh/{{ article.slug }}/"><span class="article-category">{{ article.category_name }}</span><h3>{{ article.title }}</h3><p>{{ article.summary }}</p><span class="article-meta">पूरा लेख पढ़ें →</span></a>{% endfor %}</div><div class="home-cta"><a class="heritage-button" href="/kundli-milan/">✧ कुंडली मिलान समझें</a><a class="outline-button" href="/vishay/manglik-dosh/">☄ मांगलिक दोष क्या है?</a></div></section>
 {% endif %}
@@ -327,7 +328,7 @@ function makeCard(){
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image unavailable')),'image/png'));
 }
 async function open(){
- if(document.getElementById('homeLocationForm') && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
+ if(document.body.dataset.page==='home' && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
  if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
  if(file)return;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
  try{
@@ -339,7 +340,7 @@ async function open(){
 document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
 const datedUrl=url;
 document.querySelectorAll('[data-td-link-preview]').forEach(button=>button.addEventListener('click',async()=>{
-  if(document.getElementById('homeLocationForm') && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
+  if(document.body.dataset.page==='home' && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
   try {
     if(navigator.share){await navigator.share({url:datedUrl});return;}
   }catch(e){if(e.name==='AbortError')return;}
