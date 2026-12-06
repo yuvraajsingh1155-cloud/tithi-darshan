@@ -38,5 +38,6 @@
   </div>
  </div>
 </section>
-<script type="application/json" id="place-weekday-guide">{{ weekday_guide|tojson }}</script><script type="application/json" id="place-festivals">{{ festivals|tojson }}</script><script src="/assets/status-card.js?v=1" defer></script><script src="/assets/places.js?v=7" defer></script>
+{% include 'status-card-dialog.html' %}
+<script type="application/json" id="place-weekday-guide">{{ weekday_guide|tojson }}</script><script type="application/json" id="place-festivals">{{ festivals|tojson }}</script><script src="/assets/status-card.js?v=2" defer></script><script src="/assets/places.js?v=8" defer></script>
 {% endblock %}

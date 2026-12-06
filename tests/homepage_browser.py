@@ -65,8 +65,11 @@ with sync_playwright() as playwright:
         share = urlsplit(card.locator(".home-whatsapp").get_attribute("href"))
         assert share.netloc == "wa.me" and "/panchang/hardoi/" in parse_qs(share.query)["text"][0]
         share_target = parse_qs(share.query)["text"][0].splitlines()[-1]
+        assert parse_qs(urlsplit(share_target).query) == {"card": ["1"]}
         share_response = context.request.get(share_target)
         assert share_response.ok and "/social/hardoi/" in share_response.text()
+        page.goto(share_target, wait_until="domcontentloaded")
+        expect(page.locator("#td-photo-preview")).to_be_visible(timeout=20000)
         page.goto(BASE, wait_until="domcontentloaded")
         expect(page).to_have_url(re.compile(r"/shehar/hardoi/$"))
 
@@ -92,6 +95,11 @@ with sync_playwright() as playwright:
         expect(page).to_have_url(re.compile(r"/sthan/\?state=UP&id=1256755$"))
         expect(page.locator("#td-city-card .home-hero-image")).to_be_visible()
         expect(page.locator("#place-name")).to_have_text("शाहाबाद")
+        town_share = urlsplit(page.locator("#place-results .home-whatsapp").get_attribute("href"))
+        town_target = parse_qs(town_share.query)["text"][0].splitlines()[-1]
+        assert parse_qs(urlsplit(town_target).query)["card"] == ["1"]
+        page.goto(town_target, wait_until="domcontentloaded")
+        expect(page.locator("#td-photo-preview")).to_be_visible(timeout=20000)
         assert not errors, (width, errors)
         print(f"PASS {width}px — themes, PNG, WhatsApp URL, Hardoi, Unnao, Shahabad", flush=True)
         context.close()

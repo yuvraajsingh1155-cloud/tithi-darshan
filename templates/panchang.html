@@ -63,7 +63,7 @@
     </dl>
     <div class="home-card-actions">
       <button type="button" class="td-photo-open" data-td-photo-open><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#download"></use></svg> WhatsApp Status कार्ड</button>
-      <a class="home-whatsapp" href="https://wa.me/?text={{ ((canonical or '')|urlencode) }}" data-td-link-preview target="_blank" rel="noopener">WhatsApp लिंक</a>
+      <a class="home-whatsapp" href="https://wa.me/?text={{ ((canonical or '')|urlencode) }}" data-td-link-preview target="_blank" rel="noopener">WhatsApp पर कार्ड लिंक</a>
       <button class="home-copy" type="button" data-copy-page>लिंक कॉपी करें</button>
     </div>
     {{ current_tithi() }}
@@ -273,64 +273,19 @@
 <section class="shell heritage-section home-articles"><div class="section-heading"><div><span class="kicker">नवीनतम प्रकाशित लेख</span><h2>पढ़िए और समझिए</h2><p>नया लेख प्रकाशित होते ही यहाँ जुड़ जाएगा।</p></div><a class="topic-more" href="/lekh/">सभी लेख ↗</a></div><div class="article-grid">{% for article in recent_articles %}<a class="article-card" href="/lekh/{{ article.slug }}/"><span class="article-category">{{ article.category_name }}</span><h3>{{ article.title }}</h3><p>{{ article.summary }}</p><span class="article-meta">पूरा लेख पढ़ें →</span></a>{% endfor %}</div><div class="home-cta"><a class="heritage-button" href="/kundli-milan/">✧ कुंडली मिलान समझें</a><a class="outline-button" href="/vishay/manglik-dosh/">☄ मांगलिक दोष क्या है?</a></div></section>
 </details>
 {% endif %}
-<style>
-.td-photo-open{margin-top:.7rem;padding:.65rem 1rem;border:0;border-radius:.75rem;background:#8a321d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-#td-photo-dialog{width:min(94vw,480px);max-height:90dvh;overflow:auto;padding:1rem;border:1px solid #bd7739;border-radius:1rem;background:var(--cream,#fff8e9);color:var(--ink,#32190d);box-sizing:border-box}
-#td-photo-dialog::backdrop{background:#0009}
-#td-photo-dialog img{display:block;width:auto;max-width:100%;max-height:49dvh;margin:.5rem auto;border-radius:.5rem;object-fit:contain}
-.td-photo-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
-.td-photo-controls button,.td-photo-controls a{border:1px solid #a96332;border-radius:.5rem;padding:.5rem .7rem;background:transparent;color:inherit;font:inherit;cursor:pointer;text-decoration:none}
-#td-photo-share{background:#176b42;color:white}
-</style>
-<dialog id="td-photo-dialog" aria-labelledby="td-photo-title">
-<h2 id="td-photo-title">WhatsApp Status कार्ड</h2>
-<img id="td-photo-preview" alt="पंचांग शेयर कार्ड का पूर्वावलोकन" hidden>
-<div class="td-photo-controls">
-<button type="button" id="td-photo-share" disabled>फोटो शेयर करें</button>
-<button type="button" id="td-photo-save" disabled>PNG डाउनलोड करें</button>
-<button type="button" id="td-photo-copy">वेबसाइट लिंक कॉपी करें</button>
-<a id="td-photo-wa" target="_blank" rel="noopener">WhatsApp पर लिंक भेजें</a>
-<button type="button" id="td-photo-close">बंद करें</button>
-</div>
-<p id="td-photo-status" role="status" aria-live="polite"></p>
-<p>WhatsApp में My Status खोलें और डाउनलोड किया हुआ कार्ड चुनें।</p>
-</dialog>
+{% include 'status-card-dialog.html' %}
 <div id="td-photo-data" hidden
  data-date="{{ p.date }}" data-day="{{ p.dateHindi }} · {{ p.weekday }}" data-city="{{ p.city }}{% for city in cities if city.slug == p.citySlug %}{% for state in states if state.code == city.state %}, {{ state.name }}{% endfor %}{% endfor %}"
  data-tithi="{{ p.paksha }} {{ p.tithi }}" data-end="{{ p.tithiEnd }}"
  data-abhijit="{{ p.abhijit.start }} – {{ p.abhijit.end }}" data-sunrise="{{ p.sunrise }}" data-sunset="{{ p.sunset }}" data-rahu="{{ p.rahu.start }} – {{ p.rahu.end }}"
  data-festival="{{ festival.title if festival else w.fast }}"
+ data-nakshatra="{{ p.nakshatra }}" data-yoga="{{ p.yoga }}" data-karana="{{ p.karana }}"
  data-deity="{{ w.deity }}" data-color="{{ w.color }}"></div>
-<script src="/assets/status-card.js?v=1"></script>
+<script src="/assets/status-card.js?v=2"></script>
 <script>
-(() => {
-'use strict';
-const d=document.getElementById('td-photo-data').dataset, dialog=document.getElementById('td-photo-dialog'), preview=document.getElementById('td-photo-preview'), status=document.getElementById('td-photo-status'), share=document.getElementById('td-photo-share'), save=document.getElementById('td-photo-save'), url=new URL('/panchang/'+encodeURIComponent({{ p.citySlug|tojson }})+'/'+encodeURIComponent(d.date)+'/',location.origin).href;
-const caption='तिथि दर्शन | '+d.day+' | '+d.city+'\n'+d.tithi+'\n'+url;
-document.getElementById('td-photo-wa').href='https://wa.me/?text='+encodeURIComponent(caption);
-let file=null, objectUrl=null, preparing=false;
-async function open(){
- if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
- if(file||preparing)return;preparing=true;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
- try{
- const blob=await window.TithiStatusCard.render(d);file=new File([blob],'tithi-darshan-'+{{ p.citySlug|tojson }}+'-'+d.date+'.png',{type:'image/png'});
- if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(blob);preview.src=objectUrl;preview.hidden=false;save.disabled=false;share.disabled=false;status.textContent='फोटो तैयार है।';
- }catch(e){status.textContent='फोटो नहीं बन सकी। नीचे से वेबसाइट लिंक शेयर करें।';}
- finally{preparing=false;}
-}
-document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
-const whatsappUrl=document.getElementById('td-photo-wa').href;
-document.querySelectorAll('[data-td-link-preview]').forEach(control=>{
-  if(control.tagName==='A')control.href=whatsappUrl;
-  else control.addEventListener('click',()=>window.open(whatsappUrl,'_blank','noopener'));
-});
-
-document.getElementById('td-photo-close').addEventListener('click',()=>{if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
-function download(){if(!file)return;const a=document.createElement('a');a.href=objectUrl;a.download=file.name;document.body.appendChild(a);a.click();a.remove();status.textContent='फोटो सेव करें और WhatsApp में My status से चुनें।';}
-save.addEventListener('click',download);
-share.addEventListener('click',async()=>{if(!file)return;try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:caption});status.textContent='शेयर मेन्यू पूरा हुआ।';}else{download();}}catch(e){if(e.name!=='AbortError')status.textContent='फोटो डाउनलोड करके WhatsApp Status में लगाएँ।';}});
-document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);status.textContent='वेबसाइट लिंक कॉपी हो गया।';}catch(e){status.textContent=url;}});
-})();
+window.TithiStatusCard.setup(document.getElementById('td-photo-data').dataset,
+  {{ ('/panchang/' ~ p.citySlug ~ '/' ~ p.date ~ '/')|tojson }},
+  {{ ('tithi-darshan-' ~ p.citySlug ~ '-' ~ p.date ~ '.png')|tojson }});
 </script>
 
 <script id="tithi-civil-segments" type="application/json">{{p.tithiTimelineJson|safe}}</script>

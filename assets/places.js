@@ -197,23 +197,24 @@
       actions.className='home-card-actions';
       const link=new URL('/sthan/',location.origin);link.searchParams.set('state',state);link.searchParams.set('id',id);link.searchParams.set('date',d);
       const name=localName+' · '+(p[2]||state);
-      const caption='तिथि दर्शन | '+name+' | '+d+'\n'+seg.paksha+' '+seg.tithi+'\nस्थानीय समय अनुमानित: सूर्योदय '+clock(rise)+' · सूर्यास्त '+clock(set)+'\n'+link.href;
-      const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actions.append(b);};
-      button('WhatsApp पर स्थानीय पंचांग भेजें',()=>{location.href='https://wa.me/?text='+encodeURIComponent(caption);});
-      button('WhatsApp Status कार्ड डाउनलोड करें',async()=>{
-        try{
-          const blob=await window.TithiStatusCard.render({
-            city:name,day:d,tithi:seg.paksha+' '+seg.tithi,festival:festival?.title||guide.fast||'—',
-            deity:guide.deity,color:guide.color,sunrise:clock(rise),sunset:clock(set),
-            rahu:clock(rahu)+' – '+clock((rahu+daylight/8)%24),estimated:true
-          });
-          const file=new File([blob],'tithi-darshan-'+id+'-'+d+'.png',{type:'image/png'});
-          const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-        }catch(e){if(e.name!=='AbortError')put('place-error','फोटो शेयर नहीं हुई। स्थानीय पंचांग लिंक भेजें।');}
-      });
-      actions.lastElementChild.classList.add('td-photo-open');
-      actions.prepend(actions.lastElementChild);
+      const photo = document.createElement('button');
+      photo.type = 'button';
+      photo.className = 'td-photo-open';
+      photo.dataset.tdPhotoOpen = '';
+      photo.textContent = 'WhatsApp Status कार्ड';
+      const whatsapp = document.createElement('a');
+      whatsapp.className = 'home-whatsapp';
+      whatsapp.dataset.tdLinkPreview = '';
+      whatsapp.target = '_blank';
+      whatsapp.rel = 'noopener';
+      whatsapp.textContent = 'WhatsApp पर कार्ड लिंक';
+      actions.append(photo, whatsapp);
       document.getElementById('place-results').append(actions);
+      window.TithiStatusCard.setup({
+        city:name,day:d,tithi:seg.paksha+' '+seg.tithi,festival:festival?.title||guide.fast||'—',
+        deity:guide.deity,color:guide.color,sunrise:clock(rise),sunset:clock(set),
+        rahu:clock(rahu)+' – '+clock((rahu+daylight/8)%24),estimated:true
+      },link.href,'tithi-darshan-'+id+'-'+d+'.png');
       if (error) error.textContent = 'खगोलीय तिथि: पूर्व-गणना · स्थानीय सूर्योदय/राहुकाल: अनुमानित।';
     } catch (e) {
       if (error) error.textContent = e.message || 'स्थान का संदर्भ समय उपलब्ध नहीं है।';

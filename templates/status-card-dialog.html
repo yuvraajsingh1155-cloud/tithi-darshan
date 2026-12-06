@@ -1,0 +1,22 @@
+<style>
+.td-photo-open{margin-top:.7rem;padding:.65rem 1rem;border:0;border-radius:.75rem;background:#8a321d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#td-photo-dialog{width:min(94vw,480px);max-height:90dvh;overflow:auto;padding:1rem;border:1px solid #bd7739;border-radius:1rem;background:var(--cream,#fff8e9);color:var(--ink,#32190d);box-sizing:border-box}
+#td-photo-dialog::backdrop{background:#0009}
+#td-photo-dialog img{display:block;width:auto;max-width:100%;max-height:49dvh;margin:.5rem auto;border-radius:.5rem;object-fit:contain}
+.td-photo-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+.td-photo-controls button,.td-photo-controls a{border:1px solid #a96332;border-radius:.5rem;padding:.5rem .7rem;background:transparent;color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+#td-photo-share{background:#176b42;color:white}
+</style>
+<dialog id="td-photo-dialog" aria-labelledby="td-photo-title">
+<h2 id="td-photo-title">पंचांग शेयर कार्ड</h2>
+<img id="td-photo-preview" alt="पंचांग शेयर कार्ड का पूर्वावलोकन" hidden>
+<div class="td-photo-controls">
+<button type="button" id="td-photo-share" disabled>WhatsApp पर फोटो शेयर करें</button>
+<button type="button" id="td-photo-save" disabled>PNG डाउनलोड करें</button>
+<button type="button" id="td-photo-copy">कार्ड लिंक कॉपी करें</button>
+<a id="td-photo-wa" target="_blank" rel="noopener">WhatsApp पर कार्ड का URL भेजें</a>
+<button type="button" id="td-photo-close">बंद करें</button>
+</div>
+<p id="td-photo-status" role="status" aria-live="polite"></p>
+
+</dialog>
