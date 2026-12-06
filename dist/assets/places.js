@@ -172,6 +172,13 @@
         sunriseUTC >= Date.parse(item.startIso) && sunriseUTC < Date.parse(item.endIso));
       if (!seg) throw Error('आज सूर्योदय की तिथि की पुष्टि नहीं हो पा रही है।');
       const weekday = new Date(Date.UTC(y,m-1,day)).getUTCDay();
+      const days=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+      const guide=JSON.parse(document.getElementById('place-weekday-guide')?.textContent||'{}')[days[weekday]]||{};
+      const festival=JSON.parse(document.getElementById('place-festivals')?.textContent||'{}')[d];
+      put('place-festival','व्रत / पर्व: '+(festival?.title||guide.fast||'सत्यापित विशेष पर्व दर्ज नहीं'));
+      put('place-deity','आराध्य देवता (लोक-परंपरा): '+(guide.deity||'—'));
+      put('place-color','वस्त्र रंग (लोक-परंपरा): '+(guide.color||'—'));
+      put('place-puja','पूजा सुझाव: '+(guide.puja||'अपनी पारिवारिक परंपरा के अनुसार पूजा करें।'));
       const eighth = [8,2,7,5,6,4,3][weekday];
       const daylight = (set-rise+24)%24;
       if (daylight <= 0 || daylight > 16) throw Error('सौर समय की अवधि असामान्य है।');
@@ -200,7 +207,7 @@
           line('ॐ तिथि दर्शन',130,76);line('स्थानीय पंचांग',230,58);line(name,330,52);line(d,410,44);
           line(seg.paksha+' '+seg.tithi,540,65);line('सूर्योदय: '+clock(rise),680,48);line('सूर्यास्त: '+clock(set),780,48);
           line('राहुकाल: '+clock(rahu)+' – '+clock((rahu+daylight/8)%24),890,43);
-          line('स्थानीय सौर समय अनुमानित है',1050,38);line('hindu-tithi-darshan.pages.dev',1200,38);
+          line('व्रत: '+(festival?.title||guide.fast||'—'),980,38);line('आराध्य: '+(guide.deity||'—'),1040,38);line('वस्त्र रंग: '+(guide.color||'—')+' (लोक-परंपरा)',1100,34);line('स्थानीय सौर समय अनुमानित है',1150,30);line('hindu-tithi-darshan.pages.dev',1200,38);
           const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('फोटो नहीं बनी');
           const file=new File([blob],'tithi-darshan-'+id+'-'+d+'.png',{type:'image/png'});
           if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:caption});return;}

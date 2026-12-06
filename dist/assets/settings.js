@@ -17,6 +17,7 @@
     element.addEventListener('change',()=>{
       const value=element.type==='checkbox'?element.checked:
         element.name==='font_scale'?Number(element.value):element.value;
+      if(element.name==='preferred_city'){try{localStorage.removeItem('td-home-place');localStorage.setItem('td-location-confirmed',value==='delhi'?'yes':'no');}catch{}}
       prefs.set({[element.name]:value});
       setMessage('सेटिंग्स इस डिवाइस पर सुरक्षित हैं। अकाउंट सिंक के लिए नीचे बटन दबाएँ।');
     });
@@ -43,6 +44,7 @@
   selectedTheme();
   document.getElementById('reset-prefs')?.addEventListener('click',()=>{
     if(!confirm('इस डिवाइस की सभी वेबसाइट सेटिंग्स रीसेट करनी हैं?'))return;
+    try{localStorage.removeItem('td-home-place');localStorage.removeItem('td-location-confirmed');}catch{}
     prefs.reset();
     setMessage('इस डिवाइस की सेटिंग्स डिफ़ॉल्ट पर लौट आईं। अकाउंट सेटिंग्स नहीं बदली गईं।');
   });
@@ -75,6 +77,6 @@
       'theme,font_scale,high_contrast,reduced_motion,preferred_city,time_format,nav_language'
     ).eq('user_id',user.id).maybeSingle();
     if(error){setMessage('डिवाइस सेटिंग्स सक्रिय हैं। अकाउंट सेटिंग्स नहीं पढ़ पाए।');return;}
-    if(data){prefs.set({...data,font_scale:Number(data.font_scale)});setMessage('✓ आपके अकाउंट की सेव की हुई सेटिंग्स लोड हो गई हैं।');}
+    if(data){const localCity=prefs.get().preferred_city;prefs.set({...data,preferred_city:localCity,font_scale:Number(data.font_scale)});setMessage('✓ आपके अकाउंट की सेव की हुई सेटिंग्स लोड हो गई हैं।');}
   }).catch(()=>setMessage('डिवाइस सेटिंग्स सक्रिय हैं। अकाउंट सिंक की जाँच नहीं हो पाई।'));
 })();
