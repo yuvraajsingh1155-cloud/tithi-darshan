@@ -24,6 +24,7 @@
           <button type="button" data-theme-choice="dark" aria-pressed="false"><span class="td-theme-swatch td-swatch-dark"></span><strong>Dark</strong><small>आरामदायक गहरा रंग</small></button>
           <button type="button" data-theme-choice="system" aria-pressed="false"><span class="td-theme-swatch td-swatch-system"></span><strong>System</strong><small>डिवाइस के अनुसार</small></button>
         </div>
+        <div class="setting-field"><label for="pref-palette">अपनी पसंद का रंग चुनें</label><select id="pref-palette" name="palette"><option value="saffron">केसरिया (Default)</option><option value="blue">शिव — नील</option><option value="teal">कृष्ण — मोरपंख</option><option value="rose">लक्ष्मी — गुलाबी</option><option value="green">प्रकृति — हरा</option><option value="purple">राजसी — बैंगनी</option><option value="gold">स्वर्ण — गोल्ड</option><option value="slate">मिनिमल — स्लेट</option></select><small>रंग इस ब्राउज़र में सुरक्षित रहेगा।</small></div>
         <p class="astro-small">थीम बदलते ही पूरी वेबसाइट पर नया रंग लागू होता है। System विकल्प डिवाइस का Light/Dark Mode मानता है।</p>
       </section>
       <section class="astro-panel settings-section" id="accessibility">
@@ -65,5 +66,5 @@
   </div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.87.3/dist/umd/supabase.min.js" defer></script>
-<script src="/assets/settings.js?v=2" defer></script>
+<script src="/assets/settings.js?v=3" defer></script>
 {% endblock %}
