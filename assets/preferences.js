@@ -47,7 +47,7 @@
           year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
         const pick=k=>dateParts.find(p=>p.type===k)?.value;
         const date=pick('year')+'-'+pick('month')+'-'+pick('day');
-        link.href='/';
+        link.href='/panchang/'+encodeURIComponent(prefs.preferred_city)+'/'+date+'/';
       }
     });
     document.querySelectorAll('[data-clock]').forEach(node=>{
