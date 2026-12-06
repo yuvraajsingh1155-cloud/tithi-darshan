@@ -2,10 +2,10 @@
 (() => {
   'use strict';
   const KEY='tithi-darshan:preferences:v1';
-  const defaults=Object.freeze({theme:'system',density:'comfortable',font_scale:1,high_contrast:false,reduced_motion:false,preferred_city:'delhi',time_format:'24h',nav_language:'hi'});
+  const defaults=Object.freeze({theme:'system',palette:'saffron',density:'comfortable',font_scale:1,high_contrast:false,reduced_motion:false,preferred_city:'delhi',time_format:'24h',nav_language:'hi'});
   // City identifiers are checked against generated local links, not a stale 12-city whitelist.
   const validCity = value => typeof value==='string' && /^[a-z]+(?:-[a-z]+)*$/.test(value) && value.length<=60;
-  const allowed={theme:new Set(['light','dark','system']),density:new Set(['comfortable','compact']),time_format:new Set(['12h','24h']),nav_language:new Set(['hi','en'])};
+  const allowed={palette:new Set(['saffron','blue','teal','rose','green','purple','gold','slate']),theme:new Set(['light','dark','system']),density:new Set(['comfortable','compact']),time_format:new Set(['12h','24h']),nav_language:new Set(['hi','en'])};
   const storage=()=>{
     try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):{};}catch{return {};}
   };
@@ -30,6 +30,7 @@
     const mode=prefs.theme==='system'?(prefersDark?'dark':'light'):prefs.theme;
     const root=document.documentElement;
     root.dataset.theme=mode;
+    root.dataset.palette=prefs.palette;
     root.dataset.themeMode=prefs.theme;
     root.dataset.density=prefs.density;
     root.dataset.contrast=prefs.high_contrast?'high':'normal';
@@ -95,5 +96,6 @@
   function reset(){prefs={...defaults};try{localStorage.removeItem(KEY);}catch{}apply();}
   window.TithiPrefs=Object.freeze({get:()=>({...prefs}),set,reset,defaults});
   window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(prefs.theme==='system')apply();});
+  apply();
   document.addEventListener('DOMContentLoaded',apply,{once:true});
 })();

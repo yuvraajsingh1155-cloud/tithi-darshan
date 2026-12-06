@@ -39,14 +39,14 @@
   <link rel="stylesheet" href="/assets/visual-v3.css?v=1">
   <link rel="stylesheet" href="/assets/state-city.css?v=1">
   
-  <link rel="stylesheet" href="/assets/theme-consistency.css?v=20261130">
+  <link rel="stylesheet" href="/assets/theme-consistency.css?v=20261206-3">
   <link rel="stylesheet" href="/assets/mobile-responsive.css?v=20261130">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"तिथि दर्शन","inLanguage":"hi-IN","description":"हिंदू पंचांग, आज की तिथि और शहर के अनुसार मुहूर्त","url":"https://hindu-tithi-darshan.pages.dev/"}</script>
-  <script src="/assets/preferences.js?v=1" defer></script>
+  <script src="/assets/preferences.js?v=20261206-3" defer></script>
   <script src="/assets/site.js?v=2" defer></script>
   <script src="/assets/shell.js?v=1" defer></script>
 </head>
@@ -142,6 +142,7 @@
           <button type="button" data-theme-choice="dark" aria-pressed="false"><span class="td-theme-swatch td-swatch-dark"></span><strong>Dark</strong><small>आरामदायक गहरा रंग</small></button>
           <button type="button" data-theme-choice="system" aria-pressed="false"><span class="td-theme-swatch td-swatch-system"></span><strong>System</strong><small>डिवाइस के अनुसार</small></button>
         </div>
+        <div class="setting-field"><label for="pref-palette">अपनी पसंद का रंग चुनें</label><select id="pref-palette" name="palette"><option value="saffron">केसरिया (Default)</option><option value="blue">शिव — नील</option><option value="teal">कृष्ण — मोरपंख</option><option value="rose">लक्ष्मी — गुलाबी</option><option value="green">प्रकृति — हरा</option><option value="purple">राजसी — बैंगनी</option><option value="gold">स्वर्ण — गोल्ड</option><option value="slate">मिनिमल — स्लेट</option></select><small>रंग इस ब्राउज़र में सुरक्षित रहेगा।</small></div>
         <p class="astro-small">थीम बदलते ही पूरी वेबसाइट पर नया रंग लागू होता है। System विकल्प डिवाइस का Light/Dark Mode मानता है।</p>
       </section>
       <section class="astro-panel settings-section" id="accessibility">
@@ -183,7 +184,7 @@
   </div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.87.3/dist/umd/supabase.min.js" defer></script>
-<script src="/assets/settings.js?v=2" defer></script>
+<script src="/assets/settings.js?v=3" defer></script>
 </main>
   <footer class="footer td-footer"><div class="shell">
     <div class="td-footer-grid">
@@ -195,7 +196,7 @@
       <div><h2>अनुभव</h2><a href="/devi-devta/">देव दर्शन</a><a href="/kundli-milan/">कुंडली मिलान</a><a href="/rashifal/">राशिफल</a><a href="/lekh/">लेख पढ़ें</a></div>
       <div><h2>हमारे बारे में</h2><a href="/jankari/hamare-bare-mein/">परिचय</a><a href="/vidhi/">गणना पद्धति</a><a href="/jankari/gopniyata-neeti/">गोपनीयता</a><a href="/jankari/seva-ki-sharten/">उपयोग की शर्तें</a><a href="/jankari/sampark/">संपर्क</a></div>
     </div>
-    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T07:09:05+00:00">2026-12-06T07:09:05+00:00</time> UTC</span></div>
+    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T07:15:48+00:00">2026-12-06T07:15:48+00:00</time> UTC</span></div>
   </div></footer>
   <dialog id="td-search-dialog" class="td-search-dialog" aria-labelledby="td-search-heading">
     <div class="td-command-head"><div><span class="kicker">तिथि दर्शन • Quick Search</span><h2 id="td-search-heading">क्या जानना चाहते हैं?</h2></div>

@@ -60,7 +60,7 @@
     try{
       const user=await getAuthedUser();
       if(!user){setMessage('अकाउंट में सेव करने के लिए पहले Google Login करें।');return;}
-      const {density,...syncedPreferences}=prefs.get();
+      const {density,palette,...syncedPreferences}=prefs.get();
       const {error}=await client.from('user_preferences').upsert({
         user_id:user.id,...syncedPreferences,updated_at:new Date().toISOString()
       },{onConflict:'user_id'});
