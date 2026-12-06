@@ -106,3 +106,7 @@ html[data-theme] #td-city-card{
   .home-card-actions > [data-td-photo-open]{flex:1 1 100%}
   .home-card-actions > :is(.home-whatsapp,.home-copy){flex:1 1 0}
 }
+/* The card's city link is the entry point for the location form. */
+.home-location-section:has(details:not([open])){display:none}
+.shell.home-explore{width:calc(100% - 2rem)}
+#td-city-card :is(#current-tithi-detail,#current-tithi-next){display:none}
