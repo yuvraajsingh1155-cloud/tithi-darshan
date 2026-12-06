@@ -44,7 +44,9 @@ def apply(*, check: bool=False) -> tuple[int,int,int]:
         expected=[]
         for filename,version in STYLESHEETS:
             href=f"/assets/{filename}?v={version}"
-            if href not in text:
+            # Versioned links from the generator already load the required stylesheet.
+            existing = re.search(r'href="/assets/'+re.escape(filename)+r'(?:\?[^"]*)?"',text)
+            if not existing:
                 expected.append('  <link rel="stylesheet" href="'+href+'">\n')
         if "name=\"viewport\"" in text and "viewport-fit=cover" not in text:
             if VIEWPORT.search(text):
