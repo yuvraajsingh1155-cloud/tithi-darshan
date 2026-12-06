@@ -38,18 +38,17 @@
   <link rel="stylesheet" href="/assets/premium.css?v=3">
   <link rel="stylesheet" href="/assets/visual-v3.css?v=1">
   <link rel="stylesheet" href="/assets/state-city.css?v=1">
-  
   <link rel="stylesheet" href="/assets/theme-consistency.css?v=20261206-3">
+  
   <link rel="stylesheet" href="/assets/mobile-responsive.css?v=20261130">
   <link rel="stylesheet" href="/assets/weekday-guide.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"तिथि दर्शन","inLanguage":"hi-IN","description":"हिंदू पंचांग, आज की तिथि और शहर के अनुसार मुहूर्त","url":"https://hindu-tithi-darshan.pages.dev/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"20 जनवरी 2027 पुणे पंचांग | तिथि दर्शन","inLanguage":"hi-IN","about":["हिंदू पंचांग","तिथि","मुहूर्त","राहुकाल"],"spatialCoverage":{"@type":"Place","name":"Pune, India"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"मुखपृष्ठ","item":"https://hindu-tithi-darshan.pages.dev/"},{"@type":"ListItem","position":2,"name":"पुणे","item":"https://hindu-tithi-darshan.pages.dev/shehar/pune/"},{"@type":"ListItem","position":3,"name":"20 जनवरी 2027","item":"https://hindu-tithi-darshan.pages.dev/panchang/pune/2027-01-20/"}]}</script>
-  <script src="/assets/preferences.js?v=20261206-4" defer></script>
-  <script src="/assets/site.js?v=2" defer></script>
-  <script src="/assets/shell.js?v=1" defer></script>
-  <link rel="stylesheet" href="/assets/theme-consistency.css?v=20261130">
+  <script src="/assets/preferences.js?v=20261206-5" defer></script>
+  <script src="/assets/site.js?v=3" defer></script>
+  <script src="/assets/shell.js?v=2" defer></script>
 </head>
 <body data-page="date" data-city="pune" data-date="2027-01-20">
   <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
@@ -142,7 +141,7 @@
     <div class="panchang-action-row" aria-label="पंचांग के विकल्प">
       <button type="button" data-copy-page>लिंक कॉपी करें</button>
       <button type="button" data-share-page>पंचांग लिंक शेयर करें</button>
-      <button type="button" data-td-link-preview>फोटो वाला क्लिक करने योग्य लिंक शेयर करें</button>
+      <button type="button" data-td-link-preview>WhatsApp पर पंचांग लिंक भेजें</button>
       <button type="button" data-td-photo-open>पंचांग फोटो शेयर करें</button>
       <button type="button" data-print-page>प्रिंट / PDF</button>
     </div>
@@ -415,7 +414,6 @@ const d=document.getElementById('td-photo-data').dataset, dialog=document.getEle
 const caption='तिथि दर्शन | '+d.day+' | '+d.city+'\n'+d.tithi+'\n'+url;
 document.getElementById('td-photo-wa').href='https://wa.me/?text='+encodeURIComponent(caption);
 let file=null, objectUrl=null;
-function sessionStorageSafe(){try{return localStorage.getItem('td-location-confirmed')==='yes';}catch{return false;}}
 function makeCard(){
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
@@ -436,7 +434,6 @@ function makeCard(){
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image unavailable')),'image/png'));
 }
 async function open(){
- if(document.body.dataset.page==='home' && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
  if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
  if(file)return;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
  try{
@@ -446,14 +443,11 @@ async function open(){
  }catch(e){status.textContent='फोटो नहीं बन सकी। नीचे से वेबसाइट लिंक शेयर करें।';}
 }
 document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
-const datedUrl=url;
-document.querySelectorAll('[data-td-link-preview]').forEach(button=>button.addEventListener('click',async()=>{
-  if(document.body.dataset.page==='home' && !sessionStorageSafe()){document.getElementById('homeLocationForm').scrollIntoView({block:'center'});document.getElementById('homeStateSelect').focus();return;}
-  try {
-    if(navigator.share){await navigator.share({url:datedUrl});return;}
-  }catch(e){if(e.name==='AbortError')return;}
-  window.location.href='https://wa.me/?text='+encodeURIComponent(datedUrl);
-}));
+const whatsappUrl=document.getElementById('td-photo-wa').href;
+document.querySelectorAll('[data-td-link-preview]').forEach(control=>{
+  if(control.tagName==='A')control.href=whatsappUrl;
+  else control.addEventListener('click',()=>window.open(whatsappUrl,'_blank','noopener'));
+});
 
 document.getElementById('td-photo-close').addEventListener('click',()=>{if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
 function download(){if(!file)return;const a=document.createElement('a');a.href=objectUrl;a.download=file.name;document.body.appendChild(a);a.click();a.remove();status.textContent='फोटो सेव करें और WhatsApp में My status से चुनें।';}
@@ -464,7 +458,7 @@ document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{
 </script>
 
 <script id="tithi-civil-segments" type="application/json">[{"startIso":"2027-01-20T00:00:00+05:30","endIso":"2027-01-20T04:41:51.380383+05:30","tithi":"द्वादशी","paksha":"शुक्ल पक्ष","sector":11},{"startIso":"2027-01-20T04:41:51.380383+05:30","endIso":"2027-01-21T00:00:00+05:30","tithi":"त्रयोदशी","paksha":"शुक्ल पक्ष","sector":12}]</script>
-<script src="/assets/freshness.js?v=2" defer></script>
+<script src="/assets/freshness.js?v=3" defer></script>
 </main>
   <footer class="footer td-footer"><div class="shell">
     <div class="td-footer-grid">
@@ -476,7 +470,7 @@ document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{
       <div><h2>अनुभव</h2><a href="/devi-devta/">देव दर्शन</a><a href="/kundli-milan/">कुंडली मिलान</a><a href="/rashifal/">राशिफल</a><a href="/lekh/">लेख पढ़ें</a></div>
       <div><h2>हमारे बारे में</h2><a href="/jankari/hamare-bare-mein/">परिचय</a><a href="/vidhi/">गणना पद्धति</a><a href="/jankari/gopniyata-neeti/">गोपनीयता</a><a href="/jankari/seva-ki-sharten/">उपयोग की शर्तें</a><a href="/jankari/sampark/">संपर्क</a></div>
     </div>
-    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T12:37:39+00:00">2026-12-06T12:37:39+00:00</time> UTC</span></div>
+    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T14:30:33+00:00">2026-12-06T14:30:33+00:00</time> UTC</span></div>
   </div></footer>
   <dialog id="td-search-dialog" class="td-search-dialog" aria-labelledby="td-search-heading">
     <div class="td-command-head"><div><span class="kicker">तिथि दर्शन • Quick Search</span><h2 id="td-search-heading">क्या जानना चाहते हैं?</h2></div>

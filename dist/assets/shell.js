@@ -24,7 +24,7 @@
   const searchResults=$('td-command-results');
   let publicIndex=null,dialogOpener=null;
   const simplify=text=>String(text||'').toLocaleLowerCase('en-IN').normalize('NFKC')
-    .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
   const synonyms={ekadashi:'एकादशी',tithi:'तिथि',panchang:'पंचांग',
     today:'आज',aaj:'आज',kundli:'कुंडली',rashi:'राशि',shiv:'शिव',
     hanuman:'हनुमान',rahukal:'राहुकाल',hardoi:'हरदोई',lucknow:'लखनऊ'};
@@ -121,7 +121,8 @@
   function updateCity(){
     const slug=window.TithiPrefs?.get()?.preferred_city||'delhi';
     const text=$('header-city-label');
-    if(text)text.textContent=cityNames[slug]||'पंचांग';
+    const place=window.TithiPrefs?.getHomePlace?.();
+    if(text)text.textContent=place?.name || cityNames[slug] || 'पंचांग';
   }
   const profile=$('header-profile');
   const trigger=$('header-profile-trigger');

@@ -19,6 +19,14 @@
     return x;
   }
   let prefs=normalize(storage());
+  function getHomePlace(){
+    try{
+      const saved=JSON.parse(localStorage.getItem('td-home-place')||'null');
+      if(saved && /^[A-Z]{2}$/.test(saved.state) && /^\d{1,14}$/.test(saved.id))return saved;
+    }catch{}
+    return null;
+  }
+
   const dictionary={
     home:['आज का पंचांग','Today'],calendar:['मासिक कैलेंडर','Calendar'],articles:['लेख','Articles'],
     kundli:['कुंडली मिलान','Kundli Milan'],rashi:['राशिफल','Horoscope'],cities:['शहर','Cities'],
@@ -41,13 +49,16 @@
       const translations=dictionary[node.dataset.i18n];
       if(translations)node.textContent=translations[prefs.nav_language==='en'?1:0];
     });
+    const savedPlace=getHomePlace();
     document.querySelectorAll('[data-preferred-panchang]').forEach(link=>{
       if(link.tagName==='A'){
         const dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',
           year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
         const pick=k=>dateParts.find(p=>p.type===k)?.value;
         const date=pick('year')+'-'+pick('month')+'-'+pick('day');
-        link.href='/panchang/'+encodeURIComponent(prefs.preferred_city)+'/'+date+'/';
+        link.href=savedPlace && !savedPlace.slug
+          ? '/sthan/?state='+savedPlace.state+'&id='+savedPlace.id
+          : '/panchang/'+encodeURIComponent(prefs.preferred_city)+'/'+date+'/';
       }
     });
     document.querySelectorAll('[data-clock]').forEach(node=>{
@@ -94,7 +105,7 @@
     apply();
   }
   function reset(){prefs={...defaults};try{localStorage.removeItem(KEY);}catch{}apply();}
-  window.TithiPrefs=Object.freeze({get:()=>({...prefs}),set,reset,defaults});
+  window.TithiPrefs=Object.freeze({get:()=>({...prefs}),set,reset,defaults,getHomePlace});
   window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(prefs.theme==='system')apply();});
   apply();
   document.addEventListener('DOMContentLoaded',apply,{once:true});

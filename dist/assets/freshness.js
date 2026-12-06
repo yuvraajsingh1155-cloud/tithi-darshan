@@ -73,12 +73,16 @@
         return;
       }
       showStale('पुराने दिन के पंचांग को आज का पंचांग न मानें। नई तारीख का डेटा खोज रहे हैं।');
+      if(new URLSearchParams(location.search).has('changeLocation')){
+        showStale('अपना शहर चुनें। चुने हुए स्थान का आज का पंचांग खोला जाएगा।');
+        return;
+      }
       const destination='/panchang/'+encodeURIComponent(city)+'/'+today+'/';
       // Validate that Cloudflare actually serves today's pre-generated page.
       // Never blindly redirect to a 404 or loop on an old cached homepage.
       fetch(destination,{method:'HEAD',cache:'no-store'})
         .then(response=>{
-          if(response.ok)location.replace(destination+'?fresh='+Date.now());
+          if(response.ok)location.replace(destination);
           else showStale('आज का ताज़ा पंचांग अभी प्रकाशित नहीं हुआ है। पिछली तिथि को वर्तमान न मानें।');
         }).catch(()=>showStale('ताज़ा पंचांग की पुष्टि नहीं हुई। इंटरनेट लौटने पर फिर जाँचें।'));
       return;
@@ -112,13 +116,4 @@
   renderNow();
   // Keep the active Tithi accurate after a transition and after local midnight.
   setInterval(renderNow,30_000);
-  if(body.dataset.page==='home'||body.dataset.page==='city'){
-    fetch('/build-info.json?check='+Date.now(),{cache:'no-store'})
-      .then(response=>response.ok?response.json():Promise.reject(new Error('No build metadata')))
-      .then(info=>{
-        if(typeof info.indian_date==='string'&&info.indian_date!==indianDate())
-          showStale('वेबसाइट का अंतिम जनरेट किया गया डेटा '+info.indian_date+' का है। वर्तमान पंचांग की पुष्टि नहीं हुई।');
-      })
-      .catch(()=>{/* The verified embedded civil-day segments remain useful; no unsupported claims. */});
-  }
 })();
