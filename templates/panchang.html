@@ -23,12 +23,18 @@
 {% if landing %}
 <section class="shell home-daily-priority" aria-labelledby="home-daily-heading">
   <div class="home-daily-card" id="td-city-card">
+    <div class="home-hero">
+      <img class="home-hero-image" src="/assets/devotional/temple.webp" width="512" height="512" alt="" fetchpriority="high">
+      <div class="home-hero-content">
     <div class="home-card-brand">
-      <span>तिथि दर्शन · दैनिक पंचांग</span>
-      <a href="#home-location-details" data-change-location>📍 {{ p.city }} · शहर बदलें</a>
+      <span>दैनिक पंचांग</span>
+      <a href="#home-location-details" data-change-location>
+        <svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#map-pin"></use></svg>
+        {{ p.city }} <span>बदलें</span>
+      </a>
     </div>
     <p class="kicker">{{ p.dateHindi }} · {{ p.weekday }}</p>
-    <h1 id="home-daily-heading">आज की तिथि · {{ p.paksha }} {{ p.tithi }}</h1>
+    <h1 id="home-daily-heading"><span>आज की तिथि</span>{{ p.paksha }} {{ p.tithi }}</h1>
     <p class="home-festival"><span>आज का व्रत</span><strong>{{ festival.title if festival else w.fast }}</strong></p>
     {% if p.date == '2026-12-04' %}
     <p class="home-editorial-tip" id="home-editorial-20261204" hidden><strong>आज की विशेष सलाह</strong> पारिवारिक मान्यता के अनुसार बड़े बेटे को ₹100–₹150 की दक्षिणा या उपहार दे सकते हैं। इसे शुभ माना जाता है, लेकिन यह वैकल्पिक पारिवारिक परंपरा है, कोई अनिवार्य धार्मिक नियम नहीं।</p>
@@ -47,17 +53,21 @@
     })();
     </script>
     {% endif %}
+      </div>
+    </div>
+    <div class="home-daily-tools">
     <dl class="home-card-times">
       <div><dt>तिथि समाप्ति</dt><dd><time datetime="{{ p.tithiEndIso }}">{{ p.tithiEnd }}</time></dd></div>
       <div><dt>सूर्योदय</dt><dd>{{ p.sunrise }}</dd></div>
       <div><dt>राहुकाल</dt><dd>{{ p.rahu.start }} – {{ p.rahu.end }}</dd></div>
     </dl>
     <div class="home-card-actions">
-      <button type="button" class="td-photo-open" data-td-photo-open>WhatsApp Status कार्ड</button>
+      <button type="button" class="td-photo-open" data-td-photo-open><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#download"></use></svg> WhatsApp Status कार्ड</button>
       <a class="home-whatsapp" href="https://wa.me/?text={{ ((canonical or '')|urlencode) }}" data-td-link-preview target="_blank" rel="noopener">WhatsApp लिंक</a>
       <button class="home-copy" type="button" data-copy-page>लिंक कॉपी करें</button>
     </div>
     {{ current_tithi() }}
+    </div>
   </div>
 </section>
 <section class="shell home-location-section" aria-label="अपना स्थान चुनें"><details id="home-location-details"><summary>राज्य और शहर चुनें</summary>    <form id="homeLocationForm" class="searchbox home-location-form" autocomplete="off" aria-label="राज्य और शहर चुनकर आज का पंचांग देखें">
@@ -80,7 +90,7 @@
     <script src="/assets/home-location.js?v=5" defer></script>
 </details></section>
 <details class="shell home-explore" id="home-explore">
-  <summary>पूरा पंचांग, व्रत और पूजा सुझाव</summary>
+  <summary><svg class="td-icon" aria-hidden="true"><use href="/assets/td-icons.svg#calendar"></use></svg> पूरा पंचांग, व्रत और पूजा सुझाव</summary>
 {{ panchang_summary() }}
 {% endif %}
 {% if not landing %}
