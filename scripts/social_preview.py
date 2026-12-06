@@ -3,8 +3,8 @@ from pathlib import Path
 from urllib.request import urlopen
 from io import BytesIO
 
-def make_social_preview(p, festival, dist):
-    target = Path(dist) / 'social' / (p['date'] + '.png')
+def make_social_preview(p, festival, dist, city_slug='delhi'):
+    target = Path(dist) / 'social' / city_slug / (p['date'] + '.png')
     if target.exists():
         return True
     try:
