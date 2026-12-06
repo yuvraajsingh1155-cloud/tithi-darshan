@@ -36,6 +36,17 @@
 .home-panchang-priority .factcard strong{font-size:1rem;margin:0}
 }
 .home-daily-card,.home-daily-card p,.home-daily-card span,.home-daily-card h1,.home-daily-card strong,.home-daily-card .kicker,.home-daily-card .home-deity-summary{color:#542710!important}.home-daily-card a{color:#7b291a!important}.home-daily-card .td-photo-open{color:#fff!important}.home-card-times div{color:#542710!important;border:1px solid #dcb77c}.home-card-brand strong{color:#82331e!important}.home-daily-card .td-photo-open{display:inline-block;white-space:normal;max-width:100%}
+html body #td-city-card{background:#fff7e8!important;color:#482416!important;border:2px solid #b87938!important;border-radius:18px!important;max-width:760px;margin:0 auto;padding:20px!important;color-scheme:light;box-shadow:0 8px 24px #0002}
+html body #td-city-card :is(h1,p,span,strong,div,small,.kicker){color:#482416!important}
+html body #td-city-card .home-card-brand{background:#792e20!important;border-radius:12px;padding:12px!important;margin-bottom:14px}
+html body #td-city-card .home-card-brand :is(span,strong){color:#fff5df!important}
+html body #td-city-card .home-card-times{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+html body #td-city-card .home-card-times div{background:#f4e3c5!important;color:#482416!important;border:1px solid #d8b985!important;padding:10px 5px!important;font-size:13px!important}
+html body #td-city-card .home-card-times strong{font-size:15px!important;color:#482416!important;overflow-wrap:anywhere}
+html body #td-city-card a{color:#782e20!important}
+html body #td-city-card button{color:#fff!important;background:#792e20!important;font-size:14px!important}
+html body #td-city-card button[data-td-link-preview]{background:#176b42!important}
+@media(max-width:600px){html body #td-city-card{padding:12px!important}html body #td-city-card .home-card-times{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="shell content-section" aria-label="अपना स्थान चुनें"><details id="home-location-details"{% if page_type == "home" %} open{% endif %}><summary>📍 {{ p.city }} · अपना स्थान बदलें</summary>    <form id="homeLocationForm" class="searchbox home-location-form" autocomplete="off" aria-label="राज्य और शहर चुनकर आज का पंचांग देखें">
       <div class="form-field">
@@ -57,7 +68,7 @@
     <script src="/assets/home-location.js?v=3" defer></script>
 </details></section>
 <section class="shell home-daily-priority" aria-labelledby="home-daily-heading">
-  <div class="home-daily-card">
+  <div class="home-daily-card" id="td-city-card">
     <div class="home-card-brand"><span>॥ ॐ श्री गणेशाय नमः ॥</span><strong>तिथि दर्शन</strong><span>📍 {{ p.city }}{% for city in cities if city.slug == p.citySlug %}{% for state in states if state.code == city.state %}, {{ state.name }}{% endfor %}{% endfor %}</span></div>
     <p class="kicker">{{ p.dateHindi }} · {{ p.weekday }} · आज का व्रत और पर्व</p>
     <h1 id="home-daily-heading">{% if festival %}{{ festival.title }}{% else %}आज की तिथि: {{ p.paksha }} {{ p.tithi }}{% endif %}</h1>
