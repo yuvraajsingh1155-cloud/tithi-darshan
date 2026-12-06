@@ -391,54 +391,30 @@
 #td-photo-share{background:#176b42;color:white}
 </style>
 <dialog id="td-photo-dialog" aria-labelledby="td-photo-title">
-<h2 id="td-photo-title">WhatsApp Status कार्ड</h2>
+<h2 id="td-photo-title">पंचांग शेयर कार्ड</h2>
 <img id="td-photo-preview" alt="पंचांग शेयर कार्ड का पूर्वावलोकन" hidden>
 <div class="td-photo-controls">
-<button type="button" id="td-photo-share" disabled>फोटो शेयर करें</button>
+<button type="button" id="td-photo-share" disabled>WhatsApp पर फोटो शेयर करें</button>
 <button type="button" id="td-photo-save" disabled>PNG डाउनलोड करें</button>
-<button type="button" id="td-photo-copy">वेबसाइट लिंक कॉपी करें</button>
-<a id="td-photo-wa" target="_blank" rel="noopener">WhatsApp पर लिंक भेजें</a>
+<button type="button" id="td-photo-copy">कार्ड लिंक कॉपी करें</button>
+<a id="td-photo-wa" target="_blank" rel="noopener">WhatsApp पर कार्ड का URL भेजें</a>
 <button type="button" id="td-photo-close">बंद करें</button>
 </div>
 <p id="td-photo-status" role="status" aria-live="polite"></p>
-<p>WhatsApp में My Status खोलें और डाउनलोड किया हुआ कार्ड चुनें।</p>
+
 </dialog>
 <div id="td-photo-data" hidden
  data-date="2027-02-02" data-day="2 फ़रवरी 2027 · मंगलवार" data-city="कोच्चि, केरल"
  data-tithi="कृष्ण पक्ष एकादशी" data-end="11:10 (सुबह)"
  data-abhijit="12:15 (दोपहर) – 01:02 (दोपहर)" data-sunrise="06:47 (सुबह)" data-sunset="06:29 (शाम)" data-rahu="03:34 (दोपहर) – 05:02 (शाम)"
  data-festival="मंगलवार का हनुमान-व्रत (इच्छानुसार)"
+ data-nakshatra="ज्येष्ठा" data-yoga="व्याघात" data-karana="बालव"
  data-deity="भगवान हनुमान" data-color="लाल या केसरिया"></div>
-<script src="/assets/status-card.js?v=1"></script>
+<script src="/assets/status-card.js?v=2"></script>
 <script>
-(() => {
-'use strict';
-const d=document.getElementById('td-photo-data').dataset, dialog=document.getElementById('td-photo-dialog'), preview=document.getElementById('td-photo-preview'), status=document.getElementById('td-photo-status'), share=document.getElementById('td-photo-share'), save=document.getElementById('td-photo-save'), url=new URL('/panchang/'+encodeURIComponent("kochi")+'/'+encodeURIComponent(d.date)+'/',location.origin).href;
-const caption='तिथि दर्शन | '+d.day+' | '+d.city+'\n'+d.tithi+'\n'+url;
-document.getElementById('td-photo-wa').href='https://wa.me/?text='+encodeURIComponent(caption);
-let file=null, objectUrl=null, preparing=false;
-async function open(){
- if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else dialog.setAttribute('open','');
- if(file||preparing)return;preparing=true;share.disabled=true;save.disabled=true;status.textContent='फोटो तैयार हो रही है…';
- try{
- const blob=await window.TithiStatusCard.render(d);file=new File([blob],'tithi-darshan-'+"kochi"+'-'+d.date+'.png',{type:'image/png'});
- if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(blob);preview.src=objectUrl;preview.hidden=false;save.disabled=false;share.disabled=false;status.textContent='फोटो तैयार है।';
- }catch(e){status.textContent='फोटो नहीं बन सकी। नीचे से वेबसाइट लिंक शेयर करें।';}
- finally{preparing=false;}
-}
-document.querySelectorAll('[data-td-photo-open]').forEach(b=>b.addEventListener('click',open));
-const whatsappUrl=document.getElementById('td-photo-wa').href;
-document.querySelectorAll('[data-td-link-preview]').forEach(control=>{
-  if(control.tagName==='A')control.href=whatsappUrl;
-  else control.addEventListener('click',()=>window.open(whatsappUrl,'_blank','noopener'));
-});
-
-document.getElementById('td-photo-close').addEventListener('click',()=>{if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
-function download(){if(!file)return;const a=document.createElement('a');a.href=objectUrl;a.download=file.name;document.body.appendChild(a);a.click();a.remove();status.textContent='फोटो सेव करें और WhatsApp में My status से चुनें।';}
-save.addEventListener('click',download);
-share.addEventListener('click',async()=>{if(!file)return;try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:caption});status.textContent='शेयर मेन्यू पूरा हुआ।';}else{download();}}catch(e){if(e.name!=='AbortError')status.textContent='फोटो डाउनलोड करके WhatsApp Status में लगाएँ।';}});
-document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);status.textContent='वेबसाइट लिंक कॉपी हो गया।';}catch(e){status.textContent=url;}});
-})();
+window.TithiStatusCard.setup(document.getElementById('td-photo-data').dataset,
+  "/panchang/kochi/2027-02-02/",
+  "tithi-darshan-kochi-2027-02-02.png");
 </script>
 
 <script id="tithi-civil-segments" type="application/json">[{"startIso":"2027-02-02T00:00:00+05:30","endIso":"2027-02-02T11:10:46.173348+05:30","tithi":"एकादशी","paksha":"कृष्ण पक्ष","sector":25},{"startIso":"2027-02-02T11:10:46.173348+05:30","endIso":"2027-02-03T00:00:00+05:30","tithi":"द्वादशी","paksha":"कृष्ण पक्ष","sector":26}]</script>
@@ -454,7 +430,7 @@ document.getElementById('td-photo-copy').addEventListener('click',async()=>{try{
       <div><h2>अनुभव</h2><a href="/devi-devta/">देव दर्शन</a><a href="/kundli-milan/">कुंडली मिलान</a><a href="/rashifal/">राशिफल</a><a href="/lekh/">लेख पढ़ें</a></div>
       <div><h2>हमारे बारे में</h2><a href="/jankari/hamare-bare-mein/">परिचय</a><a href="/vidhi/">गणना पद्धति</a><a href="/jankari/gopniyata-neeti/">गोपनीयता</a><a href="/jankari/seva-ki-sharten/">उपयोग की शर्तें</a><a href="/jankari/sampark/">संपर्क</a></div>
     </div>
-    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T15:52:49+00:00">2026-12-06T15:52:49+00:00</time> UTC</span></div>
+    <div class="td-footer-bottom"><span>© 2026 तिथि दर्शन · सांस्कृतिक सूचना, वैज्ञानिक भविष्यवाणी नहीं</span><a href="/settings/">सेटिंग्स</a><span>अंतिम खगोलीय गणना: <time datetime="2026-12-06T15:59:09+00:00">2026-12-06T15:59:09+00:00</time> UTC</span></div>
   </div></footer>
   <dialog id="td-search-dialog" class="td-search-dialog" aria-labelledby="td-search-heading">
     <div class="td-command-head"><div><span class="kicker">तिथि दर्शन • Quick Search</span><h2 id="td-search-heading">क्या जानना चाहते हैं?</h2></div>
