@@ -332,3 +332,25 @@ html[data-theme="light"] :is(button,a,input,select,textarea,summary):focus-visib
     color:#111!important;
   }
 }
+
+/* Cross-page contrast pairs: keep foreground and surface together. */
+html[data-theme] body{background:var(--td-readable-bg);color:var(--td-readable-ink)}
+html[data-theme] :is(.home-daily-card,.home-daily-priority,.home-location-form,.home-city-results,#home-location-details,#place-summary,#place-daily,.astro-chart-summary,.astro-south-chart,.astro-birth-form fieldset,.astro-trust,.astro-birth-status,.astro-table-scroll,.astro-chart-facts div,.astro-custom-place,.td-search-dialog,.td-nav-panel,.td-profile-dropdown,#td-photo-dialog){
+ background:var(--td-readable-card);color:var(--td-readable-ink);border-color:var(--td-readable-line)
+}
+html[data-theme] :is(.home-daily-card,#place-summary,.astro-chart-summary,.astro-birth-form,.td-search-dialog,.td-nav-panel,.td-profile-dropdown) :is(h1,h2,h3,h4,p,legend,label,strong,small,summary,th,td){color:inherit}
+html[data-theme] :is(.astro-south-center,.astro-chart-facts div,.astro-table-scroll th){background:var(--td-readable-soft);color:var(--td-readable-ink)}
+html[data-theme] .astro-south-cell{background:var(--td-readable-card);color:var(--td-readable-ink);border-color:var(--td-readable-line)}
+html[data-theme] .astro-south-cell em{color:var(--td-readable-link)}
+html[data-theme] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,option){background-color:var(--td-readable-input);color:var(--td-readable-ink);border-color:var(--td-readable-line)}
+html[data-theme] :is(input,textarea)::placeholder{color:var(--td-readable-muted);opacity:1}
+html[data-theme] :is(.outline-button,.home-city-option,.astro-birth-switch button,.header-icon-button,.td-command-close){background:var(--td-readable-card);color:var(--td-readable-ink);border-color:var(--td-readable-line)}
+html[data-theme] :is(.outline-button,.home-city-option,.astro-birth-switch button):hover,html[data-theme] .astro-birth-switch button.astro-switch-active{background:var(--td-readable-hover);color:var(--td-readable-ink)}
+html[data-theme] :is(.go-button,.heritage-button,#td-photo-share){background:var(--td-readable-button);color:var(--td-readable-button-ink)}
+html[data-theme] :is(.home-daily-card,#place-summary,.astro-chart-summary,.td-search-dialog) a:not(.outline-button):not(.heritage-button){color:var(--td-readable-link);text-decoration:underline}
+html[data-theme] :is(.form-field label,.fine,.astro-small,.home-location-status,.home-city-option small){color:var(--td-readable-muted)}
+html[data-theme] :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--td-readable-link);outline-offset:3px}
+@media print{
+ html[data-theme] :is(body,.astro-chart-summary,.astro-south-chart,.astro-south-cell,.astro-south-center,.astro-chart-facts div,.astro-table-scroll,.astro-table-scroll th){background:#fff!important;color:#171717!important;border-color:#777!important}
+ html[data-theme] .astro-chart-summary :is(h2,h3,h4,p,strong,small,em,th,td){color:#171717!important}
+}
