@@ -168,6 +168,8 @@ def refresh_templates() -> None:
     from jinja2 import Environment,FileSystemLoader,select_autoescape
     env=Environment(loader=FileSystemLoader(str(ROOT/"templates")),autoescape=select_autoescape(["html"]))
     states=STATES
+    weekday_guide=json.loads((ROOT/"data/weekday_traditions.json").read_text(encoding="utf-8"))["days"]
+    festivals=json.loads((ROOT/"data/festivals.json").read_text(encoding="utf-8"))
     cities=json.loads((ROOT/"data/cities.json").read_text(encoding="utf-8"))
     detailed_city_slugs={city["slug"] for city in cities if (DIST/"shehar"/city["slug"]/"index.html").exists()}
     now=datetime.now(timezone.utc)
@@ -181,11 +183,12 @@ def refresh_templates() -> None:
         ("place.html",DIST/"sthan"/"index.html",{**shared,
             "title":"भारत में स्थान की तिथि और समय | तिथि दर्शन",
             "canonical":"https://hindu-tithi-darshan.pages.dev/sthan/",
-            "robots_policy":"noindex,follow","page_type":"location"})]
+            "robots_policy":"noindex,follow","page_type":"location",
+            "weekday_guide":weekday_guide,"festivals":festivals})]
     for template,out,ctx in pages:
         out.parent.mkdir(parents=True,exist_ok=True)
         out.write_text(env.get_template(template).render(**ctx),encoding="utf-8")
-    for fname in ("places.js","state-city.js","state-city.css"):
+    for fname in ("places.js","state-city.js","state-city.css","status-card.js"):
         (DIST/"assets").mkdir(parents=True,exist_ok=True)
         shutil.copy2(ROOT/"assets"/fname,DIST/"assets"/fname)
 

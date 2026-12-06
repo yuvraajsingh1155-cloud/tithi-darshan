@@ -7,6 +7,7 @@ on:
       - 'templates/cities.html'
       - 'templates/place.html'
       - 'assets/places.js'
+      - 'assets/status-card.js'
       - 'assets/state-city.js'
       - 'assets/state-city.css'
       - 'data/states.json'
@@ -64,7 +65,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist/india-locations dist/shehar/index.html dist/sthan/index.html \
-                  dist/assets/places.js dist/assets/state-city.js dist/assets/state-city.css \
+                  dist/assets/places.js dist/assets/state-city.js dist/assets/state-city.css dist/assets/status-card.js \
                   dist/tithi-global.json
           if git diff --cached --quiet; then
             echo "No directory changes to commit"
