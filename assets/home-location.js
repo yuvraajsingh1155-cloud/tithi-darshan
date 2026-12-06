@@ -201,7 +201,7 @@
   let saved=null;try{saved=JSON.parse(localStorage.getItem('td-home-place')||'null');}catch{}
   if(saved&&[...state.options].some(o=>o.value===saved.state))state.value=saved.state;
   const preferred=window.TithiPrefs?.get()?.preferred_city;
-  if(document.body.dataset.page==='home'){
+  if(document.body.dataset.page==='home' && !new URLSearchParams(location.search).has('changeLocation')){
     const target=saved?.slug && /^[a-z-]+$/.test(saved.slug)?'/shehar/'+saved.slug+'/':
       saved && /^[A-Z]{2}$/.test(saved.state) && /^\d+$/.test(saved.id)?'/sthan/?state='+saved.state+'&id='+saved.id:
       preferred && preferred!=='delhi' && /^[a-z-]+$/.test(preferred)?'/shehar/'+preferred+'/':null;
