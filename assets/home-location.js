@@ -182,7 +182,7 @@
       const html=await response.text();
       const parsed=new DOMParser().parseFromString(html,'text/html');
       if(!parsed.querySelector('main')||!['city','location'].includes(parsed.body.dataset.page))throw Error('स्थान का पृष्ठ मान्य नहीं है।');
-      history.replaceState(null,'','/');
+      history.replaceState({tdPlace:target},'','/');
       document.open();document.write(html);document.close();
     }catch(e){main?.removeAttribute('aria-busy');setNotice('चुना हुआ स्थान सुरक्षित है। पंचांग लोड नहीं हुआ; दोबारा प्रयास करें।');}
   }
@@ -203,13 +203,13 @@
       return;
     }
     const city=lookupDetailed(selected.place);
-    try{localStorage.setItem('td-home-place',JSON.stringify({state:state.value,id:String(selected.place[0]),slug:city?.slug||null}));localStorage.setItem('td-location-confirmed',city?.slug==='delhi'?'yes':'no');}catch{}
+    try{localStorage.setItem('td-home-place',JSON.stringify({state:state.value,id:String(selected.place[0]),slug:city?.slug||null}));localStorage.setItem('td-location-confirmed','yes');}catch{}
     if(city&&/^[a-z-]+$/.test(city.slug)){
       window.TithiPrefs?.set({preferred_city:city.slug});
       void showAtHome('/shehar/'+city.slug+'/');
       return;
     }
-    location.assign('/sthan/?state='+encodeURIComponent(state.value)+'&id='+encodeURIComponent(selected.place[0]));
+    void showAtHome('/sthan/?state='+encodeURIComponent(state.value)+'&id='+encodeURIComponent(selected.place[0]));
   });
 
   let saved=null;try{saved=JSON.parse(localStorage.getItem('td-home-place')||'null');}catch{}
@@ -220,7 +220,7 @@
       saved && /^[A-Z]{2}$/.test(saved.state) && /^\d+$/.test(saved.id)?'/sthan/?state='+saved.state+'&id='+saved.id:
       preferred && preferred!=='delhi' && /^[a-z-]+$/.test(preferred)?'/shehar/'+preferred+'/':null;
     if(target && target.startsWith('/shehar/') && target!=='/shehar/delhi/'){void showAtHome(target);return;}
-    if(target && target.startsWith('/sthan/')){location.replace(target);return;}
+    if(target && target.startsWith('/sthan/')){void showAtHome(target);return;}
   }
   void loadState().then(()=>{if(saved&&saved.state===state.value&&!selected){const p=currentData.find(p=>String(p[0])===String(saved.id));if(p)choose(p);}});
 })();
