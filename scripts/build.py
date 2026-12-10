@@ -230,13 +230,13 @@ def date_page_path(city_slug,d):
     return f'/panchang/{city_slug}/{d.isoformat()}/'
 
 def make_writer(site_url:str, today:date, start:date,end:date):
-    sitemap=[]
+    sitemap={}
     generated_at=datetime.now(ZoneInfo('UTC')).isoformat(timespec='seconds')
     def write(route:str, html:str, indexable=True):
         path=DIST / route.lstrip('/') / 'index.html'
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(html,encoding='utf-8')
-        if indexable:sitemap.append(route)
+        sitemap[route]=indexable
     def shared(title,description,route,page_type,selected_city='',selected_date='',schemas=None,robots_policy='index,follow,max-image-preview:large'):
         canonical=site_url+route if site_url else None
         org={"@context":"https://schema.org","@type":"WebSite","name":"तिथि दर्शन","inLanguage":"hi-IN","description":"हिंदू पंचांग, आज की तिथि और शहर के अनुसार मुहूर्त","url":site_url+'/' if site_url else None}
@@ -649,14 +649,17 @@ def main():
     (DIST/'_headers').write_text(headers,encoding='utf-8')
     # Avoid publishing a misleading placeholder sitemap if live site URL unknown.
     if site_url:
-        # Include archived pages retained from earlier daily deployments.
+        # Use the writer's indexability decision for generated routes.
+        # Deliberately keep previously published daily Panchang and monthly calendar archives.
+        dated_archive=re.compile(r'/(?:panchang/[^/]+/\d{4}-\d{2}-\d{2}|calendar/[^/]+/\d{4}-\d{2})/')
+        archived_routes={
+            '/'+f.parent.relative_to(DIST).as_posix()+'/'
+            for section in ('panchang','calendar')
+            for f in (DIST/section).glob('*/*/index.html')
+        }
         all_routes=sorted(
-            route for route in (
-                '/'+str(f.parent.relative_to(DIST)).replace(os.sep,'/').strip('/')+'/'
-                if f.parent != DIST else '/'
-                for f in DIST.rglob('index.html')
-            )
-            if route not in {'/mera-account/','/settings/','/offline/','/calendar/','/ekadashi/','/khoj/'} and route not in {f"/vishay/{slug}/" for slug,count in topic_counts.items() if count==0}
+            {route for route,indexable in sitemap.items() if indexable}
+            | {route for route in archived_routes if route not in sitemap and dated_archive.fullmatch(route)}
         )
         entries=''.join(f'<url><loc>{xmlutils.escape(site_url+route)}</loc></url>' for route in all_routes)
         (DIST/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries+'</urlset>',encoding='utf-8')

@@ -90,3 +90,29 @@ def test_empty_topics_not_in_sitemap():
             assert route not in sitemap
             html=(DIST/route.lstrip('/')/'index.html').read_text(encoding='utf-8')
             assert 'noindex' in html
+
+
+def test_sitemap_keeps_public_archives_but_excludes_place_picker():
+    from xml.etree import ElementTree as ET
+
+    root = ET.parse(DIST/'sitemap.xml')
+    paths = [urlsplit(loc.text).path for loc in root.findall('.//{*}loc')]
+    route_set = set(paths)
+    assert len(paths) == len(route_set)
+    assert {'/', '/shehar/hardoi/', '/janam-kundli/'} <= route_set
+
+    # Keep the picker and dynamic share route working, but do not invite
+    # Google to index the generic query-dependent location page.
+    assert '/sthan/' not in route_set
+    picker = BeautifulSoup((DIST/'sthan/index.html').read_text(encoding='utf-8'), 'html.parser')
+    assert 'noindex' in picker.find('meta', attrs={'name': 'robots'})['content']
+    delhi_archive = DIST/'panchang'/'delhi'
+    date_pages = sorted(p.parent.name for p in delhi_archive.glob('*/index.html'))
+    assert date_pages
+    for name in date_pages:
+        assert f'/panchang/delhi/{name}/' in route_set
+    delhi_calendar = DIST/'calendar'/'delhi'
+    month_pages = sorted(p.parent.name for p in delhi_calendar.glob('*/index.html'))
+    assert month_pages
+    for name in month_pages:
+        assert f'/calendar/delhi/{name}/' in route_set
