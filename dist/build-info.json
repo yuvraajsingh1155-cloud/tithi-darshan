@@ -1,12 +1,12 @@
 {
-  "indian_date": "2026-12-11",
+  "indian_date": "2026-12-12",
   "range": {
-    "start": "2026-12-04",
-    "end": "2027-02-09"
+    "start": "2026-12-05",
+    "end": "2027-02-10"
   },
   "cities": 85,
   "states_and_uts": 36,
   "date_pages": 5780,
   "sitemap": true,
-  "generated_at_utc": "2026-12-11T03:57:05+00:00"
+  "generated_at_utc": "2026-12-11T20:07:02+00:00"
 }
